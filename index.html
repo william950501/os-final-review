@@ -141,6 +141,42 @@ select.fey{width:100%;padding:8px 10px;border:1px solid var(--line);border-radiu
 .ref.hit{background:#dff0e4;color:#1d6b39}
 .ref.miss{background:#fde8e8;color:#a12626}
 .ref.now{outline:2px solid var(--ink);outline-offset:1px}
+/* 遊戲 2.0：XP、提示、RSA、EAT、位元、配對、頭目 */
+.xpbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px;font-size:13px;color:var(--mute)}
+.xpbar b{color:var(--ink);font-size:16px}
+.toastWrap{position:fixed;right:14px;top:calc(var(--hdr,56px) + 10px);z-index:95;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.toast{background:#1d1d1f;color:#fff;font-size:13px;padding:8px 12px;border-radius:10px;box-shadow:var(--sh2);transition:opacity .2s,transform .2s}
+.rrow{display:grid;grid-template-columns:minmax(84px,120px) minmax(0,1fr) 26px;gap:8px;align-items:center;margin:8px 0;font-size:14px}
+.rrow input{font:600 15px/1.2 ui-monospace,Consolas,monospace;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#fff;width:100%}
+.rrow input.ok{border-color:#7fbf92;background:#f2f9f4}
+.rrow input.bad{border-color:#e0a3a3;background:#fdf1f1}
+.rrow .mk{font-size:16px;text-align:center}
+.slider{width:100%;accent-color:#1d1d1f;margin:6px 0}
+.eatBig{font:700 34px/1.1 ui-monospace,Consolas,monospace;letter-spacing:.02em;margin:6px 0}
+.eatGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+@media (max-width:620px){ .eatGrid{grid-template-columns:1fr} }
+.bits{display:flex;height:36px;border-radius:8px;overflow:hidden;border:1px solid var(--line);margin:10px 0;background:#fff}
+.bits span{display:grid;place-items:center;font-size:12px;font-weight:600;color:#fff;min-width:0;overflow:hidden;white-space:nowrap;transition:flex-grow .16s ease}
+.bits .b0{background:#43536e}.bits .b1{background:#8a6d2f}.bits .b2{background:#3c7a52}.bits .b3{background:#8a4b4b}.bits .off{background:#dcd6c8;color:#6f6a60}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:620px){ .mgrid{grid-template-columns:1fr} }
+.mbtn{font:inherit;font-size:13px;line-height:1.5;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:#fff;cursor:pointer;text-align:left;color:var(--ink2)}
+.mbtn:hover{border-color:#c9c3b6}
+.mbtn.sel{border-color:#1d1d1f;box-shadow:var(--ring)}
+.mbtn.done{opacity:.42;text-decoration:line-through;pointer-events:none;background:#f2f9f4}
+.mbtn.wrong{border-color:#e0a3a3;background:#fdf1f1}
+.bossOpt{display:block;width:100%;text-align:left;font:inherit;font-size:14px;line-height:1.55;padding:10px 12px;margin:6px 0;border:1px solid var(--line);border-radius:9px;background:#fff;cursor:pointer;color:var(--ink2)}
+.bossOpt:hover{border-color:#c9c3b6}
+.bossOpt.good{border-color:#7fbf92;background:#f2f9f4}
+.bossOpt.bad{border-color:#e0a3a3;background:#fdf1f1}
+.hearts{font-size:15px;letter-spacing:2px}
+.gmeta{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin:0 0 8px}
+@media (max-width:620px){
+  .dtable th,.dtable td{font-size:12px;padding:6px 7px;white-space:nowrap}
+  .dtable{table-layout:auto}
+  .rrow{grid-template-columns:minmax(72px,1fr) minmax(0,1.2fr) 20px}
+  .gchip{font-size:12.5px;padding:5px 10px}
+}
 .coach{border:1px solid var(--line);border-radius:var(--r-lg);background:#fffdf8;padding:12px;position:sticky;top:78px}
 .chead{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--mute);margin-bottom:8px}
 .clog{display:flex;flex-direction:column;gap:8px;max-height:430px;overflow:auto}
@@ -587,6 +623,80 @@ table.edit input{width:46px;text-align:center;border:1px solid #e2ddd2;border-ra
   .hCover{gap:9px}
   .hBar{width:100%;flex:auto}
 }
+/* ===== 五段式教學卡（18 題・零基礎） ===== */
+.tCard{border-left-color:#8a5b00;background:#fffefa}
+.tAns{border:1px solid #e7dcbe;border-left:3px solid #a8842a;border-radius:8px;background:#fffdf4;
+  padding:11px 14px 12px;margin:4px 0 14px;display:grid;gap:4px}
+.tAns .lab{font-size:10.5px;letter-spacing:.14em;color:#a8842a;font-weight:600}
+.tAns .en{font-family:Georgia,"Noto Serif TC",serif;font-size:14px;line-height:1.72;color:#33333a}
+.tAns .zh{font-size:13px;line-height:1.78;color:var(--ink2)}
+.tAns .tRead{justify-self:start;margin-top:5px;font-size:12px;padding:3px 11px;border-radius:999px;
+  border:1px solid #dcc48a;background:#fff;color:#8a5b00;cursor:pointer;
+  transition:background var(--t-fast),color var(--t-fast)}
+.tAns .tRead.on{background:#a8842a;color:#fff;border-color:#a8842a}
+.tBadges{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.bg.hw{background:#eef6ef;color:#3c7a52;border-color:#cfe4d4}
+.bg.sc{background:#f5f1e6;color:#8a6d2f;border-color:#e4dcc4}
+.bg.limit{background:#fbf3ea;color:#a2662a;border-color:#eed9c2}
+.tTime{font-size:11px;color:var(--mute);border:1px solid var(--line);border-radius:999px;
+  padding:2px 8px;white-space:nowrap}
+.tSrc{font-size:12px;color:var(--mute);margin:0 0 8px;line-height:1.7}
+.tSrc b{color:var(--ink2);font-weight:600}
+.tPre{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.tPre>div{border:1px solid #efe8d6;border-radius:8px;background:#fffdf8;padding:9px 11px}
+.tPre .pe{font-family:Georgia,serif;font-size:13.5px;font-weight:600;color:var(--ink)}
+.tPre .pz{font-size:12px;color:var(--mute);margin-left:5px}
+.tPre p{margin:4px 0 0;font-size:12.5px;line-height:1.7;color:var(--ink2)}
+.tPre p.role{border-top:1px dashed #e7dcbe;padding-top:5px;margin-top:6px;color:#7a5a1a}
+.tPt{margin:0;padding:0;list-style:none}
+.tPt li{border-left:2px solid #e7dcbe;padding:2px 0 2px 11px;margin:7px 0}
+.tPt .en{display:block;font-family:Georgia,serif;font-size:13.5px;line-height:1.65;color:#33333a}
+.tPt .zh{display:block;font-size:12.5px;line-height:1.7;color:var(--ink2);margin-top:2px}
+.tStep{margin:8px 0;padding-left:22px;font-size:13.5px;line-height:1.85;color:var(--ink2)}
+.tStep li{margin:4px 0}
+.tTpl{border:1px solid #ddd6c3;border-radius:8px;background:#fffdf6;padding:10px 13px;margin:9px 0}
+.tTpl .en{display:block;font-family:Georgia,serif;font-size:13.5px;line-height:1.75;color:#33333a;margin:3px 0}
+.tTpl .zh{display:block;font-size:12.5px;line-height:1.7;color:var(--mute);margin:0 0 8px}
+.tChk{display:grid;gap:4px;margin:9px 0 0;padding:0;list-style:none}
+.tChk li{font-size:13px;line-height:1.7;color:var(--ink2);padding-left:20px;position:relative}
+.tChk li::before{content:"☐";position:absolute;left:2px;color:#a8842a}
+.tVocab{border-top:1px dotted var(--line);margin:14px 0 0;padding-top:7px}
+.tVocab>summary{cursor:pointer;font-size:12px;color:var(--mute);list-style:none;padding:2px 0}
+.tVocab>summary::-webkit-details-marker{display:none}
+.tVocab>summary::before{content:"▸ 英文詞彙表";color:#a8842a;margin-right:2px}
+.tVocab[open]>summary::before{content:"▾ 英文詞彙表"}
+.tAppendix{margin-top:22px;border-top:2px dashed var(--line);padding-top:12px}
+.tAppendix>summary{cursor:pointer;font-size:13px;color:var(--mute);list-style:none;padding:4px 0}
+.tAppendix>summary::-webkit-details-marker{display:none}
+.tAppendix>summary::before{content:"▸ ";color:#a8842a}
+.tAppendix[open]>summary::before{content:"▾ "}
+.tSpeedGrid{display:grid;gap:8px;margin-top:10px}
+.tSpeedRow{display:grid;grid-template-columns:180px minmax(0,1fr);gap:10px;align-items:baseline;
+  border:1px solid var(--line);background:var(--bg2);border-radius:var(--r-sm);padding:8px 12px;font-size:13.5px}
+.tSpeedRow b{color:var(--ink)}
+.tSpeedRow span{color:var(--ink2);line-height:1.6}
+@media (max-width:620px){.tSpeedRow{grid-template-columns:1fr;gap:2px}}
+.tRoute{position:sticky;top:calc(var(--hdr,56px) + 4px);z-index:8;display:flex;gap:6px;
+  overflow-x:auto;padding:8px 2px;margin:0 0 10px;scrollbar-width:thin;
+  background:linear-gradient(#f7f6f3 72%,rgba(247,246,243,0))}
+.tRoute button{white-space:nowrap;font-size:12px;padding:4px 11px;border-radius:999px;
+  border:1px solid var(--line);background:#fff;color:var(--ink2);cursor:pointer;
+  transition:background var(--t-fast),color var(--t-fast),border-color var(--t-fast)}
+.tRoute button:hover{border-color:#dcc48a}
+.tRoute button.on{background:#1d1d1f;color:#fff;border-color:#1d1d1f}
+.tRoute .cnt{color:var(--mute);font-size:11px;margin-left:auto;padding:4px 2px;white-space:nowrap}
+.tCard[hidden]{display:none}
+.tPrimer .h2{font-size:19px}
+@media (max-width:620px){
+  .tPre{grid-template-columns:1fr}
+  .tAns .en{font-size:13px}
+  .tRoute{top:calc(var(--hdr,56px) + 2px)}
+  .tRoute .cnt{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .hLayer .hLayB{animation:none}
+  .handCard,.hCardH .caret::before,.tRoute button,.tAns .tRead{transition:none}
+}
 @media (max-width:640px){
   .bar{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:8px 12px}
   main{padding:16px 12px 60px} .card{padding:16px}
@@ -595,6 +705,43 @@ table.edit input{width:46px;text-align:center;border:1px solid #e2ddd2;border-ra
   nav{grid-column:1/-1;margin-left:0;justify-content:space-between;width:100%}
   .progress{grid-column:2;width:auto;margin:0;font-size:12px}
   .kbtn{display:none}
+}
+/* 手機底部 tab bar */
+.tabbar{display:none}
+/* 進度儀表板 */
+.statRow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.statRow .st{display:flex;align-items:baseline;gap:6px;border:1px solid var(--line);background:var(--bg2);
+  border-radius:999px;padding:4px 12px;font-size:12.5px;color:var(--mute)}
+.statRow .st b{color:var(--ink);font-size:14px;font-variant-numeric:tabular-nums}
+.ringGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:12px;margin-top:12px}
+.ringCard{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:var(--r-md);
+  padding:12px;background:var(--bg2)}
+.ring{width:58px;height:58px;flex:none;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:7;stroke-linecap:round}
+.ring .rbg{stroke:#e9e6de}
+.ring .rfg{stroke:var(--blue);transition:stroke-dashoffset .6s cubic-bezier(.2,.7,.3,1)}
+.ringTxt{font-size:11.5px;color:var(--mute);line-height:1.45;min-width:0}
+.ringTxt b{display:block;font-size:13.5px;color:var(--ink);font-weight:700}
+.ringTxt .rr{font-variant-numeric:tabular-nums}
+@media (max-width:700px){
+  header nav{display:none}
+  .bar{padding:9px 14px;gap:10px}
+  .brand small{display:none}
+  .tabbar{display:grid;grid-template-columns:repeat(7,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;
+    background:#fffdf8f2;backdrop-filter:blur(12px);border-top:1px solid var(--line);
+    padding:5px 3px calc(5px + env(safe-area-inset-bottom));gap:1px}
+  .tabbar button{border:0;background:none;font:inherit;font-size:11.5px;line-height:1.2;
+    min-height:44px;padding:6px 1px;border-radius:var(--r-sm);color:var(--ink3);cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    transition:color var(--t-fast),background var(--t-fast)}
+  .tabbar button[aria-current="true"]{color:var(--blue);background:var(--chip);font-weight:700}
+  body{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
+  .toastWrap{top:auto;bottom:calc(74px + env(safe-area-inset-bottom))}
+  .toastWrap .toast{align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
 }
 </style>
 </head>
@@ -616,6 +763,7 @@ table.edit input{width:46px;text-align:center;border:1px solid #e2ddd2;border-ra
   </div>
   <div class="rbar"><i id="rbarFill"></i></div>
 </header>
+<nav class="tabbar" id="tabBar" aria-label="分頁導覽"></nav>
 
 <dialog class="pal" id="palDlg">
   <div class="phead"><input id="palInput" placeholder="搜尋章節、名詞、題目…（例：Belady、TLB、安全序列）" autocomplete="off"></div>
@@ -789,10 +937,19 @@ table.edit input{width:46px;text-align:center;border:1px solid #e2ddd2;border-ra
 
   <section id="tab-games" hidden>
     <h1>小遊戲</h1>
-    <p class="sub">教練在右邊出聲。答錯會解釋為什麼，不是只給分數。</p>
+    <p class="sub">七個練習場，全部自己算，不是看答案。教練在右邊出聲，答錯會解釋為什麼。</p>
+    <div class="xpbar">
+      <span>XP <b id="xpNum">0</b></span>
+      <span id="gameBestLine"></span>
+    </div>
     <div class="gbar">
       <button class="gchip on" data-g="banker">安全序列闖關</button>
       <button class="gchip" data-g="page">頁面置換預測</button>
+      <button class="gchip" data-g="rsa">RSA 鍛造廠</button>
+      <button class="gchip" data-g="eat">EAT 賽跑</button>
+      <button class="gchip" data-g="bits">位元手術台</button>
+      <button class="gchip" data-g="match">觀念對對碰</button>
+      <button class="gchip" data-g="boss">最終頭目</button>
       <span class="gsep"></span>
       <button class="gchip" id="gRestart">重設本局</button>
     </div>
@@ -869,12 +1026,19 @@ table.edit input{width:46px;text-align:center;border:1px solid #e2ddd2;border-ra
     <h1>進度</h1>
     <p class="sub">勾選「已複習」與詞典查閱次數會存在本機瀏覽器。</p>
     <div class="card">
+      <h2>章節儀表板</h2>
+      <p class="sub">每章兩條線：段考卡已讀（環）與演練自評「會」（數字）。</p>
+      <div id="statRow" class="statRow"></div>
+      <div class="ringGrid" id="chapRings"></div>
+    </div>
+    <div class="card">
       <h2>全範圍複習進度</h2>
       <div id="progList"></div>
     </div>
   </section>
 </main>
 
+<div class="toastWrap" id="toastWrap" aria-live="polite"></div>
 <dialog id="termDlg">
   <button class="close" aria-label="關閉">×</button>
   <div class="dlg" id="dlgBody"></div>
@@ -1228,7 +1392,289 @@ const GLOSS = [
    how:"兩支流程：Safety 迴圈找 Need ≤ Work 的執行緒並累加 Work；Resource-Request 先檢查 request ≤ Need 且 request ≤ Available，暫時扣除後再跑 Safety，安全才核准。",
    qt:"Is the system safe?；If Ti requests (a,b,c), will the request be granted?；Show the sequence and your work.",
    ex:"本題系統安全，序列 &lt;T1, T3, T4, T2, T0&gt;；若 T1 再要 (1,0,2)，必須把 Available 暫扣成 (2,3,0) 重跑 Safety 才能回答。",
-   src:"ch8:29"}
+   src:"ch8:29"},
+  {en:"spinlock", zh:"自旋鎖", ch:"6",
+   def_en:"A lock in which a thread keeps checking the lock in a busy loop until it can acquire it, instead of blocking.",
+   def_zh:"自旋鎖：拿不到鎖的執行緒不睡覺，原地反覆檢查（忙等）直到鎖可用。",
+   easy:"在廁所門口一直敲門問好了沒，而不是回座位等通知。",
+   vs:"mutex 拿不到就 blocking（睡眠）；spinlock 忙等，適合臨界區極短、多核且不允許 context switch 的場合。",
+   where:"題目問 compare a spinlock with a mutex 或 when is busy waiting acceptable。",
+   src:"ch6:32"},
+  {en:"test_and_set", zh:"測試並設定指令", ch:"6",
+   def_en:"An atomic hardware instruction that sets a variable to true and returns its previous value in one indivisible step.",
+   def_zh:"test_and_set 是硬體原子指令：一步內把變數設成 true 並回傳舊值，不可被插斷。",
+   easy:"舉手同時把牌子翻成「使用中」，沒人能插隊。",
+   vs:"compare_and_swap 是「舊值等於預期才換」；test_and_set 無條件設 true。",
+   where:"題目給 while (test_and_set(&lock)) 的虛擬碼，問它的互斥與有界等待性質。",
+   src:"ch6:25"},
+  {en:"compare_and_swap (CAS)", zh:"比較並交換", ch:"6",
+   def_en:"An atomic instruction that swaps in a new value only if the current value equals an expected value, returning the old value.",
+   def_zh:"CAS 原子指令：只有目前值等於預期值才寫入新值，回傳舊值；否則不動。",
+   easy:"寄物櫃號碼對得上才幫你開，對不上就退你票。",
+   vs:"test_and_set 一律設 true；CAS 可條件式更新，常用來做 lock-free 計數與原子變數。",
+   where:"題目問 implement an atomic integer 或 compare-and-swap 如何保證互斥。",
+   src:"ch6:27"},
+  {en:"atomic variable", zh:"原子變數", ch:"6",
+   def_en:"A variable whose update is guaranteed to complete as one indivisible operation, so concurrent readers never see a partial update.",
+   def_zh:"原子變數：更新是不可分割的一步，其他執行緒不會看到做一半的值。",
+   easy:"電梯門：要嘛全開要嘛全關，不會卡一半。",
+   vs:"一般 int 的 i++ 是讀、加、寫三步，仍可能 race；atomic 把它變一步。",
+   src:"ch6:23"},
+  {en:"bounded-buffer problem", zh:"有限緩衝區問題", ch:"6",
+   def_en:"The producer-consumer problem with a fixed-size buffer: the producer must wait when the buffer is full, the consumer when it is empty.",
+   def_zh:"生產者與消費者共用固定大小緩衝區；滿了生產者等、空了消費者等。",
+   easy:"廚房出餐口只有 N 個位置，滿了廚師停手，空了服務生等。",
+   vs:"counter 的 ++ 與 -- 若無同步就是 race condition；解法用 semaphore（empty/full/mutex）或 monitor。",
+   where:"HW4 6.4 用非原子 wait/signal 的版本，問兩人是否可能同時進臨界區。",
+   src:"ch6:4"},
+  {en:"liveness", zh:"活性", ch:"6",
+   def_en:"The property that a thread will eventually make progress; it fails under deadlock, starvation or priority inversion.",
+   def_zh:"活性：執行緒最終一定能往前進；死結、飢餓、優先權反轉都會破壞它。",
+   easy:"排隊總有一天輪到你；永遠輪不到就是活性壞了。",
+   vs:"safety 是「壞事不會發生」（互斥），liveness 是「好事終會發生」（有界等待）。",
+   src:"ch6:56"},
+  {en:"priority inversion", zh:"優先權反轉", ch:"6",
+   def_en:"A high-priority thread waits for a lock held by a low-priority thread, while a medium-priority thread preempts the holder and prolongs the wait.",
+   def_zh:"高優先權執行緒等低優先權者手上的鎖，中途又被中優先權插隊，導致高優先權被卡更久。",
+   easy:"急件卡在慢工手上，慢工又被一般件叫走。",
+   vs:"解法是 priority inheritance（持有者暫時繼承高優先權），不是 priority aging。",
+   src:"ch6:58"},
+  {en:"Peterson's solution", zh:"Peterson 解法", ch:"6",
+   def_en:"A two-process software solution to the critical-section problem using a flag per process and a turn variable.",
+   def_zh:"兩行程式軟體解：每人一個 flag 表示想進，turn 表示讓誰先；進臨界區前先讓對方。",
+   easy:"兩人過單門，先舉手再客氣讓一次。",
+   vs:"只適用兩個行程；n 個行程要用 bakery algorithm 或硬體指令。",
+   where:"題目常問 Does Peterson's solution satisfy mutual exclusion, progress and bounded waiting?",
+   src:"ch6:15"},
+  {en:"dining-philosophers problem", zh:"哲學家晚餐問題", ch:"7",
+   def_en:"Five philosophers alternate thinking and eating, each needing both adjacent chopsticks; a naive solution deadlocks.",
+   def_zh:"五位哲學家輪流思考與吃飯，每人要左右兩根筷子；每人先拿左筷的解法會死結。",
+   easy:"圓桌五人，每人先拿右邊筷子，結果全部等左邊。",
+   vs:"monitor 版用 state[i] 三態與 self[i] 條件變數，只允許兩側沒在吃的人吃，因此不會死結。",
+   where:"HW4 7.4 是 semaphore 版；段考若考 monitor 版，要寫出 pickup/putdown/test。",
+   src:"ch7:12"},
+  {en:"reader-writers problem", zh:"讀者寫者問題", ch:"7",
+   def_en:"Multiple readers may access data concurrently, but a writer needs exclusive access; the first and second variants differ in whether readers or writers are favoured.",
+   def_zh:"讀者可同時讀，寫者必須獨占；第一版偏讀者（寫者可能餓死），第二版偏寫者。",
+   easy:"圖書館多人可同時看書，但換書架時要清場。",
+   vs:"rw mutex 允許共享讀、獨占寫；一般 mutex 連讀都互斥。",
+   src:"ch7:11"},
+  {en:"resource-allocation graph", zh:"資源分配圖", ch:"8",
+   def_en:"A directed graph with process and resource nodes; a cycle indicates a possible deadlock, and a cycle with single instances means deadlock.",
+   def_zh:"用行程節點與資源節點畫的有向圖；有環就可能死結，資源只有一份時有環即死結。",
+   easy:"箭頭畫成一圈就是互相等。",
+   vs:"多份資源時有環只是「可能」；要用 wait-for graph 或 Banker's 才能判定。",
+   where:"題目給圖問 Is there a deadlock? 要指出環與涉及的行程。",
+   src:"ch8:7"},
+  {en:"deadlock prevention", zh:"死結預防", ch:"8",
+   def_en:"Designing the system so that at least one of the four necessary conditions can never hold.",
+   def_zh:"從設計上破壞四個必要條件之一（互斥、hold-and-wait、no preemption、circular wait），使死結不可能發生。",
+   easy:"把圓桌拆掉一個座位，讓環永遠圍不起來。",
+   vs:"prevention 破壞條件、avoidance 動態檢查安全狀態、detection 發生後才找。",
+   src:"ch8:12"},
+  {en:"deadlock avoidance", zh:"死結避免", ch:"8",
+   def_en:"Granting resources only when the resulting state is safe, using knowledge of each thread's maximum future claim.",
+   def_zh:"每次核准資源前先確認系統仍存在安全序列；需要事先知道每人的最大需求。",
+   easy:"借錢前先算一下，借了之後大家還排得出還款順序才借。",
+   vs:"prevention 是靜態規則；avoidance 需要 Max 矩陣，Banker's algorithm 是代表。",
+   src:"ch8:16"},
+  {en:"deadlock detection", zh:"死結偵測", ch:"8",
+   def_en:"Periodically running an algorithm (cycle detection or a wait-for graph) to find threads that are deadlocked.",
+   def_zh:"定期跑偵測演算法（等價於找環／wait-for graph），找出已經卡死的行程。",
+   easy:"不定時巡場，看誰的等待鏈接回自己。",
+   vs:"detection 允許死結先發生；avoidance 根本不讓它發生。",
+   src:"ch8:32"},
+  {en:"recovery from deadlock", zh:"死結恢復", ch:"8",
+   def_en:"After detection, either abort some threads or preempt resources until the cycle is broken.",
+   def_zh:"偵測到死結後，選擇終止行程或搶回資源，把環打斷。",
+   easy:"卡住的排隊隊伍，直接請一個人離場或抽走他手上的號碼牌。",
+   vs:"選誰犧牲要看優先權、已執行時間、還需要多少資源，避免 starvation。",
+   src:"ch8:41"},
+  {en:"circular wait", zh:"環狀等待", ch:"8",
+   def_en:"A closed chain of threads each waiting for a resource held by the next one.",
+   def_zh:"一群行程形成封閉的等待鏈，每個人都在等下一人手上的資源。",
+   easy:"五人圍圈，每人等右邊的人放手。",
+   vs:"破壞法：資源編號，只能依遞增順序申請（total ordering）。",
+   src:"ch8:15"},
+  {en:"hold and wait", zh:"持有並等待", ch:"8",
+   def_en:"A thread holds at least one resource while waiting for another.",
+   def_zh:"手上已握有資源，同時又等另一份資源。",
+   easy:"一手抓著筷子，一手等隔壁放下。",
+   vs:"破壞法：一次請求全部資源，或先釋放再請求（可能 starvation）。",
+   src:"ch8:13"},
+  {en:"no preemption", zh:"不可搶占", ch:"8",
+   def_en:"A resource can be released only voluntarily by the thread holding it.",
+   def_zh:"資源只能由持有者自願釋放，作業系統不能強行收回。",
+   easy:"借你的筆只能你自己還，別人不能搶。",
+   vs:"破壞法：允許搶占（保存狀態後收回），適用 CPU 暫存器與記憶體，不適用印表機。",
+   src:"ch8:14"},
+  {en:"wait-for graph", zh:"等待圖", ch:"8",
+   def_en:"A graph with one node per thread and an edge Ti→Tj when Ti is waiting for a resource held by Tj; a cycle means deadlock.",
+   def_zh:"每個行程一個節點，Ti 等 Tj 手上的資源就畫 Ti→Tj；有環就是死結。",
+   easy:"把資源分配圖的資源節點縮掉，只剩誰等誰。",
+   vs:"資源分配圖含資源節點；wait-for graph 只在每種資源單一份時等價。",
+   src:"ch8:33"},
+  {en:"starvation", zh:"飢餓", ch:"8",
+   def_en:"A thread waits indefinitely because others keep getting the resource first, even though no deadlock exists.",
+   def_zh:"沒有死結，但某行程永遠排不到資源（例如總是被優先權更高者插隊）。",
+   easy:"隊伍一直有人插隊，你永遠到不了櫃台。",
+   vs:"deadlock 是互相等成環；starvation 是單向被跳過。解方常用 aging。",
+   src:"ch8:42"},
+  {en:"paging", zh:"分頁", ch:"9",
+   def_en:"Dividing logical memory into fixed-size pages and physical memory into frames of the same size, with a page table mapping page numbers to frame numbers.",
+   def_zh:"邏輯記憶體切成固定大小的 page、實體記憶體切成同樣大的 frame，用 page table 把頁號對到框號。",
+   easy:"書固定 4 KB 一本，書架格子也 4 KB 一格，照表放。",
+   vs:"segmentation 是可變長、依邏輯結構切；paging 固定長、只解決外部碎片，仍有內部碎片。",
+   where:"HW6 9.7 給 32-bit 位址與 4 KB page，要算 p 與 d。",
+   src:"ch9:23"},
+  {en:"segmentation", zh:"分段", ch:"9",
+   def_en:"Dividing a program into variable-length logical segments (code, stack, data), each described by a base-limit pair.",
+   def_zh:"依程式邏輯結構切成可變長的分段（程式、堆疊、資料），用 base 與 limit 描述。",
+   easy:"把一本書依章節拆開，每章長度不同。",
+   vs:"paging 固定大小、對使用者透明；segmentation 可變大小、反映程式結構，會有外部碎片。",
+   src:"ch9:59"},
+  {en:"contiguous allocation", zh:"連續配置", ch:"9",
+   def_en:"Each process occupies one contiguous block of physical memory, located with a base and a limit register.",
+   def_zh:"每個行程佔一整塊連續實體記憶體，用 base 與 limit 兩個暫存器界定範圍。",
+   easy:"整班坐同一排連續座位。",
+   vs:"first-fit／best-fit／worst-fit 是選洞策略；連續配置會產生外部碎片，分頁可解決。",
+   src:"ch9:17"},
+  {en:"external fragmentation", zh:"外部碎片", ch:"9",
+   def_en:"Free memory is split into many small holes, so a request fails even though the total free space is large enough.",
+   def_zh:"空閒記憶體被切成很多小洞，總量夠但找不到夠大的連續區塊。",
+   easy:"停車場零散空位很多，但停不進一台遊覽車。",
+   vs:"internal fragmentation 是配到的區塊比需要的大、浪費在裡面；external 是洞與洞之間。解法：compaction 或 paging。",
+   where:"HW6 9.24 比較分頁與分段時，常要求說明哪一種會產生哪種碎片。",
+   src:"ch9:21"},
+  {en:"swapping", zh:"交換", ch:"9",
+   def_en:"Moving an entire process between main memory and backing store to free memory for other processes.",
+   def_zh:"把整個行程在主記憶體與後備儲存間搬進搬出，騰出記憶體給別的行程。",
+   easy:"整班換教室，把一整班請去走廊等。",
+   vs:"paging 只搬頁（較細）；swapping 搬整個 process，成本高。",
+   src:"ch9:51"},
+  {en:"page-table entry (PTE)", zh:"頁表項目", ch:"9",
+   def_en:"One row of the page table holding the frame number plus control bits such as valid, dirty and reference bits.",
+   def_zh:"頁表的一列：存 frame 編號，加上 valid（在不在記憶體）、dirty、reference 等控制位元。",
+   easy:"每本書一張借閱卡，寫放在哪一格、有沒有被改過。",
+   vs:"page table 是整張表；PTE 是其中一列。TLB 快取的是 PTE。",
+   where:"HW6 10.1 描述 page fault 流程時，要提到更新 PTE 與 TLB。",
+   src:"ch9:47"},
+  {en:"demand paging", zh:"需求分頁", ch:"10",
+   def_en:"Loading a page into memory only when it is referenced, so a process starts with almost no pages resident.",
+   def_zh:"只有被參考到的頁才載入記憶體，行程啟動時幾乎沒有頁在記憶體。",
+   easy:"點餐才上菜，不是一次把整本菜單煮完。",
+   vs:"prepaging 是先預抓；demand paging 是缺什麼抓什麼，靠 page fault 驅動。",
+   src:"ch10:10"},
+  {en:"copy-on-write", zh:"寫時複製", ch:"10",
+   def_en:"After fork, parent and child share pages read-only until one writes, at which point that page is copied.",
+   def_zh:"fork 後父子共用唯讀頁面，誰先寫才複製那一頁，省下整份位址空間的複製。",
+   easy:"兩人共用一本書，誰要畫重點才影印一份給自己。",
+   vs:"vfork 是父子共用位址空間直到 exec；COW 是寫入才複製。",
+   src:"ch10:25"},
+  {en:"dirty bit", zh:"髒位元", ch:"10",
+   def_en:"A per-page bit set when the page is modified, so the OS knows it must be written back before eviction.",
+   def_zh:"頁被修改時設起的位元；置換時只有 dirty 頁需要寫回磁碟。",
+   easy:"筆記被改過的頁才需要影印回去存檔。",
+   vs:"reference bit 記錄「最近有被用到」；dirty bit 記錄「有被改過」。",
+   src:"ch10:29"},
+  {en:"reference bit", zh:"參考位元", ch:"10",
+   def_en:"A per-page bit set by hardware when the page is accessed, used by replacement algorithms such as second-chance.",
+   def_zh:"頁被存取時由硬體設起；LRU 近似演算法（如 second-chance）靠它判斷誰最近用過。",
+   easy:"書頁被翻過就夾一張書籤。",
+   vs:"dirty bit 看有沒有改；reference bit 看有沒有讀或寫。",
+   src:"ch10:41"},
+  {en:"second-chance algorithm", zh:"二次機會演算法", ch:"10",
+   def_en:"A FIFO variant that gives a page a second chance when its reference bit is set, clearing the bit and moving it to the back.",
+   def_zh:"FIFO 的改良：要淘汰的頁若 reference bit 為 1，就清成 0 並放回隊尾，給它第二次機會。",
+   easy:"抽到的人如果最近有來過，就跳过他再抽下一個。",
+   vs:"FIFO 只看進入時間，可能踢掉常用頁；second-chance 用 reference bit 近似 LRU。",
+   src:"ch10:42"},
+  {en:"LFU", zh:"最少使用次數", ch:"10",
+   def_en:"Least Frequently Used: replace the page with the smallest access count.",
+   def_zh:"LFU 淘汰被參考次數最少的頁。",
+   easy:"點閱率最低的節目先下架。",
+   vs:"MFU 相反，淘汰次數最多的（理由：剛載入的頁可能馬上要用）；LFU 老頁次數高會賴著不走。",
+   src:"ch10:45"},
+  {en:"MFU", zh:"最常使用次數", ch:"10",
+   def_en:"Most Frequently Used: replace the page with the largest access count, on the argument that a just-loaded page is more likely needed.",
+   def_zh:"MFU 淘汰次數最多的頁，理由是剛載入的頁可能馬上要用。",
+   easy:"最熱門的節目反而先下架，因為它剛播完。",
+   vs:"LFU 淘汰最少用的；兩者都不考慮 recency，實務少用。",
+   src:"ch10:45"},
+  {en:"working-set window (Δ)", zh:"工作集視窗", ch:"10",
+   def_en:"The last Δ page references; the working set WSS_i is the set of distinct pages in that window, approximating the pages a process needs.",
+   def_zh:"最近 Δ 次參考的視窗；工作集是視窗內不同頁的集合，近似行程真正需要的頁。",
+   easy:"最近 10 分鐘你翻過的講義頁，就是你現在的工作集。",
+   vs:"page-fault frequency 直接量缺頁率；working set 用量參考視窗估計需求。",
+   src:"ch10:59"},
+  {en:"page-fault frequency (PFF)", zh:"缺頁頻率", ch:"10",
+   def_en:"A strategy that compares each process's page-fault rate with upper and lower bounds, adding frames above the upper bound and taking frames below the lower one.",
+   def_zh:"量測每個行程的缺頁率，高於上限就加頁框，低於下限就收回頁框。",
+   easy:"看客人抱怨頻率決定加不加座位。",
+   vs:"working-set model 用 Δ 視窗估算；PFF 直接控制觀測到的缺頁率，較直接。",
+   where:"段考問 PFF strategy 時要寫出 upper/lower bound 與沒有 free frame 時 suspend 一個行程。",
+   src:"ch10:62"},
+  {en:"prepaging", zh:"預先分頁", ch:"10",
+   def_en:"Loading several pages a process is likely to use before it references them, to reduce the initial burst of page faults.",
+   def_zh:"在行程真的用到之前先載入一批很可能用到的頁，減少一開始的連續缺頁。",
+   easy:"客人還沒點就先熱門菜備好。",
+   vs:"demand paging 缺了才載；prepaging 先猜再載，猜錯就浪費。",
+   src:"ch10:71"},
+  {en:"swap space", zh:"交換空間", ch:"10",
+   def_en:"Disk area used to hold pages or whole processes moved out of main memory.",
+   def_zh:"磁碟上保留給被換出記憶體的頁或整個行程的區域。",
+   easy:"家裡倉庫，放暫時不用的東西。",
+   vs:"backing store 是廣義後備儲存；swap space 專指置換用的那塊。",
+   src:"ch10:17"},
+  {en:"plaintext", zh:"明文", ch:"16",
+   def_en:"The original readable message before encryption.",
+   def_zh:"加密前的原始可讀訊息。",
+   easy:"還沒鎖進保險箱的信。",
+   vs:"ciphertext 是加密後的亂碼；decryption 把 ciphertext 還原成 plaintext。",
+   src:"ch16:27"},
+  {en:"ciphertext", zh:"密文", ch:"16",
+   def_en:"The scrambled output of encryption, unreadable without the key.",
+   def_zh:"加密後的亂碼，沒有金鑰無法還原。",
+   easy:"鎖進保險箱後，外面只看到鐵箱。",
+   vs:"plaintext 是原文；ciphertext 的長度可能與 plaintext 不同（視模式）。",
+   src:"ch16:26"},
+  {en:"key distribution", zh:"金鑰分配", ch:"16",
+   def_en:"The problem of getting a shared secret key to both parties securely; asymmetric cryptography or a KDC is used to solve it.",
+   def_zh:"如何安全地把共用金鑰送到雙方手上；用非對稱加密或 KDC 解決。",
+   easy:"怎麼把保險箱密碼安全地告訴對方。",
+   vs:"symmetric encryption 快但金鑰要先共享；asymmetric 解決分配問題但慢。",
+   src:"ch16:41"},
+  {en:"DES", zh:"資料加密標準", ch:"16",
+   def_en:"A symmetric block cipher with a 56-bit key and 64-bit blocks, now considered insecure.",
+   def_zh:"對稱區塊加密，56 位元金鑰、64 位元區塊，金鑰太短已不安全。",
+   easy:"老式保險箱，鎖的組合數太少。",
+   vs:"3DES 串三次 DES 延長金鑰；AES 用 128/192/256 位元金鑰取代它。",
+   src:"ch16:28"},
+  {en:"AES", zh:"進階加密標準", ch:"16",
+   def_en:"The current symmetric block cipher standard supporting 128, 192 or 256-bit keys.",
+   def_zh:"現行對稱區塊加密標準，支援 128／192／256 位元金鑰。",
+   easy:"新式保險箱，組合數多到猜不完。",
+   vs:"DES 金鑰 56 位元已可暴力破解；AES 是替代品。",
+   src:"ch16:28"},
+  {en:"digital certificate", zh:"數位憑證", ch:"16",
+   def_en:"A CA-signed document binding a public key to an identity, used to prevent key substitution.",
+   def_zh:"由憑證機構簽署、把公開金鑰與身分綁在一起的文件，防止別人掉包公鑰。",
+   easy:"身分證：上面有照片（公鑰）與政府鋼印（CA 簽章）。",
+   vs:"digital signature 簽的是訊息；certificate 簽的是「公鑰屬於誰」。",
+   src:"ch16:42"},
+  {en:"replay attack", zh:"重送攻擊", ch:"16",
+   def_en:"An attacker resends a previously captured valid message to repeat its effect.",
+   def_zh:"攻擊者把攔到的舊有效訊息原封不動再送一次，讓動作重複發生。",
+   easy:"拿上次的門票再進場一次。",
+   vs:"加 timestamp 或 nonce 可防；單靠加密與簽章擋不住重送，因為舊訊息仍然合法。",
+   where:"段考常問 authentication 為何需要 nonce / timestamp。",
+   src:"ch16:6"},
+  {en:"SSL/TLS", zh:"安全通訊協定", ch:"16",
+   def_en:"Protocols that secure network sessions with a handshake, certificates, key exchange and symmetric encryption of the traffic.",
+   def_zh:"用握手、憑證、金鑰交換建立連線，之後用對稱加密保護資料的網路協定。",
+   easy:"進網站前先驗身分證、換一把臨時鑰匙，再開始講話。",
+   vs:"HTTPS 是 HTTP over TLS；TLS 本身不負責訊息不可否認（那要數位簽章）。",
+   src:"ch16:44"}
 ];
 const CHAPTERS=[
  {id:"ch6",  n:"6",  en:"Synchronization Tools",   zh:"同步工具"},
@@ -2792,8 +3238,23 @@ const rank=id=>PR[id]==="p0"?0:PR[id]==="p1"?1:2;
 
 /* ============ 狀態 ============ */
 const LS="osHub_v01";
-let state={read:{},terms:{},q:{},srs:{},fey:{},pomo:{date:"",n:0},today:{date:"",done:{}}};
+let state={read:{},terms:{},q:{},srs:{},fey:{},pomo:{date:"",n:0},today:{date:"",done:{}},teachRead:{},gameXP:0,gameBest:{},achv:{}};
 try{ state=Object.assign(state, JSON.parse(localStorage.getItem(LS)||"{}")); }catch(e){}
+if(!state.teachRead||typeof state.teachRead!=="object") state.teachRead={};
+if(typeof state.gameXP!=="number") state.gameXP=0;
+if(!state.gameBest||typeof state.gameBest!=="object") state.gameBest={};
+if(!state.achv||typeof state.achv!=="object") state.achv={};
+/* 連續天數：只在換日時 +1，同一天不重複計 */
+if(typeof state.dayStreak!=="number") state.dayStreak=0;
+if(typeof state.lastDay!=="string") state.lastDay="";
+(function touchDay(){
+  const t=todayStr();
+  if(state.lastDay===t) return;
+  const y=new Date(); y.setDate(y.getDate()-1);
+  const yStr=y.getFullYear()+"-"+String(y.getMonth()+1).padStart(2,"0")+"-"+String(y.getDate()).padStart(2,"0");
+  state.dayStreak = state.lastDay===yStr ? state.dayStreak+1 : 1;
+  state.lastDay=t;
+})();
 function save(){ try{ localStorage.setItem(LS, JSON.stringify(state)); }catch(e){} }
 
 /* ============ 渲染 ============ */
@@ -3194,7 +3655,39 @@ function renderResumeBar(){
   document.getElementById("resumeNext").addEventListener("click",()=>nextSec(s.id));
 }
 
-function updateProg(){  renderGoalBar(); renderPathCard(); renderResumeBar(); buildTOC();
+function renderRings(){
+  const rings=document.getElementById("chapRings"), row=document.getElementById("statRow");
+  if(!rings) return;
+  const teach=(typeof TEACH!=="undefined")?TEACH:[];
+  const exam=(typeof EXAM!=="undefined")?EXAM:[];
+  const C=2*Math.PI*24;
+  rings.innerHTML=CHAPTERS.map(c=>{
+    const t=teach.filter(x=>String(x.ch)===c.n);
+    const read=t.filter(x=>state.teachRead[x.id]).length;
+    const ex=exam.filter(x=>String(x.ch)===c.n);
+    const ok=ex.filter(x=>state.q[x.id]==="ok").length;
+    const p=t.length?read/t.length:0;
+    const off=C*(1-p);
+    return `<div class="ringCard">
+      <svg class="ring" viewBox="0 0 58 58" aria-hidden="true">
+        <circle class="rbg" cx="29" cy="29" r="24"></circle>
+        <circle class="rfg" cx="29" cy="29" r="24" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"></circle>
+      </svg>
+      <div class="ringTxt"><b>ch${c.n} ${esc(c.zh)}</b>
+        <span class="rr">段考卡 ${read}/${t.length}</span><br>
+        <span class="rr">演練「會」${ok}/${ex.length}</span></div></div>`;
+  }).join("");
+  const totalRead=Object.values(state.teachRead).filter(Boolean).length;
+  const m=state.xmockLast;
+  row.innerHTML=`
+    <span class="st">段考卡已讀 <b>${totalRead}/${teach.length}</b></span>
+    <span class="st">XP <b>${state.gameXP||0}</b></span>
+    <span class="st">連續複習 <b>${state.dayStreak||1}</b> 天</span>
+    <span class="st">模擬考最佳 <b>${m?(m.score+"/"+m.total):"—"}</b></span>
+    <span class="st">成就 <b>${Object.keys(state.achv||{}).length}</b></span>`;
+}
+
+function updateProg(){  renderGoalBar(); renderPathCard(); renderResumeBar(); buildTOC(); renderRings();
   const n=Object.values(state.read).filter(Boolean).length;
   const said=SECS.filter(s=>saidOK(s.id)).length;
   const top=document.getElementById("progTop");
@@ -3356,6 +3849,8 @@ function termBack(){
   if(typeof xState!=="undefined"&&xState&&xState.mode!=="hand"){ xState.mode="hand"; renderExam(); }
   const card=document.querySelector('details.handCard[data-handcard="'+o.id+'"]');
   if(!card) return;
+  let anc=card.parentElement;
+  while(anc&&anc!==document.body){ if(anc.tagName==="DETAILS") anc.open=true; anc=anc.parentElement; }
   card.open=true;
   const layers=[...card.querySelectorAll("details.hLayer")];
   layers.forEach((d,i)=>{ d.open=o.layers.indexOf(i)>=0; });
@@ -3382,7 +3877,7 @@ document.addEventListener("click",e=>{
 
 /* ============ 分頁切換 ============ */
 function goTab(tab){
-  document.querySelectorAll("nav button").forEach(x=>x.setAttribute("aria-current", x.dataset.tab===tab?"true":"false"));
+  document.querySelectorAll("[data-tab]").forEach(x=>x.setAttribute("aria-current", x.dataset.tab===tab?"true":"false"));
   ["learn","gloss","practice","exam","games","study","progress"].forEach(t=>{
     document.getElementById("tab-"+t).hidden = (t!==tab);
   });
@@ -3401,6 +3896,20 @@ document.querySelectorAll("nav button").forEach(b=>{
     window.scrollTo({top:0});
   });
 });
+/* 手機底部 tab bar：由分頁定義自動生成 */
+(function(){
+  const host=document.getElementById("tabBar");
+  if(!host) return;
+  const TAB_DEF=[["learn","學習"],["gloss","詞典"],["practice","練習"],
+                 ["exam","段考"],["games","遊戲"],["study","讀書"],["progress","進度"]];
+  host.innerHTML=TAB_DEF.map(([k,t])=>
+    `<button data-tab="${k}" aria-label="${t}" aria-current="${k==="learn"}">${t}</button>`).join("");
+  host.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
+    goTab(b.dataset.tab);
+    history.replaceState(null,"","#"+b.dataset.tab);
+    window.scrollTo({top:0});
+  }));
+})();
 
 /* ============ 章節目錄 · 滾動定位 ============ */
 function buildTOC(){
@@ -3459,6 +3968,17 @@ function jumpQ(id){
 
 function palData(){
   const out=[];
+  [["learn","學習區"],["gloss","詞典"],["practice","練習"],["exam","段考題"],
+   ["games","遊戲"],["study","讀書"],["progress","進度"]].forEach(([k,t])=>
+    out.push({k:"分頁",t,run:()=>{ goTab(k); window.scrollTo({top:0}); }}));
+  if(typeof TEACH!=="undefined"){
+    TEACH.forEach(c=>out.push({k:"段考卡",t:c.t_zh||c.t_en||c.id,d:c.t_en||"",
+      run:()=>openTeach("teach-"+c.id)}));
+  }
+  [["banker","安全序列闖關"],["page","頁面置換預測"],["rsa","RSA 鍛造廠"],
+   ["eat","EAT 賽跑"],["bits","位元手術台"],["match","觀念對對碰"],["boss","最終頭目"]]
+   .forEach(([g,t])=>out.push({k:"遊戲",t,d:"小遊戲",
+     run:()=>{ goTab("games"); goGame(g); window.scrollTo({top:0}); }}));
   SECS.forEach(s=>out.push({k:"章節",t:s.t_en,d:s.t_zh,run:()=>revealSection(s.id)}));
   GLOSS.forEach(g=>out.push({k:"名詞",t:g.en,d:g.zh,run:()=>openTerm(g.en)}));
   QB.forEach(q=>out.push({k:"題目",t:q.id,d:(q.q_zh||q.q_en||"").slice(0,44),run:()=>jumpQ(q.id)}));
@@ -3505,7 +4025,7 @@ document.addEventListener("keydown",e=>{
   const typing=tag==="input"||tag==="textarea"||tag==="select"||e.target.isContentEditable;
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){ e.preventDefault(); palOpen(); return; }
   if(typing||e.ctrlKey||e.metaKey||e.altKey) return;
-  const map={"1":"learn","2":"gloss","3":"practice","4":"games","5":"study","6":"progress"};
+  const map={"1":"learn","2":"gloss","3":"practice","4":"games","5":"study","6":"progress","7":"exam"};
   if(map[e.key]){ goTab(map[e.key]); history.replaceState(null,"","#"+map[e.key]); window.scrollTo({top:0}); }
   if(e.key==="/"){ e.preventDefault(); palOpen(); }
 });
@@ -4065,40 +4585,70 @@ function paintCoach(){
 }
 function clearCoach(){ coachLog=[]; paintCoach(); }
 
-/* ---- 遊戲一：Banker 安全序列 ---- */
-const BKG={
+/* ---- 遊戲一：Banker 安全序列（3 關卡） ---- */
+const BK_CLASSIC={
   av:[3,3,2],
   alloc:[[0,1,0],[2,0,0],[3,0,2],[2,1,1],[0,0,2]],
-  mx:[[7,5,3],[3,2,2],[9,0,2],[2,2,2],[4,3,3]]
+  mx:[[7,5,3],[3,2,2],[9,0,2],[2,2,2],[4,3,3]],
+  label:"課本經典題（3 資源）"
 };
-const bkNeed=i=>BKG.mx[i].map((v,j)=>v-BKG.alloc[i][j]);
+const BK_HW4={
+  av:[1,5,2,0],
+  alloc:[[1,2,2,1],[1,0,3,3],[1,2,1,0],[1,3,1,2],[0,2,1,1]],
+  mx:[[2,3,3,2],[2,2,3,4],[3,3,1,1],[1,3,1,2],[2,2,2,2]],
+  label:"作業風（4 資源）"
+};
+function bkRi(a,b){ return a+Math.floor(Math.random()*(b-a+1)); }
+function bkShuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function bkRandom(){
+  const N=5, R=3;
+  const av=[bkRi(0,2),bkRi(0,2),bkRi(0,2)];
+  const alloc=[], mx=[], perm=bkShuffle([0,1,2,3,4]);
+  let w=av.slice();
+  for(let k=0;k<N;k++){
+    const i=perm[k];
+    const al=[bkRi(0,3),bkRi(0,3),bkRi(0,3)];
+    const need=w.map(v=>bkRi(0,Math.max(0,Math.min(v,4))));
+    alloc[i]=al; mx[i]=al.map((a,j)=>a+need[j]);
+    w=w.map((v,j)=>v+al[j]);
+  }
+  return {av,alloc,mx,label:"隨機局（保證有解）"};
+}
+const BK_SETS=[BK_CLASSIC,BK_HW4,null];
+const bkNeed=(i,d=bg?bg.d:BK_CLASSIC)=>d.mx[i].map((v,j)=>v-d.alloc[i][j]);
 let bg=null;
 
-function bgStart(){
-  bg={work:BKG.av.slice(),done:[],order:[],wrong:0};
+function bgStart(setIdx){
+  const idx=Number.isInteger(setIdx)?setIdx:(bg?bg.level:0);
+  const d=idx===2?bkRandom():BK_SETS[idx];
+  bg={level:idx,d,work:d.av.slice(),done:[],order:[],wrong:0,t0:Date.now()};
   clearCoach();
-  say("課本經典題：Available = (3,3,2)，5 個程序。目標是排出一條安全序列。","n");
+  say(`第 ${idx+1} 關：${d.label}。Available = (${d.av.join(", ")})，${d.alloc.length} 個程序。目標是排出一條安全序列。`,"n");
   say("規則：Need = Max − Allocation。Need ≤ Work 才能跑；跑完 Work += Allocation。","n");
   coachHintFn=()=>{
-    const i=[0,1,2,3,4].find(k=>!bg.done.includes(k)&&bkNeed(k).every((v,j)=>v<=bg.work[j]));
+    const i=[...d.alloc.keys()].find(k=>!bg.done.includes(k)&&bkNeed(k,d).every((v,j)=>v<=bg.work[j]));
     if(i===undefined) say("現在找不到 Need ≤ Work 的程序，狀態不安全。","bad");
-    else say(`提示：P${i} 的 Need (${bkNeed(i).join(", ")}) 全部 ≤ Work (${bg.work.join(", ")})，現在就能跑。`,"ask");
+    else say(`提示：P${i} 的 Need (${bkNeed(i,d).join(", ")}) 全部 ≤ Work (${bg.work.join(", ")})，現在就能跑。`,"ask");
   };
   paintBg();
 }
 function bgPick(p){
   if(!bg||bg.done.includes(p)) return;
-  const need=bkNeed(p), ok=need.every((v,j)=>v<=bg.work[j]);
+  const d=bg.d, need=bkNeed(p,d), ok=need.every((v,j)=>v<=bg.work[j]);
   if(ok){
     bg.done.push(p); bg.order.push(p);
-    bg.work=bg.work.map((v,j)=>v+BKG.alloc[p][j]);
-    say(`✔ P${p}：Need (${need.join(", ")}) ≤ Work → 收回 Allocation (${BKG.alloc[p].join(", ")})，Work 變 (${bg.work.join(", ")})。`,"good");
-    if(bg.done.length===5){
-      say(`通關！安全序列 ${bg.order.map(k=>"P"+k).join(" → ")}${bg.wrong?`，中途錯了 ${bg.wrong} 次。`:"，零失誤。"} 安全序列不唯一：任何時刻符合 Need ≤ Work 的順序都合法，考試寫出一條就得分。`,"win");
+    bg.work=bg.work.map((v,j)=>v+d.alloc[p][j]);
+    say(`✔ P${p}：Need (${need.join(", ")}) ≤ Work → 收回 Allocation (${d.alloc[p].join(", ")})，Work 變 (${bg.work.join(", ")})。`,"good");
+    if(bg.done.length===d.alloc.length){
+      const secs=Math.round((Date.now()-bg.t0)/1000);
+      say(`通關！第 ${bg.level+1} 關安全序列 ${bg.order.map(k=>"P"+k).join(" → ")}${bg.wrong?`，中途錯了 ${bg.wrong} 次。`:"，零失誤。"} 安全序列不唯一：任何時刻符合 Need ≤ Work 的順序都合法，考試寫出一條就得分。`,"win");
+      xpAdd(bg.wrong===0?30:20, bg.wrong===0?"第 "+(bg.level+1)+" 關零失誤":"第 "+(bg.level+1)+" 關通過");
+      if(bg.wrong===0) achvUnlock("bk_clean","銀行家．零失誤");
+      if(bg.level<2) say(`按「下一關」進第 ${bg.level+2} 關。`,"n");
     }
   }else{
     bg.wrong++;
-    const bad=need.map((v,j)=>v>bg.work[j]?`R${"ABC"[j]} 要 ${v} 但只有 ${bg.work[j]}`:null).filter(Boolean).join("；");
+    const bad=need.map((v,j)=>v>bg.work[j]?`R${String.fromCharCode(65+j)} 要 ${v} 但只有 ${bg.work[j]}`:null).filter(Boolean).join("；");
     say(`✘ P${p} 不能先跑：${bad}。需求超過手上資源，硬排會卡死。`,"bad");
   }
   paintBg();
@@ -4106,22 +4656,26 @@ function bgPick(p){
 function paintBg(){
   const host=document.getElementById("bkBoard");
   if(!host||!bg) return;
+  const d=bg.d, n=d.alloc.length, R=d.av.length;
+  const head=`(${d.av.map((_,j)=>String.fromCharCode(65+j)).join(",")})`;
   let rows="";
-  for(let i=0;i<5;i++){
-    const done=bg.done.includes(i), nd=bkNeed(i), ok=!done&&nd.every((v,j)=>v<=bg.work[j]);
+  for(let i=0;i<n;i++){
+    const done=bg.done.includes(i), nd=bkNeed(i,d), ok=!done&&nd.every((v,j)=>v<=bg.work[j]);
     rows+=`<tr class="${done?"done":""}"><td><b>P${i}</b></td>
-      <td>${BKG.alloc[i].join(", ")}</td><td>${BKG.mx[i].join(", ")}</td><td>${nd.join(", ")}</td>
+      <td>${d.alloc[i].join(", ")}</td><td>${d.mx[i].join(", ")}</td><td>${nd.join(", ")}</td>
       <td>${done?"完成":ok?"≤ Work ✔":"&gt; Work ✘"}</td></tr>`;
   }
-  const btns=[0,1,2,3,4].filter(i=>!bg.done.includes(i))
+  const btns=[...Array(n).keys()].filter(i=>!bg.done.includes(i))
     .map(i=>`<button class="btn" data-p="${i}">跑 P${i}</button>`).join("");
+  const next=(bg.done.length===n&&bg.level<2)?`<button class="btn primary" id="bkNext">下一關 →</button>`:"";
   host.innerHTML=`
     <div class="dtable"><table>
-      <thead><tr><th>程序</th><th>Allocation (A,B,C)</th><th>Max (A,B,C)</th><th>Need (A,B,C)</th><th>檢查</th></tr></thead>
+      <thead><tr><th>程序</th><th>Allocation ${head}</th><th>Max ${head}</th><th>Need ${head}</th><th>檢查</th></tr></thead>
       <tbody>${rows}</tbody></table></div>
-    <p class="sub" style="margin:10px 0 4px">目前 Work = <b>(${bg.work.join(", ")})</b>　已排：<b>${bg.order.length?bg.order.map(k=>"P"+k).join(" → "):"—"}</b></p>
-    <div class="qbtns">${btns||`<span class="hl">全部排完，通關。</span>`}</div>`;
+    <p class="sub" style="margin:10px 0 4px">目前 Work = <b>(${bg.work.join(", ")})</b>　已排：<b>${bg.order.length?bg.order.map(k=>"P"+k).join(" → "):"—"}</b>　錯誤：<b>${bg.wrong}</b></p>
+    <div class="qbtns">${btns||`<span class="hl">全部排完，通關。</span>`}${next}</div>`;
   host.querySelectorAll("[data-p]").forEach(b=>b.addEventListener("click",()=>bgPick(+b.dataset.p)));
+  const nx=document.getElementById("bkNext"); if(nx) nx.addEventListener("click",()=>bgStart(bg.level+1));
 }
 
 /* ---- 遊戲二：頁面置換預測 ---- */
@@ -4214,6 +4768,9 @@ function pgFinish(){
   const tot=pg.refs.length;
   if(pg.asked){
     say(`結束：${pg.alg} 缺頁 ${pg.f} 次、命中 ${pg.h} 次（缺頁率 ${Math.round(pg.f/tot*100)}%）。你的預測 ${pg.good}/${pg.asked} 正確。${pg.good===pg.asked?"全對。":"換一個演算法再玩，比較踢法差在哪。"}`,"win");
+    xpAdd(pg.good*3,`${pg.alg} 預測 ${pg.good} 次正確`);
+    if(pg.asked>=5&&pg.good===pg.asked) achvUnlock("pg_streak","頁面置換．全對");
+    bestSet("page",pg.good); gameBestLine();
   }else if(pg.auto){
     say(`自動跑完：${pg.alg} 缺頁 ${pg.f} 次、命中 ${pg.h} 次（缺頁率 ${Math.round(pg.f/tot*100)}%）。按「重新開始」自己預測一次。`,"win");
   }
@@ -4241,40 +4798,436 @@ function pgPaint(){
   host.querySelectorAll(".frcard.ask").forEach(el=>el.addEventListener("click",()=>pgPick(+el.dataset.slot)));
 }
 
+/* ============ 遊戲共用：XP、toast、成就 ============ */
+function toastMsg(text){
+  const w=document.getElementById("toastWrap");
+  if(!w) return;
+  const d=document.createElement("div");
+  d.className="toast"; d.textContent=text;
+  w.appendChild(d);
+  setTimeout(()=>{ d.style.opacity="0"; d.style.transform="translateY(-6px)"; setTimeout(()=>d.remove(),220); },2400);
+}
+function xpAdd(n,why){
+  state.gameXP=(state.gameXP||0)+n;
+  save();
+  const el=document.getElementById("xpNum");
+  if(el) el.textContent=state.gameXP;
+  toastMsg(`+${n} XP · ${why||"練習"}`);
+}
+function achvUnlock(key,label){
+  if(state.achv[key]) return;
+  state.achv[key]=1; save();
+  toastMsg(`成就達成：${label}`);
+}
+function bestSet(key,val,low){
+  const cur=state.gameBest[key];
+  const better=cur===undefined || (low?val<cur:val>cur);
+  if(better){ state.gameBest[key]=val; save(); }
+  return better;
+}
+function gameBestLine(){
+  const el=document.getElementById("gameBestLine");
+  if(!el) return;
+  const b=state.gameBest||{};
+  const parts=[];
+  if(b.boss!==undefined) parts.push(`頭目 ${b.boss} 分`);
+  if(b.match!==undefined) parts.push(`配對 ${b.match} 步`);
+  if(b.eat!==undefined) parts.push(`EAT ${b.eat}/5`);
+  if(b.rsa!==undefined) parts.push(`RSA ${b.rsa}/5`);
+  el.textContent = parts.length?`最佳：${parts.join("・")}`:"玩一局就會記錄最佳成績";
+}
+function setBossHint(fn){ coachHintFn=fn; }
+
+/* ---- 遊戲二：頁面置換預測（升級：連擊與成就） ---- */
+
+/* ---- 遊戲三：RSA 鍛造廠 ---- */
+const RSA_LV=[
+  {p:7,q:13,e:5,m:69},
+  {p:3,q:11,e:7,m:5},
+  {p:5,q:11,e:3,m:17},
+  {p:11,q:13,e:7,m:9},
+  {p:17,q:23,e:5,m:88}
+];
+let rsaF={lv:0,solved:0};
+function rsInverse(a,m){
+  let oldR=a,r=m,oldS=1,s=0;
+  while(r!==0){ const q=Math.floor(oldR/r); [oldR,r]=[r,oldR-q*r]; [oldS,s]=[s,oldS-q*s]; }
+  return ((oldS%m)+m)%m;
+}
+function rsPowMod(b,e,m){
+  let r=1; b%=m;
+  while(e>0){ if(e&1) r=(r*b)%m; b=(b*b)%m; e=Math.floor(e/2); }
+  return r;
+}
+function rsaFacts(lv){
+  const N=lv.p*lv.q, phi=(lv.p-1)*(lv.q-1), d=rsInverse(lv.e,phi), c=rsPowMod(lv.m,lv.e,N);
+  return {N,phi,d,c};
+}
+function rsaFRender(){
+  const host=document.getElementById("rsaForm");
+  if(!host) return;
+  const lv=RSA_LV[rsaF.lv], f=rsaFacts(lv);
+  const rows=[["N = p·q","rsaN",f.N],["φ(N) = (p−1)(q−1)","rsaPhi",f.phi],["d（e·d mod φ = 1）","rsaD",f.d],["c = m^e mod N","rsaC",f.c]];
+  host.innerHTML=`<div class="gmeta"><span id="rsaLv">第 ${rsaF.lv+1} / ${RSA_LV.length} 關</span><span>p = ${lv.p}，q = ${lv.q}，e = ${lv.e}，m = ${lv.m}</span></div>`+
+    rows.map(([lab,id])=>`<div class="rrow"><label for="${id}">${lab}</label><input id="${id}" inputmode="numeric" autocomplete="off" placeholder="填答案"><span class="mk" id="${id}mk"></span></div>`).join("");
+  const lvl=document.getElementById("rsaLv");
+  if(lvl) lvl.textContent=`第 ${rsaF.lv+1} / ${RSA_LV.length} 關`;
+  const given=document.getElementById("rsaGiven");
+  if(given) given.innerHTML=`p = <b>${lv.p}</b>，q = <b>${lv.q}</b>，e = <b>${lv.e}</b>，m = <b>${lv.m}</b>。依序填 N、φ(N)、d、c，每格都要自己算。`;
+  setBossHint(()=>{
+    const l=RSA_LV[rsaF.lv];
+    say(`第一步：N = ${l.p} × ${l.q} = ?。第二步：φ = (${l.p}−1)×(${l.q}−1)。第三步：找 d 使 ${l.e}·d mod φ = 1。第四步：c = ${l.m}^${l.e} mod N。`,"ask");
+  });
+}
+function rsaFCheck(){
+  const lv=RSA_LV[rsaF.lv], f=rsaFacts(lv);
+  const tests=[["rsaN",f.N],["rsaPhi",f.phi],["rsaD",f.d],["rsaC",f.c]];
+  let all=true;
+  tests.forEach(([id,want])=>{
+    const el=document.getElementById(id), mk=document.getElementById(id+"mk");
+    if(!el) return;
+    const val=el.value.trim()===""?NaN:Number(el.value);
+    const ok=val===want;
+    el.classList.toggle("ok",ok); el.classList.toggle("bad",!ok);
+    if(mk) mk.textContent=ok?"✓":"✕";
+    if(!ok) all=false;
+  });
+  if(all){
+    say(`✔ 第 ${rsaF.lv+1} 關全對：N = ${f.N}，φ = ${f.phi}，d = ${f.d}，c = ${f.c}。驗算：${lv.e}×${f.d} mod ${f.phi} = 1，所以 ${f.c}^${f.d} mod ${f.N} 會回到 ${lv.m}。`,"good");
+    rsaF.solved++;
+    xpAdd(15,`RSA 第 ${rsaF.lv+1} 關`);
+    if(rsaF.lv<RSA_LV.length-1){
+      rsaF.lv++; rsaFRender();
+      const g=document.getElementById("rsaGiven"); if(g) g.innerHTML+=`<br><b>進到第 ${rsaF.lv+1} 關，數字換了，步驟一樣。</b>`;
+    }else{
+      say(`五關全部完成。RSA 考場就這五步：N → φ → d → c → 驗算。`,"win");
+      bestSet("rsa",5); gameBestLine();
+      achvUnlock("rsa_forge","RSA 鍛造．五關全破");
+      const host=document.getElementById("rsaForm");
+      if(host) host.innerHTML=`<p class="hl">五關完成。按「重設本局」再玩一次。</p>`;
+    }
+  }else{
+    say(`還有格子不對。回頭看：φ 是 (p−1)(q−1)，不是 N−1；d 的條件是 e·d 除以 φ 餘 1。`,"bad");
+  }
+}
+
+/* ---- 遊戲四：EAT 賽跑 ---- */
+const EAT_EN=2, EAT_M=50;
+let eatF={round:0,score:0,target:80,asked:false};
+function eatFCalc(h){ return (EAT_EN+EAT_M)*h + (EAT_EN+2*EAT_M)*(1-h); }
+function eatFRender(){
+  const host=document.getElementById("eatBox");
+  if(!host) return;
+  host.innerHTML=`
+    <div class="gmeta"><span>ε = ${EAT_EN} ns（TLB）</span><span>m = ${EAT_M} ns（記憶體）</span><span>第 ${eatF.round+1} / 5 題</span><span>得分 ${eatF.score}</span></div>
+    <label class="sub" style="display:block;margin:6px 0 0">命中率 h = <b id="eatH">${(eatF.target/100).toFixed(2)}</b>
+      <input class="slider" type="range" id="eatSlider" min="5" max="99" step="1" value="${eatF.target}"></label>
+    <div class="eatGrid">
+      <label class="sub" style="margin:0">你的 EAT（ns）
+        <input id="eatAns" inputmode="decimal" autocomplete="off" placeholder="例如 62.0" style="width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;font:600 16px/1.3 ui-monospace,Consolas,monospace"></label>
+      <div style="display:flex;align-items:flex-end"><button class="btn primary" id="eatCheck" style="width:100%">驗算</button></div>
+    </div>
+    <div id="eatOut" aria-live="polite"></div>`;
+  const sl=document.getElementById("eatSlider");
+  sl.addEventListener("input",()=>{
+    eatF.target=+sl.value;
+    document.getElementById("eatH").textContent=(eatF.target/100).toFixed(2);
+  });
+  document.getElementById("eatCheck").addEventListener("click",eatFCheck);
+  setBossHint(()=>{
+    const h=eatF.target/100;
+    say(`EAT = h(ε+m) + (1−h)(ε+2m)。命中時一次 TLB 加一次記憶體；未命中時 TLB 一次加記憶體兩次。現在 h = ${h.toFixed(2)}。`,"ask");
+  });
+}
+function eatFCheck(){
+  if(eatF.asked) return;
+  const el=document.getElementById("eatAns");
+  const val=Number(el.value);
+  const h=eatF.target/100, want=eatFCalc(h);
+  const hit=(EAT_EN+EAT_M)*h, miss=(EAT_EN+2*EAT_M)*(1-h);
+  const ok=Math.abs(val-want)<=0.2;
+  eatF.asked=true;
+  const out=document.getElementById("eatOut");
+  out.innerHTML=`<div class="cbub ${ok?"good":"bad"}" style="margin-top:8px">
+    正確 EAT = ${hit.toFixed(2)}（命中 ${(h*100).toFixed(0)}%）+ ${miss.toFixed(2)}（未命中 ${(100-h*100).toFixed(0)}%）= <b>${want.toFixed(2)} ns</b>。
+    ${ok?"你算對了。":`你填 ${Number.isFinite(val)?val:"空白"}，差 ${Math.abs(val-want).toFixed(2)} ns。`}</div>`;
+  if(ok){ eatF.score++; xpAdd(8,"EAT 答對"); }
+  const btn=document.createElement("button");
+  btn.className="btn primary"; btn.style.marginTop="8px";
+  btn.textContent=eatF.round<4?"下一題 →":"看成績";
+  btn.addEventListener("click",()=>{
+    if(eatF.round<4){ eatF.round++; eatF.target=5+Math.floor(Math.random()*95); eatF.asked=false; eatFRender(); }
+    else eatFFinish();
+  });
+  out.appendChild(btn);
+}
+function eatFFinish(){
+  const host=document.getElementById("eatBox");
+  if(!host) return;
+  const best=bestSet("eat",eatF.score); gameBestLine();
+  host.innerHTML=`<div class="eatBig">${eatF.score} / 5</div>
+    <p class="sub">${eatF.score>=4?"命中率對 EAT 的影響抓到了。":"記住兩條路徑：命中 52 ns、未命中 102 ns，加權平均就是 EAT。"} ${best?"新紀錄。":""}</p>
+    <button class="btn primary" id="eatAgain">再跑一次</button>`;
+  document.getElementById("eatAgain").addEventListener("click",()=>{ eatF={round:0,score:0,target:80,asked:false}; eatFRender(); });
+  if(eatF.score===5) achvUnlock("eat_perfect","EAT 賽跑．五題全對");
+  say(`結束：${eatF.score}/5。EAT = ${EAT_EN}·h + ${EAT_M} + (${EAT_M})·(1−h) 的展開就是 h(ε+m)+(1−h)(ε+2m)。`,"win");
+}
+
+/* ---- 遊戲五：位元手術台 ---- */
+const BT_SIZES=[{n:"1 KB",v:1024},{n:"4 KB",v:4096},{n:"2 MB",v:2097152},{n:"64 KB",v:65536}];
+let bitsF={addr:32,page:4096,lv:2,splits:[10,10]};
+function btLog2(n){ return Math.round(Math.log(n)/Math.log(2)); }
+function bitsFDefaults(){
+  const off=btLog2(bitsF.page), p=bitsF.addr-off, base=Math.floor(p/bitsF.lv), rem=p-base*bitsF.lv;
+  bitsF.splits=[...Array(bitsF.lv)].map((_,i)=>base+(i<rem?1:0));
+}
+function bitsFRender(){
+  const host=document.getElementById("bitsBox");
+  if(!host) return;
+  const off=btLog2(bitsF.page), p=bitsF.addr-off;
+  const sum=bitsF.splits.reduce((a,b)=>a+b,0);
+  const okSum=sum===p;
+  const names=["p1","p2","p3","p4"];
+  const bar=`<div class="bits" role="img" aria-label="位元切分圖">
+    ${bitsF.splits.map((b,i)=>`<span class="b${i}" style="flex-grow:${Math.max(b,0.4)}">${names[i]} ${b}</span>`).join("")}
+    <span class="b3" style="flex-grow:${Math.max(off,0.4)}">offset ${off}</span>
+    ${okSum?"":`<span class="off" style="flex-grow:1">差 ${p-sum} bit</span>`}
+  </div>`;
+  const rows=bitsF.splits.map((b,i)=>`<div class="rrow"><label>${names[i]} 位元數</label>
+    <input id="btIn${i}" data-i="${i}" inputmode="numeric" value="${b}"><span class="mk">${b>=0?"":""}</span></div>`).join("");
+  const totalBits=bitsF.addr;
+  host.innerHTML=`
+    <div class="gset">
+      <label>位址位元<select id="btAddr"><option value="32"${bitsF.addr===32?" selected":""}>32-bit</option><option value="64"${bitsF.addr===64?" selected":""}>64-bit</option></select></label>
+      <label>頁大小<select id="btPage">${BT_SIZES.map(s=>`<option value="${s.v}"${s.v===bitsF.page?" selected":""}>${s.n}</option>`).join("")}</select></label>
+      <label>層數<select id="btLv">${[1,2,3,4].map(n=>`<option${n===bitsF.lv?" selected":""}>${n}</option>`).join("")}</select></label>
+      <button class="btn" id="btAuto">自動切分</button>
+    </div>
+    <p class="sub" style="margin:2px 0 0">邏輯位址 <b>${totalBits}</b> bit − offset <b>${off}</b> bit = 頁號 <b>${p}</b> bit。${bitsF.addr===64?"64-bit 需要 3 層以上才放得下單張表。":""}</p>
+    ${bar}
+    ${rows}
+    <div id="btOut" aria-live="polite"></div>`;
+  document.getElementById("btAddr").addEventListener("change",e=>{ bitsF.addr=+e.target.value; bitsFDefaults(); bitsFRender(); });
+  document.getElementById("btPage").addEventListener("change",e=>{ bitsF.page=+e.target.value; bitsFDefaults(); bitsFRender(); });
+  document.getElementById("btLv").addEventListener("change",e=>{ bitsF.lv=+e.target.value; bitsFDefaults(); bitsFRender(); });
+  document.getElementById("btAuto").addEventListener("click",()=>{ bitsFDefaults(); bitsFRender(); });
+  host.querySelectorAll("input[data-i]").forEach(inp=>{
+    inp.addEventListener("input",()=>{
+      const i=+inp.dataset.i, v=Math.max(0,Math.min(bitsF.addr,Math.floor(Number(inp.value)||0)));
+      bitsF.splits[i]=v; bitsFRender();
+      setTimeout(()=>{ const n=document.getElementById("btIn"+i); if(n){ n.focus(); n.setSelectionRange(String(v).length,String(v).length); } },0);
+    });
+  });
+  const out=document.getElementById("btOut");
+  if(okSum){
+    const entries=bitsF.splits.map(b=>Math.pow(2,b));
+    out.innerHTML=`<div class="cbub good" style="margin-top:8px">切分正確：${bitsF.splits.map((b,i)=>`${names[i]}=${b}`).join("、")}，合計 ${sum} = ${p} bit。
+      每層 entry 數 ${entries.map(v=>v.toLocaleString()).join(" / ")}；假設每個 entry 4 bytes，每張表 ${entries.map(v=>(v*4).toLocaleString()+" B").join(" / ")}。</div>`;
+  }else{
+    out.innerHTML=`<div class="cbub bad" style="margin-top:8px">目前合計 ${sum} bit，必須等於頁號 ${p} bit（位址 ${bitsF.addr} − offset ${off}）。</div>`;
+  }
+  setBossHint(()=>say(`先把位址拆成 offset 與頁號：offset = log2(頁大小) = ${off}，頁號 = ${bitsF.addr} − ${off} = ${p}。再把 ${p} bit 平均分給 ${bitsF.lv} 層。`,"ask"));
+}
+
+/* ---- 遊戲六：觀念對對碰 ---- */
+let matchF={left:[],right:[],sel:null,matched:0,wrong:0,moves:0,name:""};
+function matchFPick(){
+  const pool=GLOSS.filter(g=>g.en&&g.zh).slice();
+  for(let i=pool.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [pool[i],pool[j]]=[pool[j],pool[i]]; }
+  const pick=pool.slice(0,8);
+  matchF={left:pick.map((g,i)=>({i,txt:g.en})),right:pick.map((g,i)=>({i,txt:g.zh})),sel:null,matched:0,wrong:0,moves:0,name:"中英對照"};
+  const sh=a=>{ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+  sh(matchF.left); sh(matchF.right);
+  matchFRender();
+}
+function matchFRender(){
+  const host=document.getElementById("matchBox");
+  if(!host) return;
+  const L=matchF.left.map(o=>`<button class="mbtn${o.done?" done":""}${matchF.sel===o.i?" sel":""}" data-side="L" data-i="${o.i}">${esc(o.txt)}</button>`).join("");
+  const R=matchF.right.map(o=>`<button class="mbtn${o.done?" done":""}" data-side="R" data-i="${o.i}">${esc(o.txt)}</button>`).join("");
+  host.innerHTML=`<div class="gmeta"><span>配對 ${matchF.matched} / 8</span><span>錯誤 ${matchF.wrong}</span><span>已翻 ${matchF.moves} 次</span></div>
+    <p class="sub" style="margin:0 0 8px">左邊英文、右邊中文。先點左再點右，配對成功會變灰。</p>
+    <div class="mgrid"><div>${L}</div><div>${R}</div></div>
+    <div id="matchOut" aria-live="polite"></div>`;
+  host.querySelectorAll(".mbtn").forEach(b=>b.addEventListener("click",()=>matchFTap(b.dataset.side,+b.dataset.i)));
+  setBossHint(()=>{
+    if(matchF.matched>=8){ say("這一局配完了。按「重設本局」換一批名詞。","ask"); return; }
+    const left=matchF.left.find(o=>!o.done);
+    const zh=matchF.right.find(o=>o.i===left.i);
+    say(`找找看：${left.txt} 的中文是「${zh?zh.txt:"?"}」那一張。`,"ask");
+  });
+}
+function matchFTap(side,i){
+  if(side==="L"){ matchF.sel=i; matchFRender(); return; }
+  if(matchF.sel===null){ say("先點左邊一個英文名詞，再點右邊的中文。","n"); return; }
+  const leftIdx=matchF.sel;
+  const l=matchF.left.find(o=>o.i===leftIdx), r=matchF.right.find(o=>o.i===i);
+  matchF.moves++;
+  if(leftIdx===i){
+    l.done=r.done=true; matchF.matched++;
+    say(`✔ ${l.txt} ↔ ${r.txt}，配對成功。`,"good");
+    if(matchF.matched===8){
+      xpAdd(20,"配對完成");
+      bestSet("match",matchF.moves,true); gameBestLine();
+      if(matchF.moves===8) achvUnlock("match_perfect","對對碰．零失誤");
+      say(`本局完成：8 對，翻了 ${matchF.moves} 次，錯誤 ${matchF.wrong} 次。${matchF.moves===8?"零失誤。":""}`,"win");
+    }
+  }else{
+    matchF.wrong++;
+    say(`✘ ${l.txt} 不是「${r.txt}」。再找一次，記住它們的位置。`,"bad");
+  }
+  matchF.sel=null;
+  matchFRender();
+}
+
+/* ---- 遊戲七：最終頭目 ---- */
+let bossF={qs:[],i:0,lives:3,score:0,combo:0,locked:false,done:false};
+function bossFBuild(){
+  const pool=GLOSS.filter(g=>g.en&&g.def_zh);
+  const bag=[]; const used=new Set();
+  while(bag.length<12 && used.size<pool.length){
+    let k; do{ k=Math.floor(Math.random()*pool.length); }while(used.has(k)); used.add(k);
+    const right=pool[k];
+    const opts=[right];
+    while(opts.length<4){
+      const o=pool[Math.floor(Math.random()*pool.length)];
+      if(!opts.some(x=>x===o)) opts.push(o);
+    }
+    for(let i=opts.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [opts[i],opts[j]]=[opts[j],opts[i]]; }
+    bag.push({q:right,opts});
+  }
+  return bag;
+}
+function bossFRender(){
+  const host=document.getElementById("bossBox");
+  if(!host) return;
+  if(bossF.done){
+    const best=bestSet("boss",bossF.score); gameBestLine();
+    host.innerHTML=`<div class="eatBig">${bossF.score} 分</div>
+      <p class="sub">${bossF.lives>0?"12 題全部答完。":"三條命用完，這輪結束。"} ${best?"新紀錄。":"最高分 "+state.gameBest.boss+"。"}</p>
+      <button class="btn primary" id="bossAgain">再挑戰一次</button>`;
+    document.getElementById("bossAgain").addEventListener("click",()=>{ bossF={qs:bossFBuild(),i:0,lives:3,score:0,combo:0,locked:false,done:false}; bossFRender(); });
+    if(bossF.score>=100) achvUnlock("boss_100","最終頭目．100 分");
+    return;
+  }
+  const q=bossF.qs[bossF.i];
+  host.innerHTML=`<div class="gmeta"><span class="hearts">${"♥".repeat(bossF.lives)}${"♡".repeat(3-bossF.lives)}</span>
+      <span>第 ${bossF.i+1} / ${bossF.qs.length} 題</span><span>分數 ${bossF.score}</span><span>連擊 ${bossF.combo}</span></div>
+    <p style="font-size:16px;margin:6px 0 4px"><b>「${esc(q.q.en)}」</b>是哪一個名詞的定義？</p>
+    <div id="bossOpts">${q.opts.map((o,k)=>`<button class="bossOpt" data-k="${k}">${esc(o.def_zh)}</button>`).join("")}</div>
+    <div id="bossOut" aria-live="polite"></div>`;
+  host.querySelectorAll(".bossOpt").forEach(b=>b.addEventListener("click",()=>bossFPick(b,+b.dataset.k)));
+  setBossHint(()=>say(`提示：先想這個名詞屬於哪一章，再排除明顯不同章的選項。`,"ask"));
+}
+function bossFPick(btn,k){
+  if(bossF.locked) return;
+  bossF.locked=true;
+  const q=bossF.qs[bossF.i];
+  const right=q.opts.findIndex(o=>o===q.q);
+  const rightBtn=document.querySelector(`#bossOpts .bossOpt[data-k="${right}"]`);
+  if(rightBtn) rightBtn.classList.add("good");
+  const out=document.getElementById("bossOut");
+  if(k===right){
+    bossF.combo++;
+    const gain=10+Math.max(0,(bossF.combo-1)*5);
+    bossF.score+=gain;
+    out.innerHTML=`<div class="cbub good" style="margin-top:8px">✔ 答對，+${gain} 分（連擊 ${bossF.combo}）。</div>`;
+    if(bossF.combo>=5) achvUnlock("boss_combo","頭目．五連擊");
+  }else{
+    btn.classList.add("bad");
+    bossF.lives--; bossF.combo=0;
+    out.innerHTML=`<div class="cbub bad" style="margin-top:8px">✘ 這是「${esc(q.q.en)}」的定義。答錯扣一條命。</div>`;
+  }
+  const next=document.createElement("button");
+  next.className="btn primary"; next.style.marginTop="8px";
+  const end=bossF.lives<=0||bossF.i>=bossF.qs.length-1;
+  next.textContent=end?"看結果":"下一題 →";
+  next.addEventListener("click",()=>{
+    if(bossF.lives<=0||bossF.i>=bossF.qs.length-1){ bossF.done=true; xpAdd(Math.round(bossF.score/2),"頭目戰"); }
+    else bossF.i++;
+    bossF.locked=false;
+    bossFRender();
+  });
+  out.appendChild(next);
+}
+
 /* ---- 掛載 ---- */
 let gCur="banker";
+function gBankerMount(host){
+  host.innerHTML=`<div class="card">
+    <div class="gset">
+      <label>關卡<select id="bkLv">
+        <option value="0">1 · 課本經典（3 資源）</option>
+        <option value="1">2 · 作業風（4 資源）</option>
+        <option value="2">3 · 隨機局（每次不同）</option>
+      </select></label>
+    </div>
+    <div id="bkBoard"></div></div>`;
+  document.getElementById("bkLv").addEventListener("change",e=>bgStart(+e.target.value));
+  bgStart(0);
+}
+function gPageMount(host){
+  host.innerHTML=`<div class="card">
+    <div class="gset">
+      <label>演算法<select id="pgAlg"><option>FIFO</option><option>LRU</option><option>OPT</option></select></label>
+      <label>頁框數<select id="pgFr"><option>3</option><option>4</option></select></label>
+      <label class="grow">參考字串（空白或逗號分隔）<input id="pgRef" value="${PG_REF.join(" ")}"></label>
+    </div>
+    <div id="pgBoard"></div>
+    <div class="qbtns" style="margin-top:12px">
+      <button class="btn" id="pgAuto">自動跑完（看解答）</button>
+      <button class="btn" id="pgAgain">重新開始</button>
+    </div></div>`;
+  ["pgAlg","pgFr","pgRef"].forEach(k=>document.getElementById(k).addEventListener("change",()=>pgStart()));
+  document.getElementById("pgAgain").addEventListener("click",()=>pgStart());
+  document.getElementById("pgAuto").addEventListener("click",()=>pgStart(true));
+  pgStart();
+}
+function gRsaMount(host){
+  rsaF={lv:0,solved:0};
+  host.innerHTML=`<div class="card">
+    <p class="sub" id="rsaGiven" style="margin:0 0 6px"></p>
+    <div id="rsaForm"></div>
+    <div class="qbtns" style="margin-top:12px">
+      <button class="btn primary" id="rsaCheck">驗算</button>
+      <button class="btn" id="rsaHintBtn">提示</button>
+    </div></div>`;
+  document.getElementById("rsaCheck").addEventListener("click",rsaFCheck);
+  document.getElementById("rsaHintBtn").addEventListener("click",()=>coachHintFn());
+  rsaFRender();
+}
+function gEatMount(host){
+  eatF={round:0,score:0,target:80,asked:false};
+  host.innerHTML=`<div class="card"><div id="eatBox"></div></div>`;
+  eatFRender();
+}
+function gBitsMount(host){
+  host.innerHTML=`<div class="card"><div id="bitsBox"></div></div>`;
+  bitsFDefaults(); bitsFRender();
+}
+function gMatchMount(host){
+  host.innerHTML=`<div class="card"><div id="matchBox"></div></div>`;
+  matchFPick();
+}
+function gBossMount(host){
+  bossF={qs:bossFBuild(),i:0,lives:3,score:0,combo:0,locked:false,done:false};
+  host.innerHTML=`<div class="card"><div id="bossBox"></div></div>`;
+  bossFRender();
+}
+const GAME_MOUNT={banker:gBankerMount,page:gPageMount,rsa:gRsaMount,eat:gEatMount,bits:gBitsMount,match:gMatchMount,boss:gBossMount};
 function mountGame(id){
   const host=document.getElementById("gMount");
   if(!host) return;
   host.dataset.g=id;
-  if(id==="page"){
-    host.innerHTML=`<div class="card">
-      <div class="gset">
-        <label>演算法<select id="pgAlg"><option>FIFO</option><option>LRU</option><option>OPT</option></select></label>
-        <label>頁框數<select id="pgFr"><option>3</option><option>4</option></select></label>
-        <label class="grow">參考字串（空白或逗號分隔）<input id="pgRef" value="${PG_REF.join(" ")}"></label>
-      </div>
-      <div id="pgBoard"></div>
-      <div class="qbtns" style="margin-top:12px">
-        <button class="btn" id="pgAuto">自動跑完（看解答）</button>
-        <button class="btn" id="pgAgain">重新開始</button>
-      </div></div>`;
-    ["pgAlg","pgFr","pgRef"].forEach(k=>document.getElementById(k).addEventListener("change",()=>pgStart()));
-    document.getElementById("pgAgain").addEventListener("click",()=>pgStart());
-    document.getElementById("pgAuto").addEventListener("click",()=>pgStart(true));
-    pgStart();
-  }else{
-    host.innerHTML=`<div class="card">
-      <p class="sub" style="margin:0 0 8px">課本經典題：Available = <b>(3,3,2)</b>。依序點程序排出安全序列；一次排錯會扣一次紀錄。</p>
-      <div id="bkBoard"></div></div>`;
-    bgStart();
-  }
+  clearCoach();
+  const f=GAME_MOUNT[id]||GAME_MOUNT.banker;
+  f(host);
+  const xn=document.getElementById("xpNum"); if(xn) xn.textContent=state.gameXP||0;
+  gameBestLine();
 }
 function goGame(id){
   gCur=id;
   document.querySelectorAll(".gchip[data-g]").forEach(b=>b.classList.toggle("on",b.dataset.g===id));
-  const host=document.getElementById("gMount");
-  if(host.dataset.g===id && host.children.length && ((id==="page"&&pg)||(id==="banker"&&bg))) return;
   mountGame(id);
 }
 document.querySelectorAll(".gchip[data-g]").forEach(b=>b.addEventListener("click",()=>goGame(b.dataset.g)));
@@ -4292,7 +5245,7 @@ renderGloss("");
 
 /* ============ 段考題（使用者指定清單） ============ */
 const EX_KIND={def:"名詞解釋",qa:"問答",calc:"計算"};
-const EXAM=[
+var EXAM=[
 {id:"x-banker", ch:"8", kind:"calc", eng:"banker", t:"銀行家演算法計算", t_en:"Banker's Algorithm",
  src:"star", star:"P0", ref:"slide 29–31",
  q:"給定 5 個執行緒的 Allocation、Max 與 Available，先算 Need，再找出安全序列，最後判斷一筆請求可否核准。",
@@ -4504,7 +5457,7 @@ function genRsa(){
 }
 
 /* --- 段考題 UI --- */
-const xState={open:{},seq:[],seqOwner:0,mode:"drill",filter:"all",mock:null,timer:null};
+const xState={open:{},seq:[],seqOwner:0,mode:"drill",filter:"all",tfilter:"all",mock:null,timer:null};
 let xSeqUid=0;
 const xG=id=>(state.exam&&state.exam[id])||"";
 const xGTxt=g=>g==="ok"?"會":g==="mid"?"半":g==="bad"?"不會":"";
@@ -6895,25 +7848,736 @@ function handHptCard(){
     ["<b>2</b> 層","<b>4</b> 個量","<b>3</b> 個完整範例","預估 <b>9</b> 分鐘","對應 ch9 345–400"]);
 }
 
+/* ============ 段考 18 題：五段式零基礎教學 ============ */
+/* 內容規則：英文在前、中文緊接；«term» 會變成可點名詞，其餘文字一律 esc。 */
+function tx(s){
+  return esc(s).replace(/«([^»\n]{1,40})»/g,(m,k)=>`<a class="termLink" href="#" data-jterm="${esc(k)}">${esc(k)}</a>`);
+}
+var TEACH_PRIMER=[
+  {en:"Process vs. Thread",zh:"行程與執行緒",plain:"A process owns memory; a thread is the unit the CPU schedules inside it.",
+   role:"段考說 thread 就是 concern 銀行家與同步題的主角：資源分給 thread，不是 process。"},
+  {en:"Critical section",zh:"臨界區",plain:"The part of code that touches shared data and must run by one thread at a time.",
+   role:"monitor、semaphore、wait／signal 全在保護 critical section。"},
+  {en:"Semaphore",zh:"號誌",plain:"An integer with wait() and signal(); its value counts free resources, negatives count waiters.",
+   role:"S 初值 1 就是互斥鎖；初值 0 用來等事件。"},
+  {en:"Monitor",zh:"監視器",plain:"A class with shared data plus methods; the language allows only one thread inside at a time.",
+   role:"condition variable 的 wait／signal 只在 monitor 內有意義。"},
+  {en:"Logical vs. physical address",zh:"邏輯位址與實體位址",plain:"The CPU emits a logical address; the MMU translates it to a physical address in RAM.",
+   role:"page、TLB、階層頁表都在處理這個轉換。"},
+  {en:"Page, frame, PTE, TLB, page fault",zh:"分頁五件套",plain:"A page is the logical block, a frame is the physical block, a PTE maps one to the other, the TLB caches the mapping, and a page fault means the page is not in memory.",
+   role:"這五個字會一起出現在第 4 題與 ch10 的每一題。"}
+];
+var TEACH=[];
+
+/* --- 卡片建構器 --- */
+const T_LAYER_T=["①","②","③","④","⑤"];
+function tBadges(c){
+  const b=[];
+  if(c.star) b.push(`<span class="bg p0">★ ${esc(c.star)}</span>`);
+  if(c.hwKind==="hw") b.push(`<span class="bg hw">作業 ${esc(c.hwNote)}</span>`);
+  else b.push(`<span class="bg limit">簡報限定</span>`);
+  b.push(`<span class="tTime">約 ${c.mins} 分鐘</span>`);
+  return `<span class="tBadges">${b.join("")}</span>`;
+}
+function tLayer(i,c,title,tag,inner){
+  const id=`${c.id}-t${i}`;
+  return `<details class="hLayer" id="${id}"${i===0?" open":""}>
+    <summary>${T_LAYER_T[i]} ${esc(title)}<span class="tag">${esc(tag)}</span></summary>
+    <div class="hLayB">${inner}</div></details>`;
+}
+function tVocab(rows){
+  if(!rows||!rows.length) return "";
+  return `<details class="tVocab"><summary></summary><div class="hTw wrap" style="max-width:100%">
+    <table><thead><tr><th class="l">English</th><th class="l">中文</th><th class="l">考卷上怎麼出現</th></tr></thead>
+    <tbody>${rows.map(r=>`<tr><td class="l"><b>${esc(r[0])}</b></td><td class="l">${esc(r[1])}</td><td class="l">${tx(r[2])}</td></tr>`).join("")}</tbody></table>
+  </div></details>`;
+}
+function tCard(c){
+  const it=xItem(c.id);
+  if(!it) return "";
+  const read=!!state.teachRead[c.id];
+  const pre=(c.pre||[]).map(p=>`<div><span class="pe">${esc(p.en)}</span><span class="pz">${esc(p.zh)}</span>
+    <p>${tx(p.plain)}</p><p class="role">本題角色：${tx(p.role)}</p></div>`).join("");
+  const l0=`<div class="tPre">${pre}</div>`;
+  const l1=`<p class="tSrc">來源：<b>${esc(c.srcNote)}</b>${c.star?"・老師打星，必考":"・簡報有講、本卷未打星"}</p>
+    <ul class="tPt">${(c.slide||[]).map(p=>`<li><span class="en">${esc(p.en)}</span><span class="zh">${tx(p.zh)}</span></li>`).join("")}</ul>`;
+  let l2;
+  if(c.hwKind==="hw"){
+    const h=c.hw||{};
+    l2=`<p class="tSrc">作業對照：<b>${esc(c.hwNote)}</b>。考卷常把作業題換一組數字，步驟完全一樣。</p>
+      <div class="hPaper"><div class="ph"><span>HOMEWORK</span><span>${esc(c.hwNote)}</span></div>
+      <p class="hP"><b>${esc(h.en||"")}</b></p><p class="hSmall">${tx(h.zh||"")}</p>
+      ${(h.steps||[]).length?`<ol class="tStep">${h.steps.map(s=>`<li>${tx(s)}</li>`).join("")}</ol>`:""}</div>`;
+  }else{
+    const L=c.limit||{};
+    l2=`<p class="tSrc"><span class="bg limit">簡報限定</span> 這題沒有作業題。考卷只能從簡報例題變形，所以下面用簡報原例當唯一範本。</p>
+      <div class="hPaper"><div class="ph"><span>SLIDE EXAMPLE</span><span>${esc(c.srcNote)}</span></div>
+      <p class="hP"><b>${esc(L.en||"")}</b></p><p class="hSmall">${tx(L.zh||"")}</p>
+      ${L.eg?`<div class="hNote">${tx(L.eg)}</div>`:""}
+      ${(L.steps||[]).length?`<ol class="tStep">${L.steps.map(s=>`<li>${tx(s)}</li>`).join("")}</ol>`:""}</div>`;
+  }
+  const tpl=(c.tpl||[]).map(p=>`<div class="tTpl"><span class="en">${esc(p.en)}</span><span class="zh">${tx(p.zh)}</span></div>`).join("");
+  const l3=`<p class="tSmall">考場直接照這個骨架寫；英文句子可整句用，中文只是確認意思。</p>${tpl}`;
+  const tryBtn=it.kind==="calc"
+    ? `<div class="handTry"><button class="btn" data-handtry="${c.id}">換你試：切到演練做這一題</button><span class="xres">換一組數字，答案要自己重算</span></div>`
+    : `<div class="handTry"><button class="btn" data-handtry="${c.id}">換你試：到演練區遮住答案自答</button><span class="xres">自評「會／半／不會」才會進複習排程</span></div>`;
+  const l4=`<p class="tP">${tx(c.tryTip||"先遮住上面的 30 秒答案，用自己的話說一次，再往下對照。")}</p>
+    ${tryBtn}<ul class="tChk">${(c.chk||[]).map(s=>`<li>${tx(s)}</li>`).join("")}</ul>`;
+  return `<details class="handCard tCard" id="t-${c.id}" data-teach="${c.id}" data-handcard="${c.id}"${c.no===1?" open":""}>
+    <summary class="hCardH"><span class="hCardHin">
+      <span class="hTop"><span class="kBd">第 ${c.no} 題</span>${tBadges(c)}
+        <span class="hOpen">${read?"✓ 已讀":"5 層 · 點標題收合"}</span></span>
+      <span class="h2">${esc(it.t)}<span class="en">${esc(it.t_en)}</span></span>
+      <span class="hLead"><span class="en">${esc(it.q_en||"")}</span>${esc(it.q||"")}</span>
+    </span><span class="caret" aria-hidden="true"></span></summary>
+    <div class="hCardB">
+      <div class="tAns"><span class="lab">30 秒答案 · 先看這個</span>
+        <div class="en">${esc(c.ansEn)}</div><div class="zh">${tx(c.ansZh)}</div>
+        <button class="tRead${read?" on":""}" data-tread="${c.id}" aria-pressed="${read}">${read?"✓ 已讀":"○ 標記已讀"}</button></div>
+      ${tLayer(0,c,"3 分鐘先修","只放這題用得到的名詞",l0)}
+      ${tLayer(1,c,"簡報怎麼說",c.srcNote,l1)}
+      ${tLayer(2,c,c.hwKind==="hw"?"作業怎麼考":"簡報限定：只有例題",c.hwNote||"無作業",l2)}
+      ${tLayer(3,c,"考場模板","照抄骨架",l3)}
+      ${tLayer(4,c,"親手做","換你寫",l4)}
+      ${tVocab(c.vocab)}
+    </div></details>`;
+}
+function tPrimer(){
+  return `<details class="handCard tCard tPrimer" id="t-primer" data-teach="primer">
+    <summary class="hCardH"><span class="hCardHin">
+      <span class="hTop"><span class="kBd">第 0 課</span><span class="bg sc">先修</span>
+        <span class="hOpen">6 個概念 · 8 分鐘</span></span>
+      <span class="h2">零基礎先修<span class="en">Six ideas that every exam question assumes</span></span>
+      <span class="hLead"><span class="en">If these six words are unclear, every card below will feel hard.</span>這六個字沒感覺，後面 18 題都會卡。先花 8 分鐘把這張看完。</span>
+    </span><span class="caret" aria-hidden="true"></span></summary>
+    <div class="hCardB"><div class="tPre">${TEACH_PRIMER.map(p=>`<div>
+      <span class="pe">${esc(p.en)}</span><span class="pz">${esc(p.zh)}</span>
+      <p>${tx(p.plain)}</p><p class="role">段考用途：${tx(p.role)}</p></div>`).join("")}</div></div></details>`;
+}
+const T_FILTERS=[["all","全部"],["sprint","60 分鐘衝刺"],["star","★ 優先"],["calc","計算"],["def","名詞"],["qa","問答"],["hw","有作業"],["limit","簡報限定"]];
+function tMatch(c,k){
+  const it=xItem(c.id);
+  if(k==="all") return true;
+  if(k==="sprint") return !!c.sprint;
+  if(k==="star") return !!c.star;
+  if(k==="calc") return it&&it.kind==="calc";
+  if(k==="def") return it&&it.kind==="def";
+  if(k==="qa") return it&&it.kind==="qa";
+  if(k==="hw") return c.hwKind==="hw";
+  if(k==="limit") return c.hwKind!=="hw";
+  return true;
+}
+function tRoute(){
+  const cur=xState.tfilter||"all";
+  return `<div class="tRoute" role="toolbar" aria-label="教學卡篩選">${T_FILTERS.map(([k,l])=>
+    `<button type="button" data-tfilter="${k}" class="${k===cur?"on":""}" aria-pressed="${k===cur}">${l}</button>`).join("")}
+    <span class="cnt" id="tRouteCnt"></span></div>`;
+}
+function tApplyFilter(){
+  const k=xState.tfilter||"all";
+  document.querySelectorAll("#exHand details[data-teach]").forEach(el=>{
+    if(el.dataset.teach==="primer"){ el.hidden=k!=="all"; return; }
+    const c=TEACH.find(x=>x.id===el.dataset.teach);
+    el.hidden=!!c&&!tMatch(c,k);
+  });
+  const cnt=document.getElementById("tRouteCnt");
+  if(cnt){ const n=TEACH.filter(c=>tMatch(c,k)).length; cnt.textContent=`顯示 ${n} / ${TEACH.length} 題`; }
+}
+function tCover(){
+  const n=TEACH.filter(c=>state.teachRead[c.id]).length, N=TEACH.length||1;
+  return `<div class="hCover">
+    <span>18 題零基礎 · 已讀 <b id="tReadN">${n} / ${TEACH.length}</b></span>
+    <div class="hBar"><i id="tReadBar" style="width:${Math.round(n/N*100)}%"></i></div>
+    <span>★ ${TEACH.filter(c=>c.star).length} 題｜有作業 ${TEACH.filter(c=>c.hwKind==="hw").length} 題｜簡報限定 ${TEACH.filter(c=>c.hwKind!=="hw").length} 題</span>
+    <button class="btn" id="speedBtn" type="button">考前 10 分鐘速讀</button>
+  </div>`;
+}
+
+TEACH.push(
+{id:"x-banker",no:1,ch:"8",mins:8,star:"P0",srcNote:"ch8 s25–31",hwKind:"hw",hwNote:"HW5 8.3・8.9・8.27・8.28",sprint:true,
+ ansEn:"Need = Max − Allocation. Set Work = Available, then repeatedly run any unfinished thread whose Need ≤ Work and add its Allocation to Work. The order found is a safe sequence; if some thread never finishes, the state is unsafe. A request must pass three gates: Request ≤ Need, Request ≤ Available, and the state after a tentative allocation is still safe.",
+ ansZh:"Need 就是「最大需求 − 已配置」。Work 從 Available 出發，每次挑一個 Need 不大於 Work 的執行緒跑完，把它的 Allocation 加回 Work；能依序跑完全部就是安全序列，有執行緒永遠卡住就是不安全。請求要過三關：不超過 Need、不超過 Available、試分配之後仍然安全。",
+ pre:[
+  {en:"Need (maximum claim − allocation)",zh:"尚需量",plain:"The resources a thread may still ask for after what it already holds.",role:"T0 的 Need = (7,5,3) − (0,1,0) = (7,4,3)，不是總需求，是「還要多少」。"},
+  {en:"Work vector",zh:"工作向量",plain:"The resources the safety check pretends are free right now; it starts at Available and grows as threads finish.",role:"本題 Work 起始 (3,3,2)；跑完 T1 後變 (5,3,2)。"},
+  {en:"Safe sequence",zh:"安全序列",plain:"An order in which every thread can finish using only what earlier threads release.",role:"本題 <T1,T3,T4,T2,T0> 就是一條安全序列。"}
+ ],
+ slide:[
+  {en:"Need[i][j] = Max[i][j] − Allocation[i][j].",zh:"先算 Need 矩陣，這是所有銀行家題的第一步，也是最大失分點。"},
+  {en:"Work := Available; find i with Finish[i] = false and Need_i ≤ Work; Work := Work + Allocation_i; Finish[i] := true.",zh:"安全演算法：找得到就吃掉它並釋放，找不到就停。"},
+  {en:"Request_i is granted only if Request_i ≤ Need_i, Request_i ≤ Available, and the state after a trial allocation is safe.",zh:"三關缺一不可；第三關最常被漏寫。"},
+  {en:"T1 requests (1,0,2) in the slide example and the request is granted.",zh:"簡報例：T1 要 (1,0,2)，三關都過，核准。"}
+ ],
+ hw:{en:"Show that the given state is safe and give a safe sequence; decide whether the given request may be granted.",zh:"作業固定考「找安全序列」與「請求可否核准」。答案如下，數字換掉就照同樣步驟重跑。",
+  steps:[
+   "8.3：以 Need = Max − Allocation 檢查，得到安全序列 T0, T2, T1, T3, T4。",
+   "8.9：(a) Available = (0,3,0,1) 時，T2 之後就沒有任何執行緒的 Need ≤ Work（D 資源不足），不安全。(b) Available = (1,0,0,2) 時安全，序列 T1, T2, T0, T3, T4。",
+   "8.27：(a)(b)(d) 三組 Available 都安全；序列分別是 T4,T0,T1,T2,T3／T2,T4,T1,T0,T3／T3,T1,T2,T0,T4。(c) Available = (3,0,1,4) 不安全，因為 B = 0，任何 Need 含 B 的執行緒都無法啟動。",
+   "8.28：(b) T4 請求 (2,2,2,4)，三關的第三關失敗——試分配後 Available 變成 (0,0,0,0)，沒有任何執行緒能完成，所以拒絕。",
+   "共同結論句：All three conditions are checked; the request is denied because the resulting state is unsafe."
+  ]},
+ tpl:[
+  {en:"Step 1 — Compute Need: Need[i][j] = Max[i][j] − Allocation[i][j].",zh:"先寫一張 Need 表，數字對齊，避免抄錯欄。"},
+  {en:"Step 2 — Set Work = Available and Finish[i] = false for every thread.",zh:"Work 是「假裝現在手上有的」，不是 Max。"},
+  {en:"Step 3 — Find any i with Finish[i] = false and Need_i ≤ Work. If none exists, go to Step 5.",zh:"逐列比對，只要每個資源都 ≤ Work 就合格。"},
+  {en:"Step 4 — Work = Work + Allocation_i; Finish[i] = true; append i to the sequence; go back to Step 3.",zh:"跑完要把 Allocation 釋放回 Work，這步漏了後面全錯。"},
+  {en:"Step 5 — If every Finish[i] is true, the state is safe and the appended order is a safe sequence; otherwise it is unsafe.",zh:"全 true 才安全；只要有一個 false 就是不安全，不要硬湊。"},
+  {en:"For a request: (1) Request ≤ Need, (2) Request ≤ Available, (3) pretend to allocate and rerun Steps 2–5. Grant only if all three hold.",zh:"三關要一行一行寫出來，閱卷才給分。"}
+ ],
+ tryTip:"先只算 Need，再自己走一次安全序列；卡住的那一位就是答案裡的「unsafe 原因」。",
+ chk:["Need 是用 Max 減 Allocation，不是反過來。","Work 每跑完一個執行緒就加上它的 Allocation。","安全序列要寫完整順序，不是只寫「安全」。","請求題要寫出三關，第三關要說「試分配後仍安全／不安全」。","不安全時要指出哪個資源不足，不能只寫 unsafe。"],
+ vocab:[["Available","目前可用量","Given as the starting Work vector."],["Max","最大需求","The maximum claim of each thread."],["Allocation","已配置量","What each thread currently holds."],["Need","尚需量","Computed as Max − Allocation."],["Work","工作向量","The running total during the safety check."],["Finish","完成旗標","true means the thread has been shown to finish."],["Safe sequence","安全序列","The order that proves the state is safe."],["Unsafe state","不安全狀態","No order lets every thread finish."]]
+},
+{id:"x-eat",no:2,ch:"9",mins:6,star:"P1",srcNote:"ch9 s30–34",hwKind:"hw",hwNote:"HW6 9.25",sprint:true,
+ ansEn:"EAT = h(ε + m) + (1 − h)(ε + 2m), where ε is the TLB lookup time, m the memory access time and h the hit ratio. A hit costs one memory access; a miss costs two, because the page table is read first and the data second. When ε is ignored the formula becomes EAT = h·m + (1 − h)·2m.",
+ ansZh:"有效存取時間 = 命中率 ×（查 TLB + 抓資料）+ 未命中率 ×（查 TLB + 查頁表 + 抓資料）。命中只花一次記憶體存取，未命中要兩次。若題目說 TLB 查詢時間可忽略，就變成 EAT = h·m + (1−h)·2m。",
+ pre:[
+  {en:"TLB (translation look-aside buffer)",zh:"轉譯後備緩衝區",plain:"A small fast cache of recent page-to-frame translations inside the MMU.",role:"本題 ε 就是查這個表的時間；命中就不用再讀頁表。"},
+  {en:"Hit ratio h",zh:"命中率",plain:"The fraction of translations found in the TLB.",role:"h = 0.75 表示 75% 的參考省下一次記憶體存取。"},
+  {en:"Memory access time m",zh:"記憶體存取時間",plain:"One trip to main memory, used for both the page table and the data.",role:"未命中時要 m（頁表）+ m（資料）= 2m。"}
+ ],
+ slide:[
+  {en:"A TLB hit needs one memory access; a TLB miss needs two.",zh:"命中 1 次、未命中 2 次，這是整題的骨架。"},
+  {en:"EAT = h(ε + m) + (1 − h)(ε + 2m).",zh:"把兩條路徑的機率加權平均。"},
+  {en:"With ε = 0, EAT = h·m + (1 − h)·2m.",zh:"題目若說 TLB 查詢時間可忽略，就用這個簡化式。"},
+  {en:"Slide example: 80% hit, 10 ns memory, 20 ns miss path → EAT = 12 ns; 99% hit → 10.1 ns.",zh:"代入檢查：0.8×10 + 0.2×20 = 12；0.99×10 + 0.01×20 = 10.1。"}
+ ],
+ hw:{en:"9.25 (a) What is the EAT if the TLB lookup is ignored? (b) Repeat with a 2 ns TLB lookup and a 75% hit ratio.",zh:"兩個小題只差在「有沒有算 ε」，其餘照公式代入。",
+  steps:[
+   "(a) 沒有 TLB 時，一次 paged reference 要讀頁表 50 ns 再讀資料 50 ns，共 100 ns。注意題目的 50 ns 是「一次記憶體參考」，不是兩次的總和。",
+   "(b) 加上 ε = 2：0.75×(2+50) + 0.25×(2+100) = 0.75×52 + 0.25×102 = 39 + 25.5 = 64.5 ns。",
+   "驗算：ε 只讓每條路徑各加 2，所以答案一定比 (a) 大 2 ns；64.5 = 62.5 + 2，符合。",
+   "作答句：A TLB hit costs one memory access, a miss costs two; the weighted average is 64.5 ns."
+  ]},
+ tpl:[
+  {en:"Step 1 — Write the two paths: hit = ε + m, miss = ε + 2m.",zh:"先把兩條路徑寫出來，不要直接背答案。"},
+  {en:"Step 2 — Weight by the hit ratio: EAT = h(ε + m) + (1 − h)(ε + 2m).",zh:"命中率乘命中路徑，未命中率乘未命中路徑。"},
+  {en:"Step 3 — Substitute the numbers and keep units in ns.",zh:"每個乘積都要有單位，最後相加。"},
+  {en:"Step 4 — Sanity check: the answer must lie between ε + m and ε + 2m.",zh:"算出 200 或 5 這種數字，一定是公式抄錯。"}
+ ],
+ tryTip:"把 h 當蹺蹺板：h 越接近 1，EAT 越接近一次存取；h = 0 時 EAT 就是兩次。",
+ chk:["命中路徑是 ε + m，未命中是 ε + 2m。","未命中要加兩次 m，不是一次。","h 與 (1−h) 一定要相加成 1。","答案要落在 ε+m 與 ε+2m 之間。","題目若給百分比，先換成小數再代入。"],
+ vocab:[["TLB","轉譯後備緩衝區","Given with its lookup time ε."],["hit ratio","命中率","Given as h or a percentage."],["effective access time (EAT)","有效存取時間","The value you are asked to compute."],["page-table walk","頁表走訪","What a TLB miss triggers."],["memory access time","記憶體存取時間","Given as m in nanoseconds."]]
+},
+{id:"x-hpt",no:3,ch:"9",mins:6,star:"P1",srcNote:"ch9 s39–44",hwKind:"limit",hwNote:"無作業（9.24 為鄰近題）",sprint:true,
+ ansEn:"A 4 KB page means a 12-bit offset. A 32-bit logical address leaves 20 bits, split as p1 = 10 and p2 = 10; each page table then holds 2^10 = 1024 entries. A 64-bit address with 4 KB pages needs at least three levels, and each extra level adds one more memory access to the page-table walk.",
+ ansZh:"頁大小 4 KB 代表 offset 12 位元。32 位元位址扣掉 offset 剩 20 位元，拆成 p1 = 10、p2 = 10，每張頁表 2^10 = 1024 個 entry。64 位元位址配 4 KB 頁至少需要三層，每多一層，page-table walk 就多一次記憶體存取。",
+ pre:[
+  {en:"Offset d",zh:"位移",plain:"The low bits that select a byte inside the page; fixed by the page size.",role:"4 KB = 2^12，所以 d 永遠是 12 位元。"},
+  {en:"Outer index p1",zh:"外層索引",plain:"The high bits that select an entry in the outer page table.",role:"32 位元題：p1 = 10，所以外層有 1024 個 entry。"},
+  {en:"Page-table entry (PTE)",zh:"頁表項",plain:"One slot that maps a page number to a frame number.",role:"entry 大小決定一張頁表能放幾個，不影響位元切分。"}
+ ],
+ slide:[
+  {en:"32-bit logical address, 4 KB page → 20-bit page number + 12-bit offset.",zh:"先扣 offset，再切剩下的位元。"},
+  {en:"Split the 20-bit page number as p1 = 10 and p2 = 10.",zh:"兩層各 10 位元，所以各 2^10 = 1024 個 entry。"},
+  {en:"A 64-bit address cannot be covered by two levels; a third level is needed.",zh:"位元變多，層數就要加，不是把 entry 變大。"},
+  {en:"Each level adds one memory access to the page-table walk.",zh:"兩層＝兩次，三層＝三次；TLB 命中才可省掉。"}
+ ],
+ limit:{en:"There is no homework question on this exact split; 9.24 only asks for the number of entries in single-level and inverted page tables.",zh:"這題沒有直接對應作業，考卷只能照簡報的位元切分變形。",
+  eg:"記法：offset = log2(page size)，剩下的位元平均切成 p1、p2；每層 entry 數 = 2^(該層位元數)。",
+  steps:["32 位元、4 KB：d = 12，剩 20 → p1 = 10、p2 = 10，各 1024 entries。",
+   "48 位元、4 KB：d = 12，剩 36 → 三層各 12、12、12，各 4096 entries。",
+   "64 位元、4 KB：d = 12，剩 52 → 無法兩層平均，需三層以上（例如 10/10/10/10 + 12）。"]},
+ tpl:[
+  {en:"Step 1 — offset bits = log2(page size).",zh:"4 KB → 12；8 KB → 13；1 MB → 20。"},
+  {en:"Step 2 — remaining bits = address bits − offset bits.",zh:"32 − 12 = 20。"},
+  {en:"Step 3 — divide the remaining bits by the number of levels, usually two.",zh:"20 ÷ 2 = 10，所以 p1 = p2 = 10。"},
+  {en:"Step 4 — entries per table = 2^(bits of that level).",zh:"2^10 = 1024。"},
+  {en:"Step 5 — count memory accesses = number of levels.",zh:"兩層兩次，三層三次。"}
+ ],
+ tryTip:"先只寫「d 幾位、剩幾位」，再決定要不要多一層；不要一開始就背 10/10。",
+ chk:["offset 位元 = log2(頁大小)。","總位元扣掉 offset 才是頁號位元。","兩層頁表要把頁號位元平均切。","每張頁表 entry 數 = 2^該層位元。","層數 = page-table walk 的記憶體存取次數。"],
+ vocab:[["logical address","邏輯位址","Given with its bit width."],["offset","位移","The low bits fixed by page size."],["outer page table","外層頁表","The first table walked."],["inner page table","內層頁表","The second table walked."],["page-table walk","頁表走訪","Counted as memory accesses."],["entry","頁表項","Counted as 2^(index bits)."]]
+},
+{id:"x-page",no:4,ch:"9",mins:7,srcNote:"ch9 s23–28",hwKind:"hw",hwNote:"HW6 9.7・9.24・10.1",sprint:true,
+ ansEn:"A page is a fixed-size block of the logical address space; a frame is the matching block of physical memory; a page table maps page numbers to frame numbers. Hardware support is the MMU, which splits the address into p and d and forms the physical address; the TLB, which caches recent translations; the PTBR and PTLR control registers; and present/protection bits that raise a page fault.",
+ ansZh:"page 是邏輯記憶體切成的固定大小區塊，frame 是實體記憶體對應的區塊，page table 記錄 page 對到哪個 frame。硬體支援有四件：MMU 拆位址並組回實體位址、TLB 快取最近轉譯、PTBR／PTLR 指向頁表與限制長度、present 與權限位元在缺頁或越權時觸發 page fault。",
+ pre:[
+  {en:"Page and frame",zh:"頁與頁框",plain:"A page is logical, a frame is physical; both have the same size.",role:"9.7 要把位址換成 page number 與 offset，就是在找 page。"},
+  {en:"Page table",zh:"頁表",plain:"An array indexed by page number; each entry holds the frame number and flags.",role:"9.24 在算這張表有幾個 entry。"},
+  {en:"Page fault",zh:"缺頁",plain:"A trap raised when the present bit says the page is not in memory.",role:"10.1 要你寫出 OS 接到這個中斷後的處理步驟。"}
+ ],
+ slide:[
+  {en:"Divide memory into fixed-size pages and frames of 2^n bytes.",zh:"固定大小，所以不會有外部碎片，只有最後一頁的內部碎片。"},
+  {en:"The logical address is split into page number p and offset d.",zh:"p 查頁表，d 直接沿用。"},
+  {en:"The page table holds the frame number for each page.",zh:"PTBR 指向它，PTLR 限制它的大小。"},
+  {en:"Hardware raises a page fault when the present bit is 0 or the access violates protection.",zh:"OS 才負責把頁載入，硬體只負責舉手。"}
+ ],
+ hw:{en:"9.7 Translate logical addresses with a 1 KB page size. 9.24 Compare single-level and inverted page-table sizes. 10.1 List the steps taken on a page fault.",zh:"三題分别考「位址拆解」「頁表大小」「缺頁處理」，考卷很常照抄其中一題。",
+  steps:[
+   "9.7：page size 1 KB = 1024，所以 p = floor(address / 1024)、d = address mod 1024。3085 → (3,13)；42095 → (41,111)；215201 → (210,161)；650000 → (634,784)；2000001 → (1953,129)。",
+   "9.24：單層頁表每個 process 要 2^19 = 524,288 個 entry；反轉頁表只需 2^17 = 131,072 個 entry，因為它是以 frame 為索引。",
+   "10.1 六步：(1) trap 進 OS、(2) 存下行程狀態、(3) 檢查位址是否合法、(4) 找 free frame，沒有就換出一個、(5) 讀入頁面並更新頁表與 TLB、(6) 回到中斷指令重新執行。",
+   "作答句：The page is the logical unit, the frame is the physical unit, and the page table plus TLB provide the translation."
+  ]},
+ tpl:[
+  {en:"Definition: A page is a fixed-size block of logical memory; a frame is the same-size block of physical memory.",zh:"定義先寫，兩個名詞一起定義。"},
+  {en:"Mapping: the page table maps page number p to frame number f, and the physical address is f · page size + d.",zh:"公式寫出來，閱卷看這行。"},
+  {en:"Hardware: the MMU splits p | d; the TLB caches recent translations; the PTBR points to the page table and the PTLR bounds it.",zh:"四件硬體支援各一句。"},
+  {en:"Fault handling: present bit = 0 raises a page fault; the OS loads the page, updates the PTE, and restarts the instruction.",zh:"缺頁不是錯誤，是正常流程。"}
+ ],
+ tryTip:"這題是名詞＋流程，先背「page／frame／page table／MMU／TLB／PTBR／page fault」七個字，再用自己的話串起來。",
+ chk:["page 是邏輯、frame 是實體，大小相同。","page table 的索引是 page number。","MMU 拆 p | d，組回時用 frame number。","TLB 只快取最近用過的轉譯。","page fault 由 present bit 觸發，處理者是 OS。"],
+ vocab:[["page","頁","The fixed-size logical block."],["frame","頁框","The matching physical block."],["page table","頁表","Maps page numbers to frame numbers."],["MMU","記憶體管理單元","Splits the address and forms the physical address."],["PTBR / PTLR","頁表基底／長度暫存器","Point to and bound the page table."],["present bit","存在位元","0 means the page is not in memory."],["page fault","缺頁","The trap raised by that bit."]]
+}
+);
+TEACH.push(
+{id:"x-mon",no:5,ch:"6",mins:5,srcNote:"ch6 s42–50",hwKind:"limit",hwNote:"無作業",
+ ansEn:"A monitor is a high-level construct that bundles shared data with the procedures that operate on it, and the language guarantees that only one thread executes inside it at a time. Condition variables with wait() and signal() let a thread wait inside the monitor without holding the lock.",
+ ansZh:"monitor 把共享資料和操作它的程序包成一個單位，語言保證同一時間只有一個執行緒在裡面執行。需要等某個條件時，用 condition variable 的 wait()（釋放鎖並阻塞）和 signal()（喚醒一個等待者）。",
+ pre:[
+  {en:"Critical section",zh:"臨界區",plain:"Code that touches shared data and must run by one thread at a time.",role:"monitor 把整段臨界區包進方法裡，進入方法就自動互斥。"},
+  {en:"Condition variable",zh:"條件變數",plain:"A queue of threads waiting for a condition, with wait() and signal().",role:"哲學家題的 self[i] 就是這種變數。"}
+ ],
+ slide:[
+  {en:"A monitor encapsulates shared data and the operations on it.",zh:"資料與方法綁在一起，外部不能直接改資料。"},
+  {en:"Only one process may be active within the monitor at a time.",zh:"互斥由編譯器／語言保證，不用自己寫 wait(mutex)。"},
+  {en:"A condition variable provides wait() and signal().",zh:"wait 會釋放 monitor 鎖，否則別人永遠進不來。"},
+  {en:"Java synchronized methods and C# lock are monitor implementations.",zh:"考卷若問實例，就寫這兩個。"}
+ ],
+ limit:{en:"No homework question targets the definition of a monitor; the dining-philosophers monitor is the slide example.",zh:"這題純定義，考卷只會問「什麼是 monitor、如何保證互斥」。",
+  eg:"一句話版：A monitor is a class whose methods are mutually exclusive by construction, with condition variables for waiting.",
+  steps:["定義：把共享資料與程序封裝，同一時間只允許一個執行緒進入。","互斥：進入時自動取得鎖，離開時自動釋放。","等待：condition variable 的 wait() 釋放鎖並阻塞，signal() 喚醒一個。","比較：semaphore 要自己配對 wait／signal，monitor 由語言保證，較不易錯。"]},
+ tpl:[
+  {en:"Definition: A monitor is a synchronization construct that encapsulates shared data and the procedures that access it.",zh:"第一句先給定義。"},
+  {en:"Mutual exclusion: the compiler guarantees only one thread is active inside the monitor at a time; the lock is acquired on entry and released on exit.",zh:"「自動」是關鍵字，和 semaphore 的差別就在這。"},
+  {en:"Waiting: condition variables provide wait(), which releases the monitor lock and blocks, and signal(), which wakes one waiter.",zh:"一定要提 wait 會釋放鎖。"},
+  {en:"Example: Java synchronized methods and C# lock are monitor implementations.",zh:"補一個實例拿分。"}
+ ],
+ tryTip:"用電梯比喻：monitor 是電梯車廂，一次只進一個人；condition variable 是按鈕，等條件時先出車廂（釋放鎖）再排隊。",
+ chk:["定義有寫「封裝共享資料＋程序」。","有寫「同一時間只有一個執行緒」。","有寫「進入自動取得、離開自動釋放」。","condition variable 的 wait 會釋放鎖。","有舉 Java synchronized 或 C# lock。"],
+ vocab:[["monitor","監視器","The construct you are defining."],["condition variable","條件變數","Provides wait() and signal()."],["mutual exclusion","互斥","Guaranteed by the compiler."],["synchronized","同步方法","Java's monitor keyword."]]
+},
+{id:"x-ws",no:6,ch:"6",mins:5,srcNote:"ch6 s34–35、s45",hwKind:"hw",hwNote:"HW4 6.4・6.5",sprint:true,
+ ansEn:"For a semaphore, wait(S) decrements S and blocks if the result is negative, while signal(S) increments S and wakes one waiter if the result is zero or negative. For a monitor condition variable, wait() releases the monitor lock and blocks, and signal() wakes one waiter; if nobody is waiting, signal does nothing.",
+ ansZh:"semaphore 的 wait(S) 把 S 減 1，結果小於 0 就阻塞；signal(S) 把 S 加 1，結果小於等於 0 就喚醒一個等待者。monitor 的 wait() 則是釋放鎖並阻塞，signal() 喚醒一個；沒人等待時 signal 什麼都不做，這點和 semaphore 會累加計數不同。",
+ pre:[
+  {en:"Semaphore value S",zh:"號誌值",plain:"Counts free resources when positive; its absolute value counts waiters when negative.",role:"S = 1 是互斥鎖，S = 0 用來等事件。"},
+  {en:"Blocked queue",zh:"阻塞隊列",plain:"Threads parked inside wait() until a signal wakes them.",role:"6.4 的錯誤就是讓兩個人同時穿過這道門。"}
+ ],
+ slide:[
+  {en:"wait(S): S = S − 1; if S < 0, block.",zh:"先減再判斷，不是先判斷再減。"},
+  {en:"signal(S): S = S + 1; if S ≤ 0, wake one waiter.",zh:"≤ 0 才有人等；等於 0 代表喚醒後剛好歸零。"},
+  {en:"A binary semaphore has values 0 and 1 and behaves as a mutex.",zh:"6.5 的答案就是這個。"},
+  {en:"Monitor wait() must release the lock, or no other thread can enter.",zh:"這是 monitor 版最常考的細節。"}
+ ],
+ hw:{en:"6.4 What goes wrong if wait() and signal() are not atomic? 6.5 Show how a binary semaphore provides mutual exclusion.",zh:"兩題都在考「原子性」與「計數」。",
+  steps:[
+   "6.4：若 wait 的「減 1」與「判斷是否 < 0」之間可被插斷，兩個執行緒可能都看到 S = 1、都減成 0、都以為自己拿到鎖，結果同時進入 critical section，互斥被破壞。",
+   "6.5：設 mutex 為 binary semaphore，初值 1。進入前 wait(mutex)：第一個執行緒把 1 減成 0 並進入；第二個把 0 減成 −1 並阻塞。離開時 signal(mutex)：加回 0 並喚醒等待者。",
+   "共同結論句：Atomicity of wait and signal is what makes the counter trustworthy.",
+   "驗算：任何時刻最多一個執行緒在 critical section，因為 S 只在 1 與 0 之間切換。"
+  ]},
+ tpl:[
+  {en:"Semaphore wait(S): decrement S; if S < 0, block the caller.",zh:"順序：先減、後判斷。"},
+  {en:"Semaphore signal(S): increment S; if S ≤ 0, wake one waiter.",zh:"S ≤ 0 表示有人在等。"},
+  {en:"Monitor wait(): release the monitor lock and block; signal(): wake one waiter, no effect if none.",zh:"monitor 的 signal 不會累加。"},
+  {en:"Binary semaphore: initial value 1, used as a mutex; initial value 0, used to signal an event.",zh:"初值決定用途。"}
+ ],
+ tryTip:"看到 semaphore 就想「計數器＋隊列」，看到 monitor 就想「自動鎖＋條件隊列」。",
+ chk:["semaphore wait 先減再判斷 < 0。","semaphore signal 判斷 ≤ 0 才喚醒。","monitor wait 會釋放鎖。","monitor signal 沒人等待時無效。","binary semaphore 初值 1 就是互斥鎖。"],
+ vocab:[["semaphore","號誌","Given with an initial value."],["binary semaphore","二元號誌","Values 0 and 1 only."],["mutex","互斥鎖","Initial value 1."],["atomic","原子","Cannot be interleaved."],["blocked queue","阻塞隊列","Where waiters sleep."]]
+},
+{id:"x-dining",no:7,ch:"7",mins:7,srcNote:"ch7 s12–16",hwKind:"hw",hwNote:"HW4 7.4（semaphore 版）",
+ ansEn:"In the semaphore version each chopstick is a semaphore, but if every philosopher picks up the left chopstick first, all wait for the right one and the system deadlocks. The monitor version keeps state[i] in {thinking, hungry, eating} and a condition self[i]; pickup(i) sets hungry and waits unless both neighbours are not eating, and putdown(i) sets thinking and signals any neighbour that can now eat.",
+ ansZh:"semaphore 版把每根筷子當號誌，若五人同時先拿左筷，就全部等右筷而 deadlock。monitor 版用 state[i] 三態與 self[i] 條件變數：pickup 先設 hungry，兩側都沒在吃才設 eating，否則 wait；putdown 設 thinking 後測試左右鄰居，能吃的就 signal。",
+ pre:[
+  {en:"Circular wait",zh:"循環等待",plain:"Each thread holds one resource and waits for the next, forming a cycle.",role:"五人各拿左筷等右筷，就是一個環。"},
+  {en:"State machine",zh:"狀態機",plain:"thinking → hungry → eating → thinking.",role:"monitor 版的 state[i] 只有這三個值。"}
+ ],
+ slide:[
+  {en:"Semaphore solution: chopstick[i] = 1; pickup left then right.",zh:"寫法簡單，但全部先拿左筷就死結。"},
+  {en:"Monitor solution keeps state[i] and self[i].",zh:"把「能不能吃」的判斷集中到 monitor 裡。"},
+  {en:"pickup(i): state[i] = hungry; if both neighbours are not eating, eat, else wait on self[i].",zh:"測試通過才吃，否則睡在條件變數上。"},
+  {en:"putdown(i): state[i] = thinking; test both neighbours and signal the ones that can eat.",zh:"放下後要主動叫醒鄰居。"}
+ ],
+ hw:{en:"7.4 Explain why the naive semaphore solution deadlocks and give two ways to fix it.",zh:"作業問的是 semaphore 版的死結與修正；簡報則示範 monitor 版。兩版要能互相對照。",
+  steps:[
+   "死結原因：每個哲學家都先 wait(left)、再 wait(right)。五人同時拿起左筷後，每個人手上的右筷都在別人手上，形成 circular wait，四條件全滿足。",
+   "修法一：只允許最多四人同時上桌（一個額外號誌初值 4），必有一人能吃。",
+   "修法二：奇數號哲學家先拿左再拿右，偶數號先拿右再拿左，破壞循環等待。",
+   "修法三：用 monitor 的 pickup／putdown，把「兩側都沒吃」當成唯一開吃條件，根本不會出現半拿狀態。",
+   "作答句：The semaphore version can deadlock because all philosophers may hold their left chopstick; the monitor version avoids it by testing both neighbours before eating."
+  ]},
+ tpl:[
+  {en:"Problem: each philosopher holds the left chopstick and waits for the right one, so a circular wait forms.",zh:"先寫死結原因，對應四條件。"},
+  {en:"Monitor state: state[i] ∈ {thinking, hungry, eating} and condition self[i].",zh:"兩個資料結構要寫出來。"},
+  {en:"pickup(i): set hungry; if both neighbours are not eating, set eating, otherwise wait on self[i].",zh:"wait 會釋放 monitor 鎖，所以別人能進來。"},
+  {en:"putdown(i): set thinking; test both neighbours and signal those that can now eat.",zh:"測試＋喚醒是拿分點。"}
+ ],
+ tryTip:"先回答「為什麼會死結」，再回答「monitor 如何避免」；兩段都要有，不能只寫 monitor 程式。",
+ chk:["有指出 circular wait 是死結原因。","monitor 版有 state[i] 三態。","pickup 的條件是「兩側都沒在 eating」。","putdown 會測試並 signal 鄰居。","有說明 wait 會釋放 monitor 鎖。"],
+ vocab:[["dining philosophers","哲學家用餐","The classic problem."],["chopstick","筷子","Modeled as a semaphore or a state check."],["circular wait","循環等待","One of the four deadlock conditions."],["pickup / putdown","拿起／放下","The two monitor methods."]]
+},
+{id:"x-pgrep",no:8,ch:"10",mins:4,srcNote:"ch10 s28–32",hwKind:"limit",hwNote:"無作業",
+ ansEn:"Page replacement is the OS action when a referenced page is not in memory and no frame is free: it selects a victim page, writes it back if dirty, loads the needed page into that frame, and updates the page table. The goal is to minimize the page-fault rate with a fixed number of frames.",
+ ansZh:"page replacement 發生在「缺頁且沒有空頁框」時：OS 挑一個犧牲頁，dirty 就先寫回磁碟，再把需要的頁載入同一個頁框並更新頁表。目標是用固定數量的頁框把缺頁率壓到最低。",
+ pre:[
+  {en:"Victim page",zh:"犧牲頁",plain:"The page chosen to be evicted from its frame.",role:"FIFO 挑最老的、LRU 挑最久沒用的、Optimal 挑未來最晚用的。"},
+  {en:"Dirty bit",zh:"髒位元",plain:"Set when the page was modified, so it must be written back before eviction.",role:"沒 dirty 的頁可以直接丟，省一次 I/O。"}
+ ],
+ slide:[
+  {en:"Replacement happens only on a fault when no free frame exists.",zh:"有空頁框就直接用，不必挑犧牲者。"},
+  {en:"Select a victim, write it back if dirty, load the new page, update the page table.",zh:"四步順序固定。"},
+  {en:"FIFO, LRU and Optimal are the three policies.",zh:"FIFO 可能出現 Belady 異常，LRU 與 Optimal 不會。"}
+ ],
+ limit:{en:"No homework question asks for the definition alone; 10.8 and 10.9 are the calculation versions.",zh:"定義題只考「什麼時候發生、做哪四步、目標是什麼」。",
+  eg:"一句話版：Page replacement chooses a victim frame on a fault so that the fault rate stays low.",
+  steps:["時機：page fault 且沒有 free frame。","挑犧牲頁：依 FIFO／LRU／Optimal 規則。","dirty 頁先寫回磁碟。","載入新頁、更新 page table 與 TLB。","目標：最小化 page-fault rate。"]},
+ tpl:[
+  {en:"Trigger: a referenced page is not in memory and no free frame is available.",zh:"兩個條件都要寫。"},
+  {en:"Action: choose a victim, write it back if dirty, load the needed page, update the page table.",zh:"四步依序寫。"},
+  {en:"Policies: FIFO, LRU and Optimal; FIFO can suffer Belady's anomaly.",zh:"補一句演算法比較。"},
+  {en:"Goal: minimize the page-fault rate with a fixed number of frames.",zh:"目標句不能漏。"}
+ ],
+ tryTip:"把 page fault 想成「旅館客滿還要入住」：一定要請一個人退房，那就是 victim。",
+ chk:["有寫「缺頁且沒有空頁框」兩個條件。","有寫挑犧牲頁。","有寫 dirty 頁要先寫回。","有寫更新頁表。","有寫目標是最小化缺頁率。"],
+ vocab:[["page replacement","頁面置換","The process being defined."],["victim","犧牲頁","The page evicted."],["dirty bit","髒位元","Forces a write-back."],["page-fault rate","缺頁率","The value being minimized."]]
+},
+{id:"x-thrash",no:9,ch:"10",mins:4,srcNote:"ch10 s55–57",hwKind:"limit",hwNote:"無作業",
+ ansEn:"Thrashing happens when the frames allocated to processes are fewer than the pages they are actively using, so almost every reference faults. The OS spends its time swapping, CPU utilization falls, and the OS misreads the idle CPU as a need for more processes, which makes every process worse.",
+ ansZh:"thrashing 是「分到的頁框比正在用的頁還少」，幾乎每次參考都缺頁。系統忙著換頁，CPU 利用率下降；OS 誤以為多工度不夠，再放更多行程進來，每個人分到的頁框更少，形成惡性循環。",
+ pre:[
+  {en:"Degree of multiprogramming",zh:"多工度",plain:"How many processes are in memory at once.",role:"thrashing 的引爆點就是這個值太高。"},
+  {en:"Locality",zh:"區域性",plain:"A process tends to reuse a small set of pages for a while.",role:"有區域性，工作集才有意義；沒有區域性，任何置換都救不了。"}
+ ],
+ slide:[
+  {en:"Thrashing: a process is busy swapping pages in and out instead of executing.",zh:"重點字是 swapping，不是 computing。"},
+  {en:"Cause: allocated frames < pages actually in use.",zh:"根因一句話。"},
+  {en:"Vicious cycle: fault → I/O → CPU idle → admit more processes → fewer frames → more faults.",zh:"因果鏈要能背。"}
+ ],
+ limit:{en:"No homework question; the slide's CPU-utilization curve is the only figure.",zh:"考卷只能問成因與惡性循環，或問「怎麼偵測」。",
+  eg:"記法：頁框不夠 → 缺頁爆量 → 磁碟忙、CPU 閒 → OS 加人 → 更不夠。這是一個正回饋。",
+  steps:["現象：置換頻繁、CPU 利用率低。","根因：Σ 工作集 > 可用頁框。","惡性循環：OS 看到 CPU 閒就增加多工度。","解法：working-set model 或 PFF，控制每個行程的頁框數。"]},
+ tpl:[
+  {en:"Definition: thrashing is excessive paging that leaves the CPU idle.",zh:"先定義現象。"},
+  {en:"Cause: the frames allocated to a process are fewer than the pages it is actively using.",zh:"根因句。"},
+  {en:"Cycle: page fault → disk I/O → CPU idle → more processes admitted → even fewer frames → more faults.",zh:"用箭頭串起來。"},
+  {en:"Fix: working-set model or page-fault frequency, not simply adding memory.",zh:"解法指向第 10 題。"}
+ ],
+ tryTip:"用「餐廳座位不夠」比喻：客人一直換桌，服務生忙翻，老闆以為人手不夠又放更多客人進來。",
+ chk:["有寫「幾乎每次參考都缺頁」。","有寫 CPU 利用率下降。","有寫 OS 誤判而增加多工度。","有寫根因是頁框總量小於工作集。","有提到 working set 或 PFF 當解法。"],
+ vocab:[["thrashing","系統顛簸","The phenomenon."],["degree of multiprogramming","多工度","The knob that makes it worse."],["locality","區域性","Why a working set exists."],["swap","換入換出","The I/O that dominates."]]
+},
+{id:"x-wset",no:10,ch:"10",mins:5,srcNote:"ch10 s59–63",hwKind:"limit",hwNote:"無作業",
+ ansEn:"The working-set model defines WSS_i as the pages referenced in the last Δ references. If the sum of all working sets exceeds the available frames, the OS suspends one or more processes; if it is well below, the OS may raise the degree of multiprogramming. PFF is the practical variant: give more frames when the fault rate is above an upper bound and take frames away below a lower bound.",
+ ansZh:"working-set model 用最近 Δ 次參考定義每個行程的工作集 WSS_i。若所有 WSS 加起來超過可用頁框，就暫停部分行程；若遠小於，就可以提高多工度。實作常用 PFF：缺頁率高於上限就加頁框，低於下限就收回。",
+ pre:[
+  {en:"Working set WSS_i",zh:"工作集",plain:"The set of pages a process touched in the last Δ references.",role:"Δ 是視窗大小，不是頁框數。"},
+  {en:"Page-fault frequency (PFF)",zh:"缺頁頻率",plain:"The fault rate measured over a time window.",role:"用上下限直接控制，比追蹤精確工作集便宜。"}
+ ],
+ slide:[
+  {en:"WSS_i = pages referenced in the last Δ references.",zh:"Δ 是「最近幾次參考」，不是頁框數。"},
+  {en:"If Σ WSS_i > available frames, suspend processes.",zh:"判斷式是這題的得分點。"},
+  {en:"If Σ WSS_i ≪ available frames, increase multiprogramming.",zh:"兩個方向都要寫。"},
+  {en:"PFF uses upper and lower bounds on the fault rate.",zh:"實作版。"}
+ ],
+ limit:{en:"No homework question; the slide's Δ window diagram is the only figure.",zh:"考卷只會問判斷式與處理方式。",
+  eg:"一句話版：Keep Σ WSS_i ≤ available frames; if not, swap a process out.",
+  steps:["定義：WSS_i = 最近 Δ 次參考用到的頁集合。","計算：Σ WSS_i 與可用頁框數比較。","太大：暫停（swap out）部分行程，釋放頁框。","太小：提高多工度。","實作：PFF，用缺頁率上下限調整頁框。"]},
+ tpl:[
+  {en:"Definition: the working set WSS_i is the set of pages referenced in the last Δ references.",zh:"先寫定義與 Δ。"},
+  {en:"Criterion: if Σ WSS_i > available frames, the system is heading for thrashing.",zh:"判斷式。"},
+  {en:"Action: suspend one or more processes to free frames; if Σ WSS_i is much smaller, admit more processes.",zh:"兩個方向。"},
+  {en:"Implementation: page-fault frequency with upper and lower bounds.",zh:"補 PFF。"}
+ ],
+ tryTip:"Δ 是「看多遠的過去」，頁框是「現在有多少位置」；兩個常被搞混，寫答案時各用一次。",
+ chk:["有定義 working set 與 Δ。","判斷式是 Σ WSS_i > 可用頁框。","處理方式是暫停部分行程。","有寫反方向：遠小於就提高多工度。","有提 PFF 的上下限。"],
+ vocab:[["working set","工作集","Denoted WSS_i."],["window Δ","視窗","The number of past references."],["page-fault frequency","缺頁頻率","The practical control signal."],["suspend","暫停","What happens to a swapped-out process."]]
+},
+{id:"x-pcalc",no:11,ch:"10",mins:9,srcNote:"ch10 s33–40",hwKind:"hw",hwNote:"HW6 10.8・10.9・10.7",sprint:true,
+ ansEn:"Simulate the reference string frame by frame. FIFO evicts the page loaded earliest, LRU evicts the page used least recently, and Optimal evicts the page whose next use is farthest in the future. Count every reference that misses; a page already in a frame never faults.",
+ ansZh:"逐格模擬參考字串。FIFO 換掉最早載入的頁，LRU 換掉最久沒被用的頁，Optimal 換掉「下一次使用最晚」的頁。每次沒命中就加一次 page fault；已在頁框中的頁不再缺頁。",
+ pre:[
+  {en:"Reference string",zh:"參考字串",plain:"The sequence of page numbers the process touches.",role:"10.8 的 1,2,3,4,1,2,5… 就是這種字串。"},
+  {en:"Frame",zh:"頁框",plain:"A physical slot that holds one page.",role:"頁框數固定，換頁才有意義。"},
+  {en:"Belady's anomaly",zh:"Belady 異常",plain:"More frames can cause more faults under FIFO.",role:"只有 FIFO 會出現，LRU 與 Optimal 不會。"}
+ ],
+ slide:[
+  {en:"FIFO on the slide string gives 15 faults; Optimal gives 9; LRU gives 12.",zh:"三個數字要能對上簡報例。"},
+  {en:"Belady's anomaly appears with FIFO on 1,2,3,4,1,2,5,1,2,3,4,5.",zh:"3 個頁框可能比 4 個頁框還少缺頁。"},
+  {en:"Optimal is a benchmark, not implementable, because it needs the future.",zh:"考卷愛問「為什麼 Optimal 不能用」。"},
+  {en:"LRU approximates Optimal by looking at the past.",zh:"實作需要計時器或堆疊。"}
+ ],
+ hw:{en:"10.8 Give the number of faults for 1–7 frames under LRU, FIFO and Optimal. 10.9 Compute the three counts for the given string. 10.7 Compare column-major and row-major access.",zh:"10.8 是整張表，10.9 是單一組，10.7 考 locality 對缺頁的影響。",
+  steps:[
+   "10.8 結果（頁框數 1→7）：LRU 20, 18, 15, 10, 8, 7, 7；FIFO 20, 18, 16, 14, 10, 10, 7；Optimal 20, 15, 11, 8, 7, 7, 7。",
+   "10.9 結果：LRU 18 次、FIFO 17 次、Optimal 13 次。FIFO 在這裡反而比 LRU 少，但這不代表 FIFO 較好，只是這條字串的特性。",
+   "10.7：二維陣列以 column-major 存取時，每次跳一整列，locality 差，缺頁約 10,000 次；row-major 連續存取，缺頁約 200 次。",
+   "作答句：Each algorithm is simulated frame by frame; the counts are 18, 17 and 13 for LRU, FIFO and Optimal respectively.",
+   "驗算：Optimal 一定 ≤ LRU 的直覺不一定成立（10.9 就是反例），所以一定要實際模擬，不能靠排名。"
+  ]},
+ tpl:[
+  {en:"Step 1 — Draw one column per reference and one row per frame.",zh:"先畫表，不要心算。"},
+  {en:"Step 2 — On a hit, copy the frame contents and write hit.",zh:"命中不用換頁，但欄位要照抄。"},
+  {en:"Step 3 — On a fault with a free frame, fill it; with no free frame, evict the victim.",zh:"空框先填滿，之後才開始換。"},
+  {en:"Step 4 — FIFO: earliest loaded; LRU: least recently used; Optimal: farthest next use.",zh:"三句話各自定義犧牲者。"},
+  {en:"Step 5 — Count the fault marks and state the total.",zh:"最後一行寫總數，閱卷才看得到。"}
+ ],
+ tryTip:"FIFO 看「載入時間」、LRU 看「上次使用」、Optimal 看「下次使用」；三個時間軸不要混。",
+ chk:["命中要照抄整欄，不能留白。","空頁框階段不算置換。","FIFO 的犧牲者是最早載入，不是最早使用。","Optimal 需要看未來，所以不可實作。","Belady 異常只會發生在 FIFO。"],
+ vocab:[["reference string","參考字串","The input sequence."],["page fault","缺頁","Counted once per miss."],["FIFO","先進先出","Evicts the earliest loaded."],["LRU","最近最少使用","Evicts the least recently used."],["Optimal","最佳置換","Evicts the farthest next use."],["Belady's anomaly","Belady 異常","More frames, more faults under FIFO."]]
+}
+);
+TEACH.push(
+{id:"x-crypt",no:12,ch:"16",mins:3,srcNote:"ch16 s26–27",hwKind:"limit",hwNote:"無作業",
+ ansEn:"Encryption converts plaintext into ciphertext using a key and an algorithm so that nobody without the key can read it; decryption restores the plaintext with the corresponding key. Its purpose is confidentiality, and security depends on both the algorithm and the secrecy of the key.",
+ ansZh:"encryption 用金鑰與演算法把明文轉成密文，讓沒有金鑰的人讀不懂；decryption 用對應的金鑰把密文還原成明文。目的是機密性，安全性同時取決於演算法強度與金鑰是否保密。",
+ pre:[
+  {en:"Plaintext and ciphertext",zh:"明文與密文",plain:"The readable message and its scrambled form.",role:"考卷會用 P 與 C，或直接寫 plaintext／ciphertext。"},
+  {en:"Key",zh:"金鑰",plain:"The secret input that selects one transformation out of many.",role:"對稱是一把、非對稱是一對。"}
+ ],
+ slide:[
+  {en:"Encryption: plaintext + key + algorithm → ciphertext.",zh:"三個輸入，一個輸出。"},
+  {en:"Decryption: ciphertext + corresponding key → plaintext.",zh:"金鑰要「對應」，不是同一把就一定行。"},
+  {en:"The goal is confidentiality.",zh:"只保機密，不保來源與完整性。"}
+ ],
+ limit:{en:"No homework question; the slide defines the two terms back to back.",zh:"純定義題，兩句話就要寫完。",
+  eg:"一句話版：Encryption hides the message with a key; decryption brings it back with the matching key.",
+  steps:["定義 encryption：明文＋金鑰＋演算法 → 密文。","定義 decryption：密文＋對應金鑰 → 明文。","目的：confidentiality（機密性）。","金鑰型態：symmetric 一把、asymmetric 一對。"]},
+ tpl:[
+  {en:"Encryption is the transformation of plaintext into ciphertext with a key and an algorithm.",zh:"定義句。"},
+  {en:"Decryption is the inverse transformation using the corresponding key.",zh:"反向句。"},
+  {en:"Its purpose is confidentiality; it does not by itself prove the sender or detect modification.",zh:"補「不提供什麼」，這是區辨題。"}
+ ],
+ tryTip:"用「上鎖的盒子」：加密是上鎖，金鑰是鑰匙，解密是開鎖；盒子被打開過不代表知道誰寄的。",
+ chk:["有寫明文、密文、金鑰、演算法四個元素。","有寫目的是機密性。","有寫解密要用對應金鑰。","有區分對稱與非對稱金鑰。"],
+ vocab:[["plaintext","明文","The input message."],["ciphertext","密文","The scrambled output."],["key","金鑰","Symmetric or asymmetric."],["confidentiality","機密性","The only property encryption gives."]]
+},
+{id:"x-sym",no:13,ch:"16",mins:4,srcNote:"ch16 s28",hwKind:"limit",hwNote:"無作業",
+ ansEn:"Symmetric encryption uses the same key for encryption and decryption, as in DES and AES. It is fast and suits bulk data, but key distribution is the problem: n users need n(n−1)/2 keys, and the key must reach the other side over a secure channel.",
+ ansZh:"對稱式加密用同一把金鑰加解密，例如 DES 與 AES。優點是快、適合大量資料；缺點是金鑰分配：n 個使用者需要 n(n−1)/2 把金鑰，而且金鑰必須透過安全管道送到對方手上。",
+ pre:[
+  {en:"Shared secret key",zh:"共享金鑰",plain:"One key known to both sides.",role:"考卷問「n 個人要幾把」就是在考這個。"},
+  {en:"Block cipher",zh:"區塊加密",plain:"Encrypts fixed-size blocks, e.g. AES with 128-bit blocks.",role:"DES 64 位元區塊、AES 128 位元區塊。"}
+ ],
+ slide:[
+  {en:"DES, 3DES, AES and RC4 are symmetric algorithms.",zh:"四個名字要能列出來。"},
+  {en:"The same key encrypts and decrypts.",zh:"一句話定義。"},
+  {en:"Key distribution: n users need n(n−1)/2 keys.",zh:"代入 n = 4 得 6，考卷常考小數字。"}
+ ],
+ limit:{en:"No homework question; the slide lists the algorithms only.",zh:"考卷只會問優缺點與金鑰數量。",
+  eg:"一句話版：Symmetric encryption is fast but needs a safe way to share one key.",
+  steps:["定義：加解密同一把金鑰。","例：DES、3DES、AES、RC4。","優點：速度快、適合大量資料。","缺點：金鑰分配困難；n 人需 n(n−1)/2 把。","實務：用非對稱加密交換這把對稱金鑰（混合式）。"]},
+ tpl:[
+  {en:"Symmetric encryption uses one shared key for both encryption and decryption.",zh:"定義句。"},
+  {en:"Advantages: fast and suitable for bulk data.",zh:"優點。"},
+  {en:"Disadvantage: key distribution; n users need n(n−1)/2 keys.",zh:"缺點＋公式。"},
+  {en:"Examples: DES, 3DES, AES and RC4.",zh:"例。"}
+ ],
+ tryTip:"n(n−1)/2 就是「任兩人一把」，不要背成 n²；n = 10 時是 45 把。",
+ chk:["有寫「同一把金鑰」。","有列 DES／AES。","有寫優點是快。","有寫缺點是金鑰分配。","有寫 n(n−1)/2 公式。"],
+ vocab:[["symmetric encryption","對稱式加密","The topic."],["shared key","共享金鑰","One key for both directions."],["DES / AES","資料加密標準／進階加密標準","Named examples."],["key distribution","金鑰分配","The main weakness."]]
+},
+{id:"x-asym",no:14,ch:"16",mins:4,srcNote:"ch16 s30–34",hwKind:"limit",hwNote:"無作業",
+ ansEn:"Asymmetric encryption uses a key pair: a public key anyone may know and a private key kept secret. Data encrypted with the receiver's public key can only be decrypted with the receiver's private key; signing with the private key and verifying with the public key gives digital signatures. It solves key distribution but is slow, so real systems are hybrid.",
+ ansZh:"非對稱式加密用一對金鑰：公鑰可公開、私鑰自己保管。用收方公鑰加密，只有收方私鑰能解；用私鑰簽、公鑰驗，就是數位簽章。它解決金鑰分配，但運算慢、可加密資料量小，實務採混合式。",
+ pre:[
+  {en:"Public / private key pair",zh:"公鑰與私鑰",plain:"Two mathematically linked keys; one is published, one is kept.",role:"加密與簽章的方向相反，考卷最愛考這個。"},
+  {en:"Hybrid encryption",zh:"混合式加密",plain:"Use asymmetric encryption to exchange a symmetric session key.",role:"一句話回答「實務怎麼用」。"}
+ ],
+ slide:[
+  {en:"Public key encrypts, private key decrypts.",zh:"這是「傳機密」的方向。"},
+  {en:"Private key signs, public key verifies.",zh:"這是「簽章」的方向，不要和上一句混。"},
+  {en:"n users need n key pairs, not n(n−1)/2 keys.",zh:"和對稱的公式對照。"},
+  {en:"RSA and ECC are the standard examples.",zh:"RSA 下一題會算。"}
+ ],
+ limit:{en:"No homework question; RSA is the calculation version of this topic.",zh:"考卷多為名詞解釋或與對稱的比較。",
+  eg:"一句話版：Asymmetric encryption uses a public key to encrypt and a private key to decrypt, which removes the shared-key problem.",
+  steps:["定義：一對金鑰，公鑰公開、私鑰保密。","加密方向：收方公鑰加密 → 收方私鑰解密。","簽章方向：簽方私鑰簽 → 簽方公鑰驗。","優點：解決金鑰分配，n 人只需 n 對。","缺點：慢、資料量小 → 混合式。"]},
+ tpl:[
+  {en:"Asymmetric encryption uses a public/private key pair.",zh:"定義句。"},
+  {en:"Confidentiality: encrypt with the receiver's public key; only the receiver's private key decrypts.",zh:"方向一。"},
+  {en:"Authentication: sign with the sender's private key; anyone verifies with the public key.",zh:"方向二。"},
+  {en:"It solves key distribution but is slow, so it is used to exchange a symmetric session key.",zh:"優缺點＋混合式。"}
+ ],
+ tryTip:"記「公鑰加密、私鑰解密；私鑰簽章、公鑰驗章」；兩個方向相反，是本題最大陷阱。",
+ chk:["有寫一對金鑰。","加密方向是公鑰加密、私鑰解密。","簽章方向是私鑰簽、公鑰驗。","有寫解決金鑰分配。","有寫慢、所以用混合式。"],
+ vocab:[["asymmetric encryption","非對稱式加密","The topic."],["public key","公鑰","Anyone may know it."],["private key","私鑰","Kept secret."],["hybrid","混合式","Asymmetric exchange plus symmetric bulk."],["RSA / ECC","RSA／橢圓曲線","Named examples."]]
+},
+{id:"x-rsa",no:15,ch:"16",mins:9,srcNote:"ch16 s30–33",hwKind:"limit",hwNote:"無作業（簡報例）",sprint:false,
+ ansEn:"Compute N = p·q and φ(N) = (p−1)(q−1). Choose e with gcd(e, φ) = 1, then find d with e·d ≡ 1 (mod φ). Encrypt c = m^e mod N and decrypt m = c^d mod N. Slide example: p = 7, q = 13 gives N = 91, φ = 72, e = 5, d = 29, so m = 69 encrypts to c = 62.",
+ ansZh:"先算 N = p·q 與 φ(N) = (p−1)(q−1)；選一個與 φ 互質的 e，再用 e·d ≡ 1 (mod φ) 求 d。加密 c = m^e mod N，解密 m = c^d mod N。簡報例：p = 7、q = 13 → N = 91、φ = 72、e = 5、d = 29，m = 69 加密得 c = 62。",
+ pre:[
+  {en:"Modulo and modular inverse",zh:"模運算與模反元素",plain:"d is the number with e·d leaving remainder 1 when divided by φ.",role:"本題 5×29 = 145 = 2×72 + 1，所以 d = 29。"},
+  {en:"Euler's totient φ(N)",zh:"歐拉函數",plain:"For N = p·q, φ(N) = (p−1)(q−1).",role:"p = 7、q = 13 → φ = 6×12 = 72。"}
+ ],
+ slide:[
+  {en:"N = p·q and φ(N) = (p−1)(q−1).",zh:"兩個公式先寫。"},
+  {en:"Public key (e, N); private key (d, N).",zh:"金鑰是一對數字，不是一個字串。"},
+  {en:"c = m^e mod N and m = c^d mod N.",zh:"加密解密各一條。"},
+  {en:"Example: p = 7, q = 13, e = 5 → d = 29; m = 69 → c = 62.",zh:"這組數字要能自己重算一次。"}
+ ],
+ limit:{en:"No homework question; the slide's numeric example is the only worked case.",zh:"考卷只會換 p、q、e、m，步驟完全不變。",
+  eg:"簡報例驗算：69^5 mod 91 = 62；62^29 mod 91 回到 69。",
+  steps:["N = 7 × 13 = 91。","φ = 6 × 12 = 72。","驗 e = 5 與 72 互質：gcd(5,72) = 1。","求 d：5d ≡ 1 (mod 72) → 5×29 = 145 = 2×72 + 1，d = 29。","加密：69^5 mod 91 = 62。","解密：62^29 mod 91 = 69。"]},
+ tpl:[
+  {en:"Step 1 — N = p·q.",zh:"先乘出模數。"},
+  {en:"Step 2 — φ(N) = (p−1)(q−1).",zh:"不是 N−1，這是第一名錯。"},
+  {en:"Step 3 — Choose e with gcd(e, φ(N)) = 1.",zh:"通常題目直接給 e，你只要驗證互質。"},
+  {en:"Step 4 — Find d such that e·d ≡ 1 (mod φ(N)).",zh:"用擴充歐幾里得或直接試乘。"},
+  {en:"Step 5 — c = m^e mod N; decrypt with m = c^d mod N.",zh:"兩條公式各寫一行。"},
+  {en:"Check: e·d mod φ(N) must equal 1.",zh:"最後驗算這一行，答案就穩。"}
+ ],
+ tryTip:"φ 一定是 (p−1)(q−1)，不是 p·q−1；d 的驗算是「相乘除 φ 餘 1」。",
+ chk:["N = p·q 算對。","φ = (p−1)(q−1) 算對。","e 與 φ 互質。","e·d mod φ = 1。","c = m^e mod N，且能反推回 m。"],
+ vocab:[["modulus N","模數","N = p·q."],["totient φ(N)","歐拉函數","(p−1)(q−1)."],["public exponent e","公鑰指數","Given in the question."],["private exponent d","私鑰指數","e·d ≡ 1 mod φ."],["ciphertext c","密文","c = m^e mod N."]]
+},
+{id:"x-digest",no:16,ch:"16",mins:4,srcNote:"ch16 s37",hwKind:"limit",hwNote:"無作業",
+ ansEn:"A message digest is the fixed-length output of a hash function such as SHA-256 applied to a message of any length. It is one-way (the message cannot be recovered) and collision-resistant (two messages with the same digest are hard to find). It is used for integrity and as the value signed by a digital signature.",
+ ansZh:"message digest 是雜湊函數（例如 SHA-256）把任意長度訊息壓成固定長度輸出的結果。性質是單向（無法由摘要推回訊息）與抗碰撞（很難找到兩份訊息有相同摘要）。用途是完整性檢查，以及當數位簽章真正被簽的內容。",
+ pre:[
+  {en:"Hash function",zh:"雜湊函數",plain:"Takes any input and returns a fixed-size fingerprint.",role:"MD5 輸出 128 位元、SHA-1 輸出 160 位元。"},
+  {en:"Collision",zh:"碰撞",plain:"Two different messages with the same digest.",role:"抗碰撞是數位簽章安全的前提。"}
+ ],
+ slide:[
+  {en:"A digest has fixed length regardless of input length.",zh:"固定長度是第一性質。"},
+  {en:"It is one-way: you cannot invert it.",zh:"第二性質。"},
+  {en:"It is collision-resistant.",zh:"第三性質。"},
+  {en:"MD5 gives 128 bits; SHA-1 gives 160 bits.",zh:"兩個位元數考卷常直接問。"}
+ ],
+ limit:{en:"No homework question; the slide defines the properties only.",zh:"考卷只會問三性質與用途。",
+  eg:"一句話版：A digest is a fixed-length fingerprint of a message; it is one-way and collision-resistant.",
+  steps:["定義：任意長度輸入 → 固定長度輸出。","性質一：固定長度。","性質二：單向不可逆。","性質三：抗碰撞。","用途：完整性檢查、數位簽章的被簽值。","注意：digest 不提供機密性，也不證明來源。"]},
+ tpl:[
+  {en:"Definition: a message digest is the fixed-length output of a hash function.",zh:"定義句。"},
+  {en:"Properties: fixed length, one-way, collision-resistant.",zh:"三性質列點。"},
+  {en:"Use: integrity checking and the value signed in a digital signature.",zh:"用途。"},
+  {en:"Limitation: a digest alone gives neither confidentiality nor sender authentication.",zh:"反例句，區辨題必寫。"}
+ ],
+ tryTip:"digest 是「指紋」：改一個 bit，整張指紋都變；但指紋不能還原成人。",
+ chk:["有寫固定長度。","有寫單向不可逆。","有寫抗碰撞。","有寫用途是完整性與簽章。","有寫不提供機密性。"],
+ vocab:[["message digest","訊息摘要","The topic."],["hash function","雜湊函數","Produces the digest."],["one-way","單向","Cannot invert."],["collision-resistant","抗碰撞","Hard to find two equal digests."],["MD5 / SHA-1","雜湊演算法","128 / 160 bits."]]
+},
+{id:"x-sign",no:17,ch:"16",mins:4,srcNote:"ch16 s39",hwKind:"limit",hwNote:"無作業",
+ ansEn:"A digital signature is data produced with the signer's private key over the message digest, for example S = H(m)^ks mod N in RSA. A verifier recovers it with the signer's public key and compares it with H(m). It provides authenticity, integrity and non-repudiation, but not confidentiality.",
+ ansZh:"數位簽章是用簽署者私鑰對訊息摘要產生的一串資料，例如 RSA 的 S = H(m)^ks mod N。驗證者用簽署者公鑰還原並與 H(m) 比對。它提供真實性、完整性、不可否認性，但不提供機密性。",
+ pre:[
+  {en:"Sign with private, verify with public",zh:"私鑰簽、公鑰驗",plain:"Only the signer holds the private key, so a valid signature proves who signed.",role:"方向與「公鑰加密」相反。"},
+  {en:"Non-repudiation",zh:"不可否認性",plain:"The signer cannot later deny having signed.",role:"MAC 做不到這件事，是簽章獨有。"}
+ ],
+ slide:[
+  {en:"Signature = encrypt the digest with the private key.",zh:"記成「對摘要做私鑰運算」。"},
+  {en:"Verification = decrypt with the public key and compare with H(m).",zh:"比對的是摘要，不是整份訊息。"},
+  {en:"It provides authenticity, integrity and non-repudiation.",zh:"三性質。"},
+  {en:"It does not provide confidentiality.",zh:"要保密仍須加密。"}
+ ],
+ limit:{en:"No homework question; the slide gives the RSA signature form only.",zh:"考卷只會問「怎麼做、提供什麼、不提供什麼」。",
+  eg:"一句話版：Sign the digest with the private key; verify with the public key; get authenticity, integrity and non-repudiation.",
+  steps:["簽署：計算 H(m)，再用私鑰對它運算，得到 S。","傳送：訊息 m 與簽章 S 一起送。","驗證：用公鑰還原 S 並與 H(m) 比對。","性質：真實性、完整性、不可否認性。","限制：不提供機密性。"]},
+ tpl:[
+  {en:"Signing: S = H(m)^ks mod N, using the signer's private key.",zh:"公式或文字描述都可以。"},
+  {en:"Verification: recover H(m) with the signer's public key and compare.",zh:"驗證句。"},
+  {en:"Properties: authenticity, integrity and non-repudiation.",zh:"三性質。"},
+  {en:"Limitation: it does not provide confidentiality.",zh:"限制句。"}
+ ],
+ tryTip:"簽章是「用私鑰蓋章」，不是「用私鑰加密整份文件」；被簽的是摘要。",
+ chk:["有寫用私鑰簽。","有寫用公鑰驗。","有寫簽的是摘要 H(m)。","有三性質。","有寫不提供機密性。"],
+ vocab:[["digital signature","數位簽章","The topic."],["sign","簽署","Private-key operation on the digest."],["verify","驗證","Public-key comparison."],["non-repudiation","不可否認性","Unique to signatures."]]
+},
+{id:"x-auth",no:18,ch:"16",mins:4,srcNote:"ch16 s35–40",hwKind:"limit",hwNote:"無作業",
+ ansEn:"Authentication establishes that a message really comes from the claimed sender and was not modified. It is done with a MAC such as HMAC, where both sides share a key and recompute the digest, or with a digital signature, which additionally gives non-repudiation. Authentication and encryption are complementary.",
+ ansZh:"authentication 確認訊息真的來自它宣稱的寄件者，且內容未被修改。做法有兩種：共享金鑰的 MAC（例如 HMAC），雙方用同一把金鑰重算摘要比對；或數位簽章，額外提供不可否認性。認證與加密互補，常一起使用。",
+ pre:[
+  {en:"MAC (message authentication code)",zh:"訊息認證碼",plain:"A keyed digest both sides can recompute.",role:"HMAC 是最常見的例子。"},
+  {en:"HMAC",zh:"金鑰雜湊認證碼",plain:"A MAC built from a hash function and a shared key.",role:"考卷若問 MAC 實例，就寫 HMAC。"}
+ ],
+ slide:[
+  {en:"Authentication constrains the set of possible senders.",zh:"定義句。"},
+  {en:"MAC: shared key, both sides recompute the digest.",zh:"做法一。"},
+  {en:"Digital signature: private key signs, public key verifies.",zh:"做法二。"},
+  {en:"Encryption and authentication are complementary.",zh:"兩者互補，不是二選一。"}
+ ],
+ limit:{en:"No homework question; the slide compares MAC and signature only.",zh:"考卷只會問「怎麼做」與「MAC 和簽章差在哪」。",
+  eg:"一句話版：MAC proves the message came from someone who shares the key; a signature also proves which sender, even to a third party.",
+  steps:["定義：確認來源，並證明內容未被修改。","做法一：MAC／HMAC，共享金鑰重算摘要。","做法二：數位簽章，私鑰簽、公鑰驗。","差異：簽章多提供不可否認性。","關係：認證與加密互補，可同時使用。"]},
+ tpl:[
+  {en:"Definition: authentication establishes the claimed sender and detects modification.",zh:"定義句。"},
+  {en:"Method 1: a MAC such as HMAC, where both sides share a key.",zh:"做法一。"},
+  {en:"Method 2: a digital signature, which adds non-repudiation.",zh:"做法二＋差異。"},
+  {en:"Authentication complements encryption: confidentiality versus origin and integrity.",zh:"互補句。"}
+ ],
+ tryTip:"MAC 是「兩人共用的印章」，簽章是「只有你有、還能給第三方驗的印章」。",
+ chk:["有寫確認來源。","有寫證明內容未被修改。","有寫 MAC 是共享金鑰。","有寫簽章多不可否認性。","有寫與加密互補。"],
+ vocab:[["authentication","認證","The topic."],["MAC","訊息認證碼","Shared-key digest."],["HMAC","金鑰雜湊認證碼","The standard MAC example."],["non-repudiation","不可否認性","Only signatures provide it."]]
+}
+);
 const HAND_ITEMS=["x-banker","x-pcalc","x-rsa","x-eat","x-hpt"];
+function tOldCard(id){
+  if(id==="x-banker") return handBankerCard();
+  if(id==="x-pcalc") return handPageCard();
+  if(id==="x-rsa") return handRsaCard();
+  if(id==="x-hpt") return handHptCard();
+  return handEatCard();
+}
+function tSpeed(){
+  const rows=[
+    ["Critical section 三條件","Mutual exclusion / Progress / Bounded waiting。工具：mutex 睡、spinlock 自旋、semaphore 計數、monitor 內建鎖。"],
+    ["死結四條件","Mutual exclusion、Hold and wait、No preemption、Circular wait；Banker's 三關：Request ≤ Need、≤ Available、試分配後仍安全。"],
+    ["EAT","EAT = (ε+m)h + (ε+2m)(1−h)。HW6 9.25：50 ns 記憶體、2 ns TLB、h=0.75 → 64.5 ns。"],
+    ["Page fault 六步","trap → 找 free frame（否則置換）→ dirty victim 寫回 → 讀入 page → 更新 PTE/TLB → 重啟指令。"],
+    ["三演算法缺頁數","同一字串 3 frames：FIFO 15、LRU 12、Optimal 9；FIFO 才有 Belady's anomaly。"],
+    ["Thrashing 因果鏈","頁框不足 → 缺頁 → 等 I/O → CPU 閒 → 提高 multiprogramming → 更糟；解方 working set／PFF。"],
+    ["RSA 五步","N=pq → φ=(p−1)(q−1) → gcd(e,φ)=1 → e·d≡1 mod φ → c=m^e mod N。例：7,13,5,69 → 62。"],
+    ["對稱 vs 非對稱","共享金鑰／公私有鑰；快／慢；金鑰分配／憑證；DES、AES／RSA。"],
+    ["簽章三性質","Authentication、Integrity、Non-repudiation；MAC 沒有不可否認（雙方都能算）。"]
+  ];
+  return `<details class="tAppendix" id="speedRead">
+    <summary>考前 10 分鐘速讀表（9 條）</summary>
+    <div class="tSpeedGrid">${rows.map(([k,v])=>`<div class="tSpeedRow"><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join("")}</div>
+    <p class="sub" style="margin:10px 0 0">完整版：專案 <code>notes/06_cheatsheet.md</code>。</p>
+  </details>`;
+}
+
 function renderHand(){
   const host=document.getElementById("exHand");
   if(!host) return;
-  const starDone=HAND_ITEMS.map(id=>xItem(id)).filter(it=>it&&it.src==="star");
-  const nP=p=>starDone.filter(it=>it.star===p).length;
-  const covered=starDone.length;
-  const cover=`<div class="hCover"><span>星號覆蓋 <b>${covered} / 6</b>（P0 ${nP("P0")}/1 · P1 ${nP("P1")}/2 · P2 ${nP("P2")}/3）</span>
-    <div class="hBar"><i style="width:${Math.round(covered/6*100)}%"></i></div>
-    <span>段考猜題 <b>2</b> 張卡</span></div>`;
-  host.innerHTML=cover+HAND_ITEMS.map(id=>{
-    if(id==="x-banker") return handBankerCard();
-    if(id==="x-pcalc") return handPageCard();
-    if(id==="x-rsa") return handRsaCard();
-    if(id==="x-hpt") return handHptCard();
-    return handEatCard();
-  }).join("");
+  host.innerHTML=tCover()+tRoute()+tSpeed()+tPrimer()+TEACH.map(tCard).join("")+
+    `<details class="tAppendix" id="tAppendix"><summary>附錄：舊版深入卡（5 張・9 層・內容不刪）</summary>
+      ${HAND_ITEMS.map(tOldCard).join("")}</details>`;
   linkHandTerms(host);
+  tApplyFilter();
 }
+/* 考前速讀：展開並捲到速讀表 */
+document.addEventListener("click",e=>{
+  const b=e.target.closest("#speedBtn");
+  if(!b) return;
+  const box=document.getElementById("speedRead");
+  if(!box) return;
+  box.open=true;
+  const y=box.getBoundingClientRect().top+window.scrollY-90;
+  window.scrollTo({top:y,behavior:"smooth"});
+});
+/* 已讀切換：只更新計數，不重建，避免收起所有卡片 */
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-tread]");
+  if(!b) return;
+  e.preventDefault(); e.stopPropagation();
+  const id=b.dataset.tread;
+  if(!state.teachRead||typeof state.teachRead!=="object") state.teachRead={};
+  if(state.teachRead[id]) delete state.teachRead[id]; else state.teachRead[id]=1;
+  const on=!!state.teachRead[id];
+  b.classList.toggle("on",on); b.setAttribute("aria-pressed",on);
+  b.textContent=on?"✓ 已讀":"○ 標記已讀";
+  const card=b.closest("details.handCard"), tag=card&&card.querySelector(".hOpen");
+  if(tag) tag.textContent=on?"✓ 已讀":"5 層 · 點標題收合";
+  const n=TEACH.filter(c=>state.teachRead[c.id]).length;
+  const ne=document.getElementById("tReadN"); if(ne) ne.textContent=`${n} / ${TEACH.length}`;
+  const bar=document.getElementById("tReadBar");
+  if(bar) bar.style.width=(TEACH.length?Math.round(n/TEACH.length*100):0)+"%";
+  save();
+});
+/* 路線 chips：只切 hidden，不重建 DOM */
+document.addEventListener("click",e=>{
+  const b=e.target.closest("#exHand [data-tfilter]");
+  if(!b) return;
+  xState.tfilter=b.dataset.tfilter;
+  document.querySelectorAll("#exHand [data-tfilter]").forEach(x=>{
+    const on=x.dataset.tfilter===xState.tfilter;
+    x.classList.toggle("on",on); x.setAttribute("aria-pressed",on);
+  });
+  tApplyFilter();
+});
 
 /* 手把手的「換你試」 */
 document.addEventListener("click",e=>{
@@ -6922,6 +8586,7 @@ document.addEventListener("click",e=>{
   const id=b.dataset.handtry;
   xState.mode="drill"; xState.filter="all"; xState.open[id]=true;
   renderExam();
+  if(location.hash.startsWith("#teach-")) history.replaceState(null,"","#exam");
   const el=document.querySelector(`#exDrill .exm[data-x="${id}"]`);
   if(el){ const y=el.getBoundingClientRect().top+window.scrollY-120; window.scrollTo({top:y,behavior:"smooth"}); }
 });
@@ -6932,8 +8597,8 @@ document.addEventListener("click",e=>{
   e.preventDefault();
   const el=document.getElementById(a.dataset.hjump);
   if(!el) return;
-  const card=el.closest("details.handCard");
-  if(card) card.open=true;
+  let anc=el;
+  while(anc&&anc!==document.body){ if(anc.tagName==="DETAILS") anc.open=true; anc=anc.parentElement; }
   el.open=true;
   const y=el.getBoundingClientRect().top+window.scrollY-90;
   window.scrollTo({top:y,behavior:"smooth"});
@@ -6947,21 +8612,52 @@ function hdrTick(){
 }
 hdrTick();
 window.addEventListener("resize",hdrTick);
+function openChain(el){
+  let p=el;
+  while(p&&p!==document.body){
+    if(p.tagName==="DETAILS") p.open=true;
+    p=p.parentElement;
+  }
+}
+function openTeach(h,scroll){
+  const rest=h.replace(/^teach-/,"");
+  const c=TEACH.find(x=>rest===x.id||rest===x.id+"-t0"||rest===x.id+"-t1"||rest===x.id+"-t2"||rest===x.id+"-t3"||rest===x.id+"-t4");
+  if(!c) return false;
+  if(document.getElementById("tab-exam").hidden) goTab("exam");
+  if(xState.mode!=="hand"){ xState.mode="hand"; renderExam(); }
+  const card=document.getElementById("t-"+c.id);
+  if(!card) return false;
+  card.open=true;
+  const m=rest.match(/-t([0-4])$/);
+  const layer=m?document.getElementById(c.id+"-t"+m[1]):null;
+  if(layer) layer.open=true;
+  const el=layer||card;
+  const y=el.getBoundingClientRect().top+window.scrollY-90;
+  if(scroll!==false) window.scrollTo({top:y,behavior:"smooth"});
+  return true;
+}
 const startTab=(location.hash||"").replace("#","");
 if(["gloss","practice","exam","games","study","progress"].includes(startTab)) goTab(startTab);
 else if(startTab.startsWith("sec-")){ goTab("learn"); revealSection(startTab.slice(4)); }
 else if(startTab.startsWith("chap-")){ goTab("learn"); toggleChap(startTab.slice(5),true); }
+else if(startTab.startsWith("teach-")){
+  goTab("exam"); xState.mode="hand"; renderExam();
+  setTimeout(()=>openTeach(startTab),60);
+}
 else if(startTab==="hand-banker"){
   goTab("exam"); xState.mode="hand"; renderExam();
   setTimeout(()=>{
-    const el=document.getElementById("x-banker-card");
-    if(el){ el.open=true; const y=el.getBoundingClientRect().top+window.scrollY-90; window.scrollTo({top:y,behavior:"smooth"}); }
+    if(!openTeach("teach-x-banker")){
+      const el=document.getElementById("x-banker-card");
+      if(el){ openChain(el); const y=el.getBoundingClientRect().top+window.scrollY-90; window.scrollTo({top:y,behavior:"smooth"}); }
+    }
   },60);
 }
 window.addEventListener("hashchange",()=>{
   const h=(location.hash||"").replace("#","");
   if(h.startsWith("sec-")) revealSection(h.slice(4));
   if(h.startsWith("chap-")) toggleChap(h.slice(5),true);
+  if(h.startsWith("teach-")) openTeach(h);
 });
 </script>
 </body>
