@@ -642,8 +642,11 @@ table.edit input{width:46px;text-align:center;border:1px solid #e2ddd2;border-ra
   padding:2px 8px;white-space:nowrap}
 .tSrc{font-size:12px;color:var(--mute);margin:0 0 8px;line-height:1.7}
 .tSrc b{color:var(--ink2);font-weight:600}
-.tPre{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.tPre{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
 .tPre>div{border:1px solid #efe8d6;border-radius:8px;background:#fffdf8;padding:9px 11px}
+.tPre .tFig{margin:6px 0 2px;border:1px solid #efe8d6;border-radius:8px;background:#fff;padding:4px}
+.tPre .tFig svg{display:block;width:100%;height:auto}
+.tPre .tFig figcaption{font-size:11px;line-height:1.5;color:var(--mute);text-align:center;padding:2px 4px 0}
 .tPre .pe{font-family:Georgia,serif;font-size:13.5px;font-weight:600;color:var(--ink)}
 .tPre .pz{font-size:12px;color:var(--mute);margin-left:5px}
 .tPre p{margin:4px 0 0;font-size:12.5px;line-height:1.7;color:var(--ink2)}
@@ -7855,17 +7858,118 @@ function tx(s){
 }
 var TEACH_PRIMER=[
   {en:"Process vs. Thread",zh:"行程與執行緒",plain:"A process owns memory; a thread is the unit the CPU schedules inside it.",
-   role:"段考說 thread 就是 concern 銀行家與同步題的主角：資源分給 thread，不是 process。"},
+   role:"段考時 thread 就是銀行家與同步題的主角：資源分給 thread，不是 process。",
+   cap:"圖：一個 process 的記憶體裡可以有多個 thread；CPU 一次只排程其中一個。",
+   fig:`<svg viewBox="0 0 300 150" aria-hidden="true"><defs><marker id="p1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1d1d1f"/></marker></defs>
+<rect x="4" y="12" width="206" height="126" rx="10" fill="#fbfaf7" stroke="#cfc9b8"/>
+<text x="14" y="30" font-size="11" font-weight="700" fill="#1d1d1f">Process</text>
+<text x="64" y="30" font-size="9" fill="#6b6b70">記憶體邊界</text>
+<rect x="14" y="40" width="120" height="20" rx="10" fill="#eef2fa" stroke="#1f5fbf"/><text x="24" y="54" font-size="10" fill="#1f5fbf">Thread T1</text>
+<rect x="14" y="66" width="120" height="20" rx="10" fill="#eef2fa" stroke="#1f5fbf"/><text x="24" y="80" font-size="10" fill="#1f5fbf">Thread T2</text>
+<rect x="14" y="92" width="120" height="20" rx="10" fill="#eef2fa" stroke="#1f5fbf"/><text x="24" y="106" font-size="10" fill="#1f5fbf">Thread T3</text>
+<text x="14" y="128" font-size="8.5" fill="#6b6b70">共用：code · data · files</text>
+<rect x="236" y="50" width="56" height="42" rx="6" fill="#fff" stroke="#1d1d1f"/>
+<text x="264" y="67" font-size="10" text-anchor="middle" fill="#1d1d1f">CPU</text>
+<text x="264" y="81" font-size="8" text-anchor="middle" fill="#6b6b70">一次一個</text>
+<path d="M210 71 H232" stroke="#1d1d1f" stroke-width="1.2" marker-end="url(#p1a)"/>
+</svg>`},
   {en:"Critical section",zh:"臨界區",plain:"The part of code that touches shared data and must run by one thread at a time.",
-   role:"monitor、semaphore、wait／signal 全在保護 critical section。"},
+   role:"monitor、semaphore、wait／signal 全在保護 critical section。",
+   cap:"圖：T1 在臨界區內時，T2 被 mutex 擋在門外。",
+   fig:`<svg viewBox="0 0 300 150" aria-hidden="true"><defs><marker id="p2a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1f5fbf"/></marker><marker id="p2b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b23b3b"/></marker></defs>
+<rect x="112" y="44" width="86" height="64" rx="8" fill="#eef2fa" stroke="#1f5fbf"/>
+<text x="155" y="72" font-size="10" text-anchor="middle" fill="#1f5fbf">critical</text>
+<text x="155" y="86" font-size="10" text-anchor="middle" fill="#1f5fbf">section</text>
+<text x="8" y="53" font-size="10" fill="#1d1d1f">T1</text>
+<path d="M26 49 H106" stroke="#1f5fbf" stroke-width="1.2" marker-end="url(#p2a)"/>
+<text x="34" y="42" font-size="8" fill="#6b6b70">acquire()</text>
+<text x="8" y="105" font-size="10" fill="#1d1d1f">T2</text>
+<path d="M26 101 H72" stroke="#b23b3b" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#p2b)"/>
+<path d="M78 91 V111" stroke="#b23b3b" stroke-width="2"/>
+<text x="85" y="105" font-size="9" fill="#b23b3b">blocked</text>
+<text x="155" y="128" font-size="9" text-anchor="middle" fill="#6b6b70">mutex：同一時間只允許一個 thread</text>
+</svg>`},
   {en:"Semaphore",zh:"號誌",plain:"An integer with wait() and signal(); its value counts free resources, negatives count waiters.",
-   role:"S 初值 1 就是互斥鎖；初值 0 用來等事件。"},
+   role:"S 初值 1 就是互斥鎖；初值 0 用來等事件。",
+   cap:"圖：值＝可用數量；值為負代表有人在排隊等。",
+   fig:`<svg viewBox="0 0 300 150" aria-hidden="true"><defs><marker id="p3a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1d1d1f"/></marker></defs>
+<text x="53" y="16" font-size="8.5" text-anchor="middle" fill="#6b6b70">Semaphore</text>
+<rect x="10" y="22" width="86" height="50" rx="8" fill="#fff" stroke="#1d1d1f"/>
+<text x="53" y="56" font-size="18" font-weight="700" text-anchor="middle" fill="#1d1d1f">S = 2</text>
+<text x="10" y="92" font-size="9" fill="#2f7d4f">wait()：S − 1</text>
+<text x="10" y="108" font-size="9" fill="#1f5fbf">signal()：S + 1</text>
+<text x="10" y="124" font-size="8.5" fill="#6b6b70">值＝可用資源數</text>
+<path d="M98 40 H172" stroke="#1d1d1f" stroke-width="1.2" marker-end="url(#p3a)"/>
+<text x="135" y="32" font-size="8" text-anchor="middle" fill="#6b6b70">grant</text>
+<rect x="176" y="26" width="30" height="30" rx="5" fill="#fbfaf7" stroke="#cfc9b8"/><text x="191" y="45" font-size="8.5" text-anchor="middle">R1</text>
+<rect x="218" y="26" width="30" height="30" rx="5" fill="#fbfaf7" stroke="#cfc9b8"/><text x="233" y="45" font-size="8.5" text-anchor="middle">R2</text>
+<rect x="260" y="26" width="30" height="30" rx="5" fill="#fbfaf7" stroke="#cfc9b8"/><text x="275" y="45" font-size="8.5" text-anchor="middle">R3</text>
+<rect x="120" y="106" width="172" height="26" rx="13" fill="#fff" stroke="#cfc9b8" stroke-dasharray="4 3"/>
+<text x="206" y="123" font-size="9" text-anchor="middle" fill="#6b6b70">S &lt; 0：等待佇列 T3 → T4</text>
+</svg>`},
   {en:"Monitor",zh:"監視器",plain:"A class with shared data plus methods; the language allows only one thread inside at a time.",
-   role:"condition variable 的 wait／signal 只在 monitor 內有意義。"},
+   role:"condition variable 的 wait／signal 只在 monitor 內有意義。",
+   cap:"圖：monitor 內一次一個 thread；條件不成立時到 cv 的 wait set 排隊。",
+   fig:`<svg viewBox="0 0 300 150" aria-hidden="true"><defs><marker id="p4a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1f5fbf"/></marker></defs>
+<rect x="58" y="8" width="214" height="134" rx="10" fill="#fbfaf7" stroke="#1f5fbf"/>
+<text x="66" y="26" font-size="11" font-weight="700" fill="#1f5fbf">Monitor</text>
+<rect x="70" y="34" width="190" height="26" rx="5" fill="#fff" stroke="#cfc9b8"/>
+<text x="78" y="51" font-size="9.5" fill="#1d1d1f">shared data</text>
+<rect x="70" y="66" width="190" height="26" rx="5" fill="#fff" stroke="#cfc9b8"/>
+<text x="78" y="83" font-size="9.5" fill="#1d1d1f">methods：enter / exit</text>
+<rect x="70" y="100" width="120" height="26" rx="5" fill="#fff" stroke="#c88400" stroke-dasharray="3 2"/>
+<text x="78" y="117" font-size="9" fill="#c88400">condition variable</text>
+<text x="8" y="40" font-size="8.5" fill="#6b6b70">entry</text>
+<circle cx="22" cy="56" r="8" fill="#eef2fa" stroke="#1f5fbf"/><text x="22" y="59" font-size="7" text-anchor="middle" fill="#1f5fbf">T1</text>
+<circle cx="22" cy="78" r="8" fill="#eef2fa" stroke="#1f5fbf"/><text x="22" y="81" font-size="7" text-anchor="middle" fill="#1f5fbf">T2</text>
+<circle cx="22" cy="100" r="8" fill="#eef2fa" stroke="#1f5fbf"/><text x="22" y="103" font-size="7" text-anchor="middle" fill="#1f5fbf">T3</text>
+<path d="M32 78 H54" stroke="#1f5fbf" stroke-width="1.2" marker-end="url(#p4a)"/>
+<text x="198" y="117" font-size="9" fill="#c88400">wait() → 排隊</text>
+<text x="165" y="143" font-size="9" text-anchor="middle" fill="#6b6b70">一次只允許一個 thread 進入</text>
+</svg>`},
   {en:"Logical vs. physical address",zh:"邏輯位址與實體位址",plain:"The CPU emits a logical address; the MMU translates it to a physical address in RAM.",
-   role:"page、TLB、階層頁表都在處理這個轉換。"},
+   role:"page、TLB、階層頁表都在處理這個轉換。",
+   cap:"圖：MMU 把 CPU 發出的邏輯位址翻成 RAM 的實體位址。",
+   fig:`<svg viewBox="0 0 300 150" aria-hidden="true"><defs><marker id="p5a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1d1d1f"/></marker></defs>
+<rect x="8" y="54" width="66" height="40" rx="6" fill="#fff" stroke="#1d1d1f"/>
+<text x="41" y="71" font-size="10" text-anchor="middle" fill="#1d1d1f">CPU</text>
+<text x="41" y="85" font-size="7.5" text-anchor="middle" fill="#6b6b70">產生邏輯位址</text>
+<rect x="112" y="48" width="76" height="52" rx="6" fill="#eef2fa" stroke="#1f5fbf"/>
+<text x="150" y="68" font-size="10.5" text-anchor="middle" fill="#1f5fbf">MMU</text>
+<text x="150" y="82" font-size="7.5" text-anchor="middle" fill="#6b6b70">位址轉換</text>
+<rect x="226" y="54" width="66" height="40" rx="6" fill="#fff" stroke="#1d1d1f"/>
+<text x="259" y="71" font-size="10" text-anchor="middle" fill="#1d1d1f">RAM</text>
+<text x="259" y="85" font-size="7.5" text-anchor="middle" fill="#6b6b70">實體位址</text>
+<path d="M76 74 H108" stroke="#1d1d1f" stroke-width="1.2" marker-end="url(#p5a)"/>
+<text x="92" y="66" font-size="7.5" text-anchor="middle" fill="#6b6b70">logical</text>
+<path d="M190 74 H222" stroke="#1d1d1f" stroke-width="1.2" marker-end="url(#p5a)"/>
+<text x="206" y="66" font-size="7.5" text-anchor="middle" fill="#6b6b70">physical</text>
+<text x="150" y="124" font-size="9" text-anchor="middle" fill="#3c3c40">page number → frame number</text>
+<text x="150" y="138" font-size="9" text-anchor="middle" fill="#6b6b70">offset 不變</text>
+</svg>`},
   {en:"Page, frame, PTE, TLB, page fault",zh:"分頁五件套",plain:"A page is the logical block, a frame is the physical block, a PTE maps one to the other, the TLB caches the mapping, and a page fault means the page is not in memory.",
-   role:"這五個字會一起出現在第 4 題與 ch10 的每一題。"}
+   role:"這五個字會一起出現在第 4 題與 ch10 的每一題。",
+   cap:"圖：page number 查 PTE 得 frame；TLB 快取最近用過的對應。",
+   fig:`<svg viewBox="0 0 300 150" aria-hidden="true"><defs><marker id="p6a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1d1d1f"/></marker><marker id="p6b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#c88400"/></marker><marker id="p6c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1f5fbf"/></marker></defs>
+<text x="8" y="14" font-size="8.5" fill="#6b6b70">Logical address</text>
+<rect x="8" y="18" width="54" height="20" rx="4" fill="#eef2fa" stroke="#1f5fbf"/><text x="35" y="32" font-size="9" text-anchor="middle" fill="#1f5fbf">page #</text>
+<rect x="62" y="18" width="40" height="20" rx="4" fill="#fff" stroke="#cfc9b8"/><text x="82" y="32" font-size="9" text-anchor="middle">offset</text>
+<text x="112" y="32" font-size="8" fill="#6b6b70">offset 不變</text>
+<rect x="8" y="50" width="104" height="52" rx="5" fill="#fff" stroke="#cfc9b8"/>
+<text x="14" y="66" font-size="8.5" fill="#1d1d1f">Page table (PTE)</text>
+<text x="14" y="80" font-size="9" fill="#1d1d1f">page 3 → frame 7</text>
+<text x="14" y="93" font-size="8" fill="#6b6b70">valid bit = 1</text>
+<rect x="160" y="50" width="124" height="30" rx="5" fill="#fff" stroke="#c88400" stroke-dasharray="3 2"/>
+<text x="168" y="69" font-size="9.5" fill="#c88400">TLB：3 → 7（快取）</text>
+<path d="M112 65 H156" stroke="#c88400" stroke-dasharray="3 2" marker-end="url(#p6b)"/>
+<text x="8" y="118" font-size="8.5" fill="#6b6b70">Physical memory</text>
+<rect x="8" y="122" width="42" height="22" rx="4" fill="#fff" stroke="#cfc9b8"/><text x="29" y="137" font-size="8.5" text-anchor="middle">frame 5</text>
+<rect x="54" y="122" width="42" height="22" rx="4" fill="#fff" stroke="#cfc9b8"/><text x="75" y="137" font-size="8.5" text-anchor="middle">frame 6</text>
+<rect x="100" y="122" width="42" height="22" rx="4" fill="#eef2fa" stroke="#1f5fbf"/><text x="121" y="137" font-size="8.5" text-anchor="middle" fill="#1f5fbf">frame 7</text>
+<path d="M118 102 V118" stroke="#1f5fbf" stroke-width="1.2" marker-end="url(#p6c)"/>
+<text x="160" y="134" font-size="8.5" fill="#b23b3b">page fault：valid = 0</text>
+<text x="160" y="146" font-size="8.5" fill="#b23b3b">→ 從 disk 載入</text>
+</svg>`}
 ];
 var TEACH=[];
 
@@ -7952,6 +8056,7 @@ function tPrimer(){
     </span><span class="caret" aria-hidden="true"></span></summary>
     <div class="hCardB"><div class="tPre">${TEACH_PRIMER.map(p=>`<div>
       <span class="pe">${esc(p.en)}</span><span class="pz">${esc(p.zh)}</span>
+      ${p.fig?`<figure class="tFig">${p.fig}<figcaption>${esc(p.cap||"")}</figcaption></figure>`:""}
       <p>${tx(p.plain)}</p><p class="role">段考用途：${tx(p.role)}</p></div>`).join("")}</div></div></details>`;
 }
 const T_FILTERS=[["all","全部"],["sprint","60 分鐘衝刺"],["star","★ 優先"],["calc","計算"],["def","名詞"],["qa","問答"],["hw","有作業"],["limit","簡報限定"]];
