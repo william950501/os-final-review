@@ -1504,7 +1504,8 @@ function openHash(){
   var host=el.closest?el.closest("details.sec"):null;
   if(host) host.open=true;
   if(el.tagName==="DETAILS") el.open=true;
-  el.querySelectorAll("details").forEach(function(d){d.open=true});
+  /* 章節錨點只展開外層，層內細節留給使用者；指到某一層時才連同子層展開 */
+  if(!/^s\d+$/.test(h)) el.querySelectorAll("details").forEach(function(d){d.open=true});
   setTimeout(function(){
     var y=el.getBoundingClientRect().top+window.scrollY-76;
     window.scrollTo({top:y,behavior:"smooth"});

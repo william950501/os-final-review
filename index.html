@@ -8013,7 +8013,7 @@ function tCard(c){
   const read=!!state.teachRead[c.id];
   if(c.jump){
     const d=c.deep||{};
-    return `<details class="handCard tCard tJump" id="t-${c.id}" data-teach="${c.id}"${c.no===1?" open":""}>
+    return `<details class="handCard tCard tJump" id="t-${c.id}" data-teach="${c.id}" data-handcard="${c.id}"${c.no===1?" open":""}>
     <summary class="hCardH"><span class="hCardHin">
       <span class="hTop"><span class="kBd">第 ${c.no} 題</span>${tBadges(c)}
         <span class="hOpen">已搬到地圖頁 · 點標題展開</span></span>
