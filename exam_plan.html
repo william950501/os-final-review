@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>段考 14 天：笨蛋也行計畫</title>
+<style>
+:root{
+  --bg:#f7f6f3; --ink:#1d1d1f; --ink2:#3c3c40; --mute:#6b6b70;
+  --navy:#1e3a5f; --gold:#b88a2e; --gold-d:#8a5b00; --red:#94322f;
+  --green:#256b43; --line:#e2ddd2; --card:#fffefa; --blue:#1f5fbf;
+  --r:10px; --shadow:0 1px 2px rgba(30,30,35,.05),0 8px 24px rgba(30,30,35,.05);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:15px/1.75 -apple-system,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif}
+h1,h2,h3{margin:0;line-height:1.35}
+a{color:var(--blue)}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+
+/* ---------- 置頂 ---------- */
+header{position:sticky;top:0;z-index:20;background:rgba(247,246,243,.94);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hbar{display:flex;gap:14px;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;padding:10px 0}
+.hbar h1{font-size:15px;letter-spacing:.02em}
+.hbar h1 b{color:var(--navy)}
+.hbar .meta{font-size:12.5px;color:var(--mute);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pbar{width:150px;height:6px;border-radius:99px;background:#e8e3d8;overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#b88a2e,#8a5b00);transition:width .3s}
+.btn{border:1px solid #d5d0c4;background:#fff;border-radius:9px;padding:5px 12px;
+  font:inherit;font-size:13px;cursor:pointer;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:#a9bde0;background:#f7f9ff}
+.btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--mute)}
+.btn.small{font-size:12px;padding:3px 9px}
+
+/* ---------- 英雄區 ---------- */
+.hero{padding:26px 0 6px}
+.hero .kick{font-size:11px;letter-spacing:.22em;color:var(--gold-d);font-weight:700}
+.hero h2{font-size:26px;margin:6px 0 8px;letter-spacing:-.01em}
+.hero p{margin:0;color:var(--ink2);max-width:64ch}
+.today{margin:18px 0 8px;border:1px solid #cfdcef;border-left:4px solid var(--blue);
+  background:#f6f9ff;border-radius:var(--r);padding:16px 18px}
+.today .lab{font-size:11px;letter-spacing:.18em;color:var(--blue);font-weight:700}
+.today h3{font-size:19px;margin:6px 0 4px}
+.today ul{margin:8px 0 0;padding-left:20px}
+.today li{margin:3px 0}
+.today .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+
+/* ---------- 規則 ---------- */
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:16px 0 4px}
+.rule{border:1px solid var(--line);border-radius:var(--r);background:#fff;padding:11px 13px}
+.rule b{display:block;font-size:13.5px;color:var(--navy);margin-bottom:2px}
+.rule span{font-size:12.5px;color:var(--ink2)}
+
+/* ---------- 天卡 ---------- */
+.days{margin:22px 0 40px;display:grid;gap:12px}
+.day{border:1px solid var(--line);border-radius:12px;background:var(--card);
+  box-shadow:var(--shadow);overflow:hidden}
+.day.today-day{border-color:#b7cbe8;box-shadow:0 0 0 2px #e2ecfb,var(--shadow)}
+.day>summary{list-style:none;cursor:pointer;display:flex;gap:12px;align-items:center;
+  padding:13px 16px;user-select:none}
+.day>summary::-webkit-details-marker{display:none}
+.dno{flex:0 0 auto;width:42px;height:42px;border-radius:10px;background:#f1ece0;color:var(--gold-d);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.dno b{font-size:16px}.dno span{font-size:9px;letter-spacing:.1em;margin-top:2px}
+.dhead{flex:1;min-width:0}
+.dhead b{font-size:15px;display:block}
+.dhead span{font-size:12.5px;color:var(--mute)}
+.dstat{font-size:11.5px;color:var(--mute);white-space:nowrap}
+.dstat.done{color:var(--green);font-weight:700}
+.dbody{padding:0 16px 16px}
+.blk{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:11px 0;border-top:1px dashed var(--line)}
+.blk:first-child{border-top:0}
+.btime{font-size:11px;color:var(--mute);letter-spacing:.06em;padding-top:3px}
+.btime b{display:block;font-size:15px;color:var(--ink);letter-spacing:0}
+.blk .what{font-size:14px;color:var(--ink)}
+.blk .why{font-size:12.5px;color:var(--mute);margin-top:3px}
+.blk .acts{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.chk{display:inline-flex;gap:6px;align-items:center;font-size:12.5px;color:var(--mute);cursor:pointer;
+  border:1px solid var(--line);border-radius:99px;padding:3px 10px;background:#fff}
+.chk input{accent-color:var(--gold-d);margin:0}
+.chk.on{color:var(--green);border-color:#9ec9af;background:#f2f9f4}
+.pass{margin-top:6px;border-top:1px dashed var(--line);padding-top:9px;font-size:13px;color:var(--ink2)}
+.pass b{color:var(--gold-d)}
+.rescue{margin-top:9px;font-size:12.5px;background:#fbf4f4;border:1px solid #ecd6d6;
+  border-radius:8px;padding:9px 12px;color:#6d2f2d;display:none}
+.rescue.open{display:block}
+.rescue ol{margin:6px 0 0;padding-left:18px}
+
+/* ---------- 錯題本 ---------- */
+.wrong{margin:0 0 60px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:16px 18px}
+.wrong h3{font-size:17px;color:var(--navy)}
+.wrong p{margin:6px 0 10px;font-size:13px;color:var(--mute)}
+.wgrid{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px}
+.wgrid input{border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:inherit;font-size:13px;background:#fdfcf9}
+.wlist{margin-top:12px;display:grid;gap:6px}
+.wrow{display:grid;grid-template-columns:26px 1fr 1fr 1fr auto;gap:8px;font-size:13px;
+  border-top:1px solid var(--line);padding-top:6px;align-items:center}
+.wrow .n{color:var(--mute);font-size:11px}
+.wrow button{border:0;background:none;color:var(--mute);cursor:pointer;font-size:15px}
+.wempty{font-size:13px;color:var(--mute)}
+
+footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--mute);font-size:12.5px}
+
+@media(max-width:640px){
+  .hero h2{font-size:21px}
+  .hbar{gap:8px}
+  .pbar{width:100px}
+  .blk{grid-template-columns:1fr;gap:4px}
+  .btime b{display:inline;font-size:13px;margin-right:6px}
+  .wgrid{grid-template-columns:1fr}
+  .wrow{grid-template-columns:1fr auto;font-size:12.5px}
+  .wrow .n{display:none}
+  .wrow span{grid-column:1}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hbar">
+    <h1>段考 <b>14 天</b> · 笨蛋也行計畫</h1>
+    <div class="meta">
+      <a class="btn small" href="00_study_hub.html">← 回複習站</a>
+      <span id="hStat">0 / 42 勾</span>
+      <div class="pbar"><i id="hBar"></i></div>
+      <button class="btn small" id="modeBtn" type="button">切換：只剩 3 天</button>
+      <button class="btn ghost small" id="resetBtn" type="button">重設</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="kick">FOR PEOPLE WHO THINK THEY CAN'T</div>
+    <h2>一天只求三個勾，14 天走完段考範圍</h2>
+    <p>每一天固定三段：<b>15 分鐘先修</b>（只學今天要用的名詞）、<b>45 分鐘主線</b>（一張卡或一題作業）、<b>30 分鐘驗收</b>（遮住答案自己講一次）。沒做完不打緊，勾沒拿到才是真的沒讀。</p>
+    <div class="today" id="todayBox"></div>
+    <div class="rules">
+      <div class="rule"><b>不讀整章</b><span>簡報 59 頁不是功課，只有段考 18 張卡是。</span></div>
+      <div class="rule"><b>先看答案長相</b><span>讀卡順序 ① → ② → ④ → ③ → ⑤，直接讀詳解只會抄答案。</span></div>
+      <div class="rule"><b>錯就回卡</b><span>錯一題立刻回那張卡的對應層，不往下跑。</span></div>
+      <div class="rule"><b>不會就按救援</b><span>每天卡都有「我卡住了」，照三步降級。</span></div>
+      <div class="rule"><b>只記英文句</b><span>考卷是英文，答案一句英文＋一句中文確認。</span></div>
+    </div>
+  </section>
+
+  <section class="days" id="days"></section>
+
+  <section class="wrong">
+    <h3>錯題本（考前一晚只看這裡）</h3>
+    <p>寫「題號／錯在哪／正確那句」。存在這台電腦的瀏覽器裡，不上傳。</p>
+    <div class="wgrid">
+      <input id="wWhat" placeholder="題號，例如 8.27(c)">
+      <input id="wWhy" placeholder="錯在哪：把 Available 當成 Need">
+      <input id="wFix" placeholder="正確一句：Need = Max − Allocation">
+      <button class="btn" id="wAdd" type="button">加入</button>
+    </div>
+    <div class="wlist" id="wList"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">本頁只存進度與錯題在你自己的瀏覽器（localStorage）。計畫來源：<code>notes/07_exam_card_plan.md</code>；卡片與遊戲在複習站。</div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+
+/* ================= 計畫資料 ================= */
+/* acts: [文字, 連結, 類型]  連結為 null 表示留在本頁動作 */
+const HUB="00_study_hub.html";
+const BANK="banker_zero.html";
+const DAYS=[
+ {d:1,t:"先修六概念 + 看懂 18 題標題",sub:"今天不計算、不背答案，只建立地圖",
+  b:[
+   {min:15,what:"讀段考頁第 0 課：process/thread、critical section、semaphore、monitor、logical vs physical、page/frame/PTE 各一句話。",
+    why:"這六個詞會在後面 17 張卡一直出現，先認臉。",acts:[["段考頁第 0 課 →",HUB+"#exam"]]},
+   {min:45,what:"段考頁 18 張卡只展開標題與 30 秒答案，快速掃一輪，不要進去讀。",
+    why:"先知道最後要會什麼，才不會讀到一半迷路。",acts:[["掃 18 題 →",HUB+"#exam"]]},
+   {min:30,what:"遮住 30 秒答案，用自己的話講出六個名詞各一句；講不出來的寫進錯題本。",
+    why:"能講出來才算先修過關。",acts:[["名詞總表 →",HUB+"#gloss"]]}
+  ],
+  pass:"六個名詞各講得出一句中文＋一句英文。",
+  rescue:["先把六個名詞抄在紙上，只抄英文與中文，不抄定義。","打開詞典分頁，一個詞按一次，看它的「考卷上怎麼出現」。","還是不懂就先跳過，Day 2 讀到 x-ws 時回頭補。"]},
+
+ {d:2,t:"x-ws：Semaphore 的 wait / signal",sub:"ch6 同步工具，段考名詞題",
+  b:[
+   {min:15,what:"讀 x-ws 第①層：binary semaphore、counting semaphore、busy waiting 三個詞。",
+    why:"名詞題先認詞，再看定義。",acts:[["開 x-ws →",HUB+"#teach-x-ws"]]},
+   {min:45,what:"② 簡報怎麼說 → ④ 考場模板，先把答案骨架背起來；③ 作業 HW4 6.4、6.5 當填充範例對回模板。",
+    why:"先有骨架再看例子，才不會變成抄詳解。",acts:[["x-ws 卡 →",HUB+"#teach-x-ws"]]},
+   {min:30,what:"遮住答案，寫出 wait() 與 signal() 各一句英文；再解釋為什麼 wait 不是原子會破互斥。",
+    why:"HW4 6.4 就考這個反例。",acts:[["ch6 練習 →",HUB+"#practice"]]}
+  ],
+  pass:"能用英文寫出 wait/signal 的定義，並講出非原子 wait 的後果。",
+  rescue:["只記一句：wait() 減一，signal() 加一，減到負的就睡。","看卡裡「本題角色」那行，那裡有數字例子。","答不出英文就先寫中文，再把中文逐句換成卡上的英文句。"]},
+
+ {d:3,t:"x-mon：Monitor 與 condition variable",sub:"ch6 後半，段考名詞題",
+  b:[
+   {min:15,what:"讀 x-mon ①：monitor、condition variable、wait()/signal() 與號誌版的差別。",
+    why:"monitor 的 wait 和 semaphore 的 wait 是不同東西，這裡最常混。",acts:[["開 x-mon →",HUB+"#teach-x-mon"]]},
+   {min:45,what:"② 簡報 s42–55 → ④ 模板；③ 沒有作業，用簡報的 single resource monitor 當唯一範例。",
+    why:"簡報限定題只能照簡報寫。",acts:[["x-mon 卡 →",HUB+"#teach-x-mon"]]},
+   {min:30,what:"用一句話回答：monitor 已經互斥了，為什麼還需要 condition variable？",
+    why:"段考名詞題最愛問這句。",acts:[["名詞配對遊戲 →",HUB+"#games"]]}
+  ],
+  pass:"能講出 monitor 保證互斥、condition variable 管等待條件的分工。",
+  rescue:["把它想成「房間＋等候椅」：monitor 是房間一次一人，condition variable 是椅子。","卡裡有一張對照，先看那張。","寫一句中文答案，再照模板換英文。"]},
+
+ {d:4,t:"x-banker 只讀不寫：Need、Work、安全狀態",sub:"★P0 第一天，先建立畫面，不算題",
+  b:[
+   {min:15,what:"開銀行家零基礎地圖，讀段 00：死結四條件，四個條件各舉一個生活例子。",
+    why:"Banker 是在避免死結，先知道死結長什麼樣。",acts:[["零基礎地圖 →",BANK+"#s0"]]},
+   {min:45,what:"讀段 01–03：四張表、Need = Max − Allocation、Work 怎麼長大、安全序列是什麼。不要碰作業題。",
+    why:"先看懂機器怎麼動，題目明天再算。",acts:[["段 01 四張表 →",BANK+"#s1"],["段 02 Work →",BANK+"#s2"],["段 03 安全序列 →",BANK+"#s3"]]},
+   {min:30,what:"白紙默寫 Safety algorithm 四步（Work 起始、挑 Need ≤ Work、加回 Allocation、全部 Finish）。",
+    why:"背得出來，明天算題就不會亂。",acts:[["段 08 考前 60 秒 →",BANK+"#s8"]]}
+  ],
+  pass:"能默寫四步，並說出 Need 是「還要多少」不是「總共要多少」。",
+  rescue:["只背三句：Work = Available；挑 Need ≤ Work 的執行緒；Work = Work + Allocation。","用段 07 模擬器按「下一步」看它自己跑，邊看邊念。","默寫不出就先照抄一次，關掉再寫一次。"]},
+
+ {d:5,t:"x-banker 作業：HW5 8.3",sub:"★P0 主線，第一題完整算",
+  b:[
+   {min:15,what:"先看 8.3 的 Available (1,5,2,0) 與五個執行緒，自己算一次 Need 矩陣。",
+    why:"Need 算錯後面全錯，這步要親手。",acts:[["段 06 作業四題 →",BANK+"#s6"]]},
+   {min:45,what:"照段 02 的掃描方式跑安全序列，卡住才展開詳解；對答案應為 T0, T2, T1, T3, T4。",
+    why:"先算再看，錯的地方才是真的弱點。",acts:[["段 06 8.3 詳解 →",BANK+"#s6"]]},
+   {min:30,what:"用段 07 模擬器把 8.3 的數字輸入，按「直接跑完」對照你自己的順序。",
+    why:"機器跑一次，你就知道自己哪一步選錯。",acts:[["模擬器 →",BANK+"#s7"]]}
+  ],
+  pass:"8.3 的 Need 與安全序列全對，錯的那一步能指出是「哪個資源不夠」。",
+  rescue:["先只算第一列：T0 的 Need = Max − Allocation，三個數字就好。","把 Work 寫在紙的最上面，每跑完一個就重寫一行，不要心算。","選錯執行緒時回頭看 Need ≤ Work 是逐格比，不是比總和。"]},
+
+ {d:6,t:"x-banker 作業：HW5 8.9、8.27",sub:"★P0，一題安全、一題不安全",
+  b:[
+   {min:15,what:"8.9 先自己算 Need，再判斷是否安全；卡住才看詳解。",
+    why:"8.9(a) 是不安全，會逼你面對「卡在哪」。",acts:[["段 06 →",BANK+"#s6"]]},
+   {min:45,what:"8.27 四小題 (a)(b)(c)(d)：兩條不同安全序列、B=0 不安全、再一條安全序列。",
+    why:"同一組數字四種問法，段考最愛這樣出。",acts:[["段 06 8.27 →",BANK+"#s6"]]},
+   {min:30,what:"回答：為什麼不安全不代表一定會死結？用 8.27(c) 的 B=0 講。",
+    why:"段 04 就講這句，考卷問答常考。",acts:[["段 04 不安全 →",BANK+"#s4"]]}
+  ],
+  pass:"兩題都能指出「卡住的執行緒缺哪個資源」，並講出 unsafe ≠ deadlock。",
+  rescue:["不安全題只做一件事：把每個未完成執行緒的 Need 與 Work 並排寫，看哪一格大於。","安全序列不唯一，你排的順序跟答案不同也可能對，只要每步都成立。","8.27(c) 的 B=0 意思是 B 已經沒有可用資源，不是 B 不存在。"]},
+
+ {d:7,t:"x-banker 收尾：8.28 四小題 + 四條件",sub:"★P0 最後一天，接著玩三關",
+  b:[
+   {min:15,what:"8.28 先看四個請求（T1/T2 各兩筆），逐題判斷可不可以核准。",
+    why:"請求要過三關，這是段考最後一小題。",acts:[["段 05 三關 →",BANK+"#s5"]]},
+   {min:45,what:"四題全做完：應為 (b) 拒絕、(a)(c)(d) 核准；再讀 HW5 8.12 四條件與 8.18 cycle 判斷。",
+    why:"四條件是 ★P2，名詞與問答都會考。",acts:[["段 06 8.28 →",BANK+"#s6"],["段 00 四條件 →",BANK+"#s0"]]},
+   {min:30,what:"到複習站遊戲分頁玩「安全序列闖關」三關，錯的當場看教練訊息。",
+    why:"換一組數字還算得出，才算真的會。",acts:[["遊戲分頁 →",HUB+"#games"]]}
+  ],
+  pass:"三關全過，且能背出四個必要條件（mutual exclusion / hold and wait / no preemption / circular wait）。",
+  rescue:["先只做可不可以的第一關：Request ≤ Need？Request ≤ Available？兩關不過就結案。","第三關卡住就回段 05 的試分配示範，照它的順序再跑一次。","四條件記口訣：互斥、佔有等待、不可搶、循環等。"]},
+
+ {d:8,t:"x-page：Paging 與分頁硬體",sub:"ch9，★P2 定義題",
+  b:[
+   {min:15,what:"讀 x-page ①：page、frame、PTE、offset 四個詞。",
+    why:"分頁所有題目都由這四個詞組成。",acts:[["開 x-page →",HUB+"#teach-x-page"]]},
+   {min:45,what:"② 簡報 s23–38；再用 HW6 9.7 練地址切分（address → page + offset）。",
+    why:"9.7 是位元切分的最小版本。",acts:[["x-page 卡 →",HUB+"#teach-x-page"]]},
+   {min:30,what:"用自己話寫 page fault 六步，不查卡。",
+    why:"ch10 的 x-pgrep 也靠這六步。",acts:[["練習 ch9 →",HUB+"#practice"]]}
+  ],
+  pass:"9.7 五組全對，並能講出 page 是邏輯、frame 是實體。",
+  rescue:["記一句：address 切兩段，前面是 page number，後面是 offset。","offset 位元數 = log2(page size)，page number 位元數 = 總位元 − offset。","六步記成：查表 → 不在 → 中斷 → 搬入 → 更新 → 重跑。"]},
+
+ {d:9,t:"x-eat：TLB 與有效存取時間",sub:"★P1，EAT 公式",
+  b:[
+   {min:15,what:"讀 x-eat ①：TLB、hit ratio、memory access time 三個詞。",
+    why:"公式只有三個符號，先認符號。",acts:[["開 x-eat →",HUB+"#teach-x-eat"]]},
+   {min:45,what:"② 簡報 s30–34 → ④ 兩路徑模板；HW6 9.25 自己推 100 ns 與 64.5 ns。",
+    why:"兩路徑就是 hit 與 miss，公式自然長出來。",acts:[["x-eat 卡 →",HUB+"#teach-x-eat"]]},
+   {min:30,what:"遮住公式，用文字講一次：命中走 TLB 一次記憶體，沒命中走兩次。",
+    why:"考卷常要求 Show your work。",acts:[["eat 遊戲 →",HUB+"#games"]]}
+  ],
+  pass:"100 ns 與 64.5 ns 自己推得出來，且能寫出 EAT = (ε+m)h + (ε+2m)(1−h)。",
+  rescue:["先算兩個極端：h=1 與 h=0，答案會落在兩者之間。","把兩條路徑畫成兩行，乘上機率再加總。","ε 常被當 0，先假設 0 算一次再代回來。"]},
+
+ {d:10,t:"x-hpt：階層頁表與位元切分",sub:"★P1，兩層不夠的問題",
+  b:[
+   {min:15,what:"讀 x-hpt ①：outer page、inner page、p1/p2、page-table size 四個詞。",
+    why:"位元切分題只有這四個變數。",acts:[["開 x-hpt →",HUB+"#teach-x-hpt"]]},
+   {min:45,what:"② 簡報 s39–44（含 s43 兩層不夠）→ ④ 位元切分模板；HW6 9.24 對照。",
+    why:"考卷會問「幾個 entry」「佔多少記憶體」。",acts:[["x-hpt 卡 →",HUB+"#teach-x-hpt"]]},
+   {min:30,what:"算 2^19 與 2^17，並解釋為什麼 64 位元要三層。",
+    why:"這兩個數字是段考卡的核心。",acts:[["bits 遊戲 →",HUB+"#games"]]}
+  ],
+  pass:"能從 32 位元、4 KB 頁、4 B entry 推出 p1=10、p2=10，並說明兩層不夠的原因。",
+  rescue:["先算 offset：log2(4KB)=12，剩下 20 位元給 page number。","entry 4 B → 一個頁表一頁 4 KB 裝 1024 個 → 10 位元一層。","不夠就多一層，每多一層多吃 10 位元。"]},
+
+ {d:11,t:"三張概念卡：page replacement、thrashing、working set",sub:"ch10 問答，一天掃完",
+  b:[
+   {min:15,what:"x-pgrep：置換時機四步（找 free frame → 無 → 選 victim → dirty 先寫回）。",
+    why:"名詞題只考四步。",acts:[["x-pgrep →",HUB+"#teach-x-pgrep"]]},
+   {min:45,what:"x-thrash 因果鏈、x-wset 判斷式（WSS ≤ 可用頁框才不 thrash）。",
+    why:"兩題都是「一條鏈」講完的問答。",acts:[["x-thrash →",HUB+"#teach-x-thrash"],["x-wset →",HUB+"#teach-x-wset"]]},
+   {min:30,what:"三題各用 2 分鐘講完，講不順的寫錯題本。",
+    why:"問答題考的是能不能連續講完。",acts:[["ch10 練習 →",HUB+"#practice"]]}
+  ],
+  pass:"三題各 2 分鐘內講完且聽得懂。",
+  rescue:["每題只記一句：pgrep 四步、thrash＝一直換頁、working set＝最近 Δ 用到的頁。","先把中文講順，再照卡的模板換英文。","HW6 10.7 的 10,000 vs 200 是 thrash 的數字例子，記這個。"]},
+
+ {d:12,t:"x-pcalc：FIFO / LRU / Optimal",sub:"ch10 計算，Belady 異常",
+  b:[
+   {min:15,what:"讀 x-pcalc ①：page fault、受害頁、Belady's anomaly。",
+    why:"先知道在數什麼。",acts:[["開 x-pcalc →",HUB+"#teach-x-pcalc"]]},
+   {min:45,what:"② 簡報 s34–40 → ④ 逐欄表模板；HW6 10.8 整表、10.9、10.7。",
+    why:"三演算法差別只在選受害者那一刻。",acts:[["x-pcalc 卡 →",HUB+"#teach-x-pcalc"]]},
+   {min:30,what:"自己畫 10.9 的表，對答案應為 18 / 17 / 13；再算 10.7 的 10,000 與 200。",
+    why:"段考計算一定會換參考字串。",acts:[["page 遊戲 →",HUB+"#games"]]}
+  ],
+  pass:"10.9 得 18 / 17 / 13，10.7 得 10,000 與 200。",
+  rescue:["每次只問三個問題：在不在框內？在就不動。不在就挑受害者。誰是受害者？FIFO 最舊、LRU 最久沒用、Optimal 以後最晚用。","表用鉛筆一格一格填，不要跳行。","Belady 只記：FIFO 框變多，fault 可能變多。"]},
+
+ {d:13,t:"ch16 七張名詞卡 + RSA 五步",sub:"一章七個名詞，投報率最高",
+  b:[
+   {min:15,what:"x-crypt／x-sym／x-asym 三張：plaintext、ciphertext、key、DES/AES、公鑰私鑰。",
+    why:"三張是同一個故事的三段。",acts:[["x-crypt →",HUB+"#teach-x-crypt"],["x-sym →",HUB+"#teach-x-sym"],["x-asym →",HUB+"#teach-x-asym"]]},
+   {min:45,what:"x-rsa 五步（選 p,q → N → φ → e → d），算 69 → 62；再讀 x-digest／x-sign／x-auth。",
+    why:"RSA 是唯一會算的資安題。",acts:[["x-rsa →",HUB+"#teach-x-rsa"],["x-digest →",HUB+"#teach-x-digest"],["x-sign →",HUB+"#teach-x-sign"],["x-auth →",HUB+"#teach-x-auth"]]},
+   {min:30,what:"七個名詞各寫一句英文定義；玩 ch16 名詞配對。",
+    why:"名詞題寫得出英文句就得分。",acts:[["配對遊戲 →",HUB+"#games"]]}
+  ],
+  pass:"七個名詞英文定義會寫；RSA 69→62 算得出來。",
+  rescue:["先背對稱／非對稱差別：一把鑰匙 vs 兩把鑰匙。","RSA 只記 e·d ≡ 1 (mod φ(N))。","名詞寫不出英文就先寫中文，再照卡上的英文句型套。"]},
+
+ {d:14,t:"模擬考 → 錯題回顧 → 速讀表",sub:"最後一天，只做三件事",
+  b:[
+   {min:15,what:"先讀錯題本，把錯誤分類：算錯、記錯、看不懂題目。",
+    why:"最後一天補洞，不開新進度。",acts:[["錯題本 →","#wrong"]]},
+   {min:45,what:"完整模擬考一次（正式題型模式），計時，交卷後逐題看詳解。",
+    why:"練考場節奏比多算一題有用。",acts:[["模擬考 →",HUB+"#exam"]]},
+   {min:30,what:"讀考前 60 秒速讀表，五個計算題各默寫公式一次。",
+    why:"進考場前只看這張。",acts:[["銀行家速讀 →",BANK+"#s8"],["網站速讀 →",HUB+"#study"]]}
+  ],
+  pass:"模擬考分數高於前一天；五個公式默寫全對。",
+  rescue:["模擬考太長就先做計算題五題，其他隔天早上再看。","錯題本空的就去做一次練習，錯的會自己進來。","公式記不住就只背銀行家四步與 EAT 兩路徑，這兩題佔最多。"]}
+];
+
+const DAYS3=[
+ {d:1,t:"壓縮版 Day 1：銀行家主線",sub:"只保留 ★P0",
+  b:[
+   {min:15,what:"零基礎地圖段 00–03 快速掃，只抓四條件與 Work 迴圈。",why:"先有畫面。",acts:[["段 00 →",BANK+"#s0"],["段 02 →",BANK+"#s2"]]},
+   {min:45,what:"8.3、8.9、8.27、8.28 四題連做，錯的當場看詳解。",why:"四題就是段考全部變化。",acts:[["作業四題 →",BANK+"#s6"]]},
+   {min:30,what:"模擬器跑一次，再玩安全序列闖關。",why:"換數字還要會。",acts:[["模擬器 →",BANK+"#s7"],["遊戲 →",HUB+"#games"]]}
+  ],
+  pass:"四題全對，三關過兩關。",
+  rescue:["只做 8.3 與 8.28，另外兩題看詳解就好。","模擬器按「下一步」，每步念一次 Work 變多少。","真的來不及就背 Safety 四步與三關。"]},
+ {d:2,t:"壓縮版 Day 2：ch9 三題",sub:"EAT、階層頁表、paging",
+  b:[
+   {min:15,what:"x-eat 與 x-hpt 的 ① 先修各看一輪。",why:"公式符號先認。",acts:[["x-eat →",HUB+"#teach-x-eat"],["x-hpt →",HUB+"#teach-x-hpt"]]},
+   {min:45,what:"9.25（100/64.5）、9.24（2^19/2^17）、9.7（page+offset）三題連做。",why:"三題＝三個模板。",acts:[["x-page →",HUB+"#teach-x-page"]]},
+   {min:30,what:"遮住答案默寫 EAT 公式與位元切分步驟各一次。",why:"能默寫才帶得進考場。",acts:[["bits 遊戲 →",HUB+"#games"]]}
+  ],
+  pass:"三個模板默寫全對。",
+  rescue:["只背：EAT 兩路徑、offset=log2(page size)、entry 4B→10 位元。","數字算不出就先寫公式，公式也給分。","先看詳解第一行，確認它從哪個量開始。"]},
+ {d:3,t:"壓縮版 Day 3：頁面置換、RSA、名詞掃描、模擬考",sub:"最後衝刺",
+  b:[
+   {min:15,what:"x-pcalc ① 與三演算法差異各一句。",why:"先分清受害者怎麼挑。",acts:[["x-pcalc →",HUB+"#teach-x-pcalc"]]},
+   {min:45,what:"10.9（18/17/13）與 10.7（10,000/200）連算；RSA 69→62 算一次。",why:"兩個計算各一題。",acts:[["RSA →",HUB+"#teach-x-rsa"]]},
+   {min:30,what:"ch16 七名詞掃一遍、模擬考一次、看錯題本。",why:"名詞題最快拿分。",acts:[["配對遊戲 →",HUB+"#games"],["模擬考 →",HUB+"#exam"]]}
+  ],
+  pass:"模擬考做完，錯題本有記錄。",
+  rescue:["名詞只看英文與中文，不看長定義。","置換表只畫 10.9，不畫 10.8。","進考場前只讀兩張速讀表。"]}
+];
+
+/* ================= 狀態 ================= */
+const K="opsprint.v1";
+let S={mode:"14",done:{},wrong:[]};
+try{ const raw=localStorage.getItem(K); if(raw){ const p=JSON.parse(raw); if(p&&typeof p==="object"){ S.mode=p.mode==="3"?"3":"14"; S.done=p.done&&typeof p.done==="object"?p.done:{}; S.wrong=Array.isArray(p.wrong)?p.wrong:[]; } } }catch(e){}
+function save(){ try{ localStorage.setItem(K,JSON.stringify(S)); }catch(e){} }
+function days(){ return S.mode==="3"?DAYS3:DAYS; }
+function totalBlocks(){ return days().reduce(function(a,d){return a+d.b.length;},0); }
+function doneCount(){ const ks=Object.keys(S.done); return ks.filter(function(k){return S.done[k]===true;}).length; }
+
+/* ================= 渲染 ================= */
+const $=function(id){ return document.getElementById(id); };
+function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+
+function renderToday(){
+  const list=days(), n=doneCount(), t=totalBlocks();
+  const first=findNext();
+  const box=$("todayBox");
+  if(!box) return;
+  if(n>=t){
+    box.innerHTML='<div class="lab">DONE</div><h3>全部勾完了</h3>'+
+      '<p>現在只做三件事：錯題本再看一次、五個公式默寫一次、模擬考一次。</p>'+
+      '<div class="row"><a class="btn" href="'+HUB+'#exam">模擬考</a><a class="btn" href="'+BANK+'#s8">銀行家速讀</a></div>';
+    return;
+  }
+  if(!first){
+    box.innerHTML='<div class="lab">START</div><h3>先從 Day 1 開始</h3><div class="row"><button class="btn primary" id="todayGo">跳到 Day 1</button></div>';
+    $("todayGo").onclick=function(){ scrollToDay(1); };
+    return;
+  }
+  const d=list[first.di], b=d.b[first.bi];
+  box.innerHTML='<div class="lab">今天 / 現在該做</div>'+
+    '<h3>Day '+d.d+'：'+esc(d.t)+'</h3>'+
+    '<ul><li><b>'+b.min+' 分鐘</b> — '+esc(b.what)+'</li>'+
+    '<li class="why" style="color:#55555c">為什麼：'+esc(b.why)+'</li></ul>'+
+    '<div class="row">'+(b.acts||[]).map(function(a){return '<a class="btn" href="'+a[1]+'">'+esc(a[0])+'</a>';}).join("")+
+    ' <button class="btn primary" id="todayGo">跳到卡片 →</button></div>';
+  $("todayGo").onclick=function(){ scrollToDay(d.d); };
+}
+
+function findNext(){
+  const list=days();
+  for(let di=0; di<list.length; di++){
+    const d=list[di];
+    for(let bi=0; bi<d.b.length; bi++){
+      if(!S.done["d"+d.d+"b"+bi]) return {di:di,bi:bi};
+    }
+  }
+  return null;
+}
+function scrollToDay(n){
+  const el=document.querySelector('.day[data-day="'+n+'"]');
+  if(!el) return;
+  el.open=true;
+  const y=el.getBoundingClientRect().top+window.scrollY-70;
+  window.scrollTo({top:y,behavior:"smooth"});
+}
+
+function countsFor(d){
+  let k=0; d.b.forEach(function(_,i){ if(S.done["d"+d.d+"b"+i]) k++; });
+  return k;
+}
+
+function renderDays(){
+  const host=$("days"); if(!host) return;
+  const cur=findNext();
+  host.innerHTML=days().map(function(d,di){
+    const c=countsFor(d), tt=d.b.length, all=c===tt;
+    const isCur=cur&&cur.di===di;
+    const body=d.b.map(function(b,bi){
+      const key="d"+d.d+"b"+bi, on=!!S.done[key];
+      const acts=(b.acts||[]).map(function(a){return '<a class="btn small" href="'+a[1]+'">'+esc(a[0])+'</a>';}).join("");
+      const rescue='<div class="rescue" id="r-'+key+'"><b>卡住了，照三步降級：</b><ol>'+
+        d.rescue.map(function(s){return '<li>'+esc(s)+'</li>';}).join("")+'</ol>'+
+        '<p style="margin:6px 0 0">還是看不懂：先跳過，明天再看一次。進度不會因為一天沒勾就歸零。</p></div>';
+      return '<div class="blk"><div class="btime"><b>'+b.min+'</b>分鐘</div><div>'+
+        '<div class="what">'+esc(b.what)+'</div>'+
+        '<div class="why">為什麼：'+esc(b.why)+'</div>'+
+        '<div class="acts">'+
+          '<label class="chk'+(on?" on":"")+'"><input type="checkbox" data-k="'+key+'"'+(on?" checked":"")+'> 做完了</label>'+
+          acts+
+          '<button class="btn ghost small" type="button" data-rescue="r-'+key+'">我卡住了</button>'+
+        '</div>'+rescue+'</div></div>';
+    }).join("");
+    return '<details class="day'+(isCur?" today-day":"")+'" data-day="'+d.d+'"'+(isCur?" open":"")+'>'+
+      '<summary><span class="dno"><b>'+d.d+'</b><span>DAY</span></span>'+
+      '<span class="dhead"><b>'+esc(d.t)+'</b><span>'+esc(d.sub)+'</span></span>'+
+      '<span class="dstat'+(all?" done":"")+'">'+c+' / '+tt+(all?" ✓":"")+'</span></summary>'+
+      '<div class="dbody">'+body+
+      '<div class="pass"><b>驗收：</b>'+esc(d.pass)+'</div></div></details>';
+  }).join("");
+
+  host.querySelectorAll("input[data-k]").forEach(function(inp){
+    inp.addEventListener("change",function(){
+      const k=inp.dataset.k;
+      if(inp.checked) S.done[k]=true; else delete S.done[k];
+      save(); paint();
+      const lab=inp.closest(".chk"); if(lab){ lab.classList.toggle("on",inp.checked); }
+      const dEl=inp.closest(".day"); if(dEl){ const d=days().find(function(x){return "d"+x.d===dEl.dataset.day;}); if(d){ const st=dEl.querySelector(".dstat"); const c=countsFor(d); st.textContent=c+" / "+d.b.length+(c===d.b.length?" ✓":""); st.classList.toggle("done",c===d.b.length); } }
+    });
+  });
+  host.querySelectorAll("[data-rescue]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      const el=document.getElementById(btn.dataset.rescue); if(!el) return;
+      el.classList.toggle("open");
+      btn.textContent=el.classList.contains("open")?"收起救援":"我卡住了";
+    });
+  });
+}
+
+function paint(){
+  const n=doneCount(), t=totalBlocks()||1;
+  const st=$("hStat"); if(st) st.textContent=n+" / "+totalBlocks()+" 勾";
+  const bar=$("hBar"); if(bar) bar.style.width=Math.round(n/t*100)+"%";
+  renderToday();
+}
+
+/* ================= 錯題本 ================= */
+function renderWrong(){
+  const host=$("wList"); if(!host) return;
+  if(!S.wrong.length){ host.innerHTML='<div class="wempty">還沒有記錄。做題錯的時候，寫「題號 / 錯在哪 / 正確那句」。</div>'; return; }
+  host.innerHTML=S.wrong.map(function(w,i){
+    return '<div class="wrow"><span class="n">'+(i+1)+'</span><span>'+esc(w.what)+'</span><span>'+esc(w.why)+'</span><span>'+esc(w.fix)+'</span><button type="button" data-del="'+i+'" aria-label="刪除">×</button></div>';
+  }).join("");
+  host.querySelectorAll("[data-del]").forEach(function(b){
+    b.addEventListener("click",function(){ S.wrong.splice(Number(b.dataset.del),1); save(); renderWrong(); });
+  });
+}
+
+/* ================= 綁定 ================= */
+$("modeBtn").addEventListener("click",function(){
+  S.mode=S.mode==="3"?"14":"3";
+  $("modeBtn").textContent=S.mode==="3"?"切換：回到 14 天":"切換：只剩 3 天";
+  save(); renderDays(); paint();
+});
+$("resetBtn").addEventListener("click",function(){
+  if(!confirm("清除所有勾選與錯題本？")) return;
+  S={mode:S.mode,done:{},wrong:[]}; save(); renderDays(); paint(); renderWrong();
+});
+$("wAdd").addEventListener("click",function(){
+  const w=$("wWhat").value.trim(), y=$("wWhy").value.trim(), f=$("wFix").value.trim();
+  if(!w&&!y&&!f) return;
+  S.wrong.push({what:w||"—",why:y||"—",fix:f||"—"}); save(); renderWrong();
+  $("wWhat").value=""; $("wWhy").value=""; $("wFix").value="";
+});
+if(location.hash==="#wrong"){ setTimeout(function(){ var el=document.querySelector(".wrong"); if(el) el.scrollIntoView({behavior:"smooth"}); },80); }
+
+$("modeBtn").textContent=S.mode==="3"?"切換：回到 14 天":"切換：只剩 3 天";
+renderDays(); paint(); renderWrong();
+})();
+</script>
+</body>
+</html>

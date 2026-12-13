@@ -83,7 +83,7 @@ h3 span{color:var(--mute);font-weight:400;font-size:12.5px;margin-left:6px}
 .cond .who{font-size:12px;color:var(--gold);font-weight:700;margin-top:6px;letter-spacing:.03em}
 
 /* tables */
-.tblWrap{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:10px}
+.tblWrap{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:10px;max-width:760px}
 table{border-collapse:collapse;width:100%;font-size:13.5px;background:#fff}
 th,td{padding:7px 10px;border-bottom:1px solid #eeeae0;text-align:center;white-space:nowrap;
   font-variant-numeric:tabular-nums}
@@ -185,7 +185,7 @@ tr.done{opacity:.55}
   h1{font-size:32px}
   .wrap{padding:0 14px 80px}
   .sec>summary{padding:14px 16px;gap:10px;flex-wrap:wrap}
-  .sec>summary .en{display:none}
+  .sec>summary .en{display:block;font-size:11.5px;margin-top:2px}
   .secBody{padding:2px 16px 20px}
 }
 footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mute);
@@ -385,6 +385,7 @@ footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);font-si
     <div class="enline">
       <div class="en">"Available: a vector of length m. If Available[j] = k, there are k instances of resource type Rj available. Max: an n × m matrix; Max[i,j] = k means Ti may request at most k instances of Rj. Allocation: an n × m matrix; Allocation[i,j] = k means Ti is currently allocated k instances of Rj. Need: an n × m matrix; Need[i,j] = k means Ti may need k more instances to complete its task. Need[i,j] = Max[i,j] − Allocation[i,j]."</div>
       <div class="zh">四個量：手上還有多少（Available 向量）、最多要多少（Max 矩陣）、已經拿到多少（Allocation 矩陣）、還差多少（Need 矩陣）。Need 不用背，是 Max 減 Allocation。</div>
+      <div class="zh" style="margin-top:8px;color:#6b6b70;font-size:13px">讀這段英文前先認三個字母：<b>m</b> ＝ 資源種類數（例如 A、B、C 就是 m = 3）；<b>n</b> ＝ 執行緒數（T0–T4 就是 n = 5）；<b>Rj</b> ＝ 第 j 種資源（R1 = A、R2 = B、R3 = C）。所以「n × m 矩陣」就是「5 個執行緒 × 3 種資源」的表格，Available 只有 m 個數，因為它不分執行緒。</div>
       <span class="src">簡報 ch8 · s26</span>
     </div>
 
@@ -780,16 +781,19 @@ footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);font-si
         <p>某個執行緒這次想再要多少資源，通常寫成 Request_i = (a, b, c)。</p>
         <p class="tag2"><i>比喻</i>客戶這次走進櫃檯說「我要再領 2 萬」的那個 2 萬。</p>
         <p class="tag2"><i>誤解</i>Request 不是它總共要多少；是「這一次」的增量。</p>
-        <p class="tag2"><i>考卷</i>"Thread T1 requests (1, 0, 2)."</p></div>
+        <p class="tag2"><i>考卷</i>"Thread T1 requests (1, 0, 2)."</p>
+        <p class="tag2"><i>本題角色</i>課本例 T1 的 Request = (1,0,2)：第 1 個資源要 1 個、第 3 個要 2 個，不是它原本的 Need (1,2,2)。</p></div>
       <div class="term"><b>Trial allocation</b><span class="zh">試分配</span>
         <p>先假裝借出去：Available 減掉 Request、Allocation 加上 Request、Need 減掉 Request，然後重跑安全檢查。</p>
         <p class="tag2"><i>比喻</i>銀行在紙上算「如果現在借他，還排得出付款順序嗎」，算完不滿意就整張紙撕掉。</p>
         <p class="tag2"><i>誤解</i>試分配失敗要「全部還原」，不是真的借了再收回。</p>
-        <p class="tag2"><i>考卷</i>"Pretend to allocate the request and rerun the safety algorithm."</p></div>
+        <p class="tag2"><i>考卷</i>"Pretend to allocate the request and rerun the safety algorithm."</p>
+        <p class="tag2"><i>本題角色</i>借出 (1,0,2) 後 Available 從 (3,3,2) 變 (2,3,0)，再跑一次安全檢查；8.28(b) 就是在這一步失敗。</p></div>
       <div class="term"><b>Wait vs. grant</b><span class="zh">等待與核准</span>
         <p>三關全過 → grant（核准）；任一關失敗 → wait（等待），系統狀態保持不變。</p>
         <p class="tag2"><i>誤解</i>「等」不是拒絕；等資源回來後，同一個請求可以再送。</p>
-        <p class="tag2"><i>考卷</i>"Ti must wait, and the old resource-allocation state is restored."</p></div>
+        <p class="tag2"><i>考卷</i>"Ti must wait, and the old resource-allocation state is restored."</p>
+        <p class="tag2"><i>本題角色</i>8.28(b) 的 T1 被判 wait：不是它要太多，是借出後排不出安全序列；系統照原樣不動。</p></div>
     </div>
 
     <h3>課本例：T1 要 (1,0,2)</h3>
@@ -883,7 +887,16 @@ footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);font-si
           </tbody>
         </table></div>
         <ol class="steps">
-          <li><b>(a) Available (2,2,2,3)：安全。</b>T4 → T0 → T1 → T2 → T3。</li>
+          <li><b>(a) Available (2,2,2,3)：安全。</b>T4 → T0 → T1 → T2 → T3。
+            <div class="note" style="margin-top:8px">
+              Work 逐步長大（每個數字都是「上一個 Work ＋ 這個執行緒的 Allocation」）：<br>
+              Work (2,2,2,3) ＋ T4 (1,0,0,1) = (3,2,2,4)<br>
+              (3,2,2,4) ＋ T0 (1,2,0,2) = (4,4,2,6)<br>
+              (4,4,2,6) ＋ T1 (0,1,1,2) = (4,5,3,8)<br>
+              (4,5,3,8) ＋ T2 (1,2,4,0) = (5,7,7,8)<br>
+              (5,7,7,8) ＋ T3 (1,2,0,1) = (6,9,7,9) → 五個都 Finish，安全。
+            </div>
+          </li>
           <li><b>(b) Available (4,4,1,1)：安全。</b>T2 → T4 → T1 → T0 → T3。</li>
           <li><b>(c) Available (3,0,1,4)：不安全。</b>B = 0，所有 Need 的 B 都 ≥ 1，一個都跑不了。</li>
           <li><b>(d) Available (1,5,2,2)：安全。</b>T3 → T1 → T2 → T0 → T4。</li>
@@ -1061,6 +1074,25 @@ var pbar=document.getElementById("pbar");
 function updProg(){var o=secs.filter(function(d){return d.open}).length;pbar.style.width=(o/secs.length*100)+"%";}
 secs.forEach(function(d){d.addEventListener("toggle",updProg)});
 if(location.search.indexOf("allopen")>=0){secs.forEach(function(d){d.open=true})}
+/* 網址帶 #sN 時自動展開該段並捲到位置；頁內目錄點擊同樣處理 */
+function openHash(){
+  var h=(location.hash||"").replace("#","");
+  if(!h) return;
+  var el=document.getElementById(h);
+  if(!el) return;
+  var host=el.closest?el.closest("details.sec"):null;
+  if(host) host.open=true;
+  el.querySelectorAll("details").forEach(function(d){d.open=true});
+  setTimeout(function(){
+    var y=el.getBoundingClientRect().top+window.scrollY-76;
+    window.scrollTo({top:y,behavior:"smooth"});
+  },60);
+}
+openHash();
+window.addEventListener("hashchange",openHash);
+document.querySelectorAll(".toc a").forEach(function(a){
+  a.addEventListener("click",function(){ setTimeout(openHash,0); });
+});
 updProg();
 
 /* ---------- 預設資料 ---------- */
