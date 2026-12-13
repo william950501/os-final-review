@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>段考猜題與練習題</title>
+<style>
+:root{
+  --bg:#f7f6f3; --card:#fff; --ink:#1d1d1f; --ink2:#3c3c40; --mute:#6b6b70;
+  --line:#e3e0d8; --paper:#fbfaf7;
+  --navy:#1e3a5f; --gold:#b88a2e; --red:#b23b3b; --green:#2f6b4f;
+  --mono:"Cascadia Code",Consolas,ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.75 "Segoe UI","Microsoft JhengHei",system-ui,sans-serif}
+a{color:var(--navy)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px 90px}
+
+header{position:sticky;top:0;z-index:30;background:#fffdf8ee;backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line)}
+.bar{max-width:1100px;margin:0 auto;padding:10px 18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.brand{font-weight:700}
+.brand small{font-weight:400;color:var(--mute);margin-left:8px;font-size:12px}
+.toc{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.toc a{font-size:12.5px;text-decoration:none;color:var(--ink2);border:1px solid transparent;border-radius:8px;padding:4px 9px}
+.toc a:hover{background:#f2f0ea}
+.toc a b{font-family:var(--mono);color:var(--gold);margin-right:4px;font-size:11px}
+.back{font-size:12.5px;text-decoration:none;color:var(--ink2);border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 11px;white-space:nowrap}
+.back:hover{border-color:#dcc48a;color:#a8842a}
+
+.cover{padding:44px 0 10px}
+.kicker{font-size:13px;letter-spacing:.14em;color:var(--gold);font-weight:700}
+h1{font-size:38px;line-height:1.2;margin:12px 0 6px;color:var(--navy)}
+.lede{font-size:17px;color:var(--ink2);max-width:62ch}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.badge{font-size:12px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 11px;color:var(--ink2)}
+.badge.gold{border-color:#e6d3a3;background:#fdf7e6;color:#7a5a13}
+
+.sec{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:16px 0;box-shadow:0 1px 2px #0000000a;overflow:hidden}
+.sec>summary{list-style:none;cursor:pointer;display:flex;gap:12px;align-items:baseline;padding:15px 20px}
+.sec>summary::-webkit-details-marker{display:none}
+.sec>summary:hover{background:#fbfaf6}
+.sno{font-family:var(--mono);font-size:12px;color:#fff;background:var(--navy);border-radius:6px;padding:2px 7px;align-self:center}
+.sec>summary h2{font-size:19px;margin:0;color:var(--navy)}
+.sec>summary .en{font-size:12.5px;color:var(--mute);margin-left:auto;text-align:right}
+.secBody{padding:2px 20px 22px;border-top:1px dashed var(--line)}
+
+.tblwrap{overflow-x:auto;margin:12px 0}
+table.tbl{border-collapse:collapse;max-width:760px;min-width:520px;width:100%;font-size:13.5px}
+table.tbl th,table.tbl td{border:1px solid var(--line);padding:6px 9px;text-align:left;white-space:nowrap}
+table.tbl th{background:var(--paper);color:var(--navy);font-weight:600}
+table.tbl td.n{font-family:var(--mono);text-align:center;letter-spacing:.06em}
+table.tbl tr.unsafe td{background:#fbeeee}
+
+.paper{border-left:3px solid var(--gold);background:var(--paper);padding:10px 14px;margin:12px 0;font-size:14.5px}
+.paper pre{margin:6px 0 0;font-family:var(--mono);font-size:12.5px;line-height:1.6;overflow-x:auto}
+.paper .zh{color:var(--ink2);margin-top:6px;font-size:13.5px}
+.qnum{font-family:var(--mono);font-size:12px;color:var(--gold);font-weight:700;letter-spacing:.06em}
+
+.ans{border:1px solid #d9e4d5;background:#f4f8f2;border-radius:10px;padding:12px 15px;margin:14px 0}
+.ans h4{margin:0 0 8px;font-size:14px;color:var(--green);letter-spacing:.03em}
+.ans ul{margin:6px 0 0;padding-left:20px}
+.ans li{margin:3px 0}
+
+details.rev{border:1px solid var(--line);border-radius:10px;margin:12px 0;background:#fff}
+details.rev>summary{cursor:pointer;padding:10px 14px;font-size:14px;color:var(--navy);font-weight:600;list-style:none}
+details.rev>summary::-webkit-details-marker{display:none}
+details.rev>summary:before{content:"▸ ";color:var(--gold)}
+details.rev[open]>summary:before{content:"▾ "}
+.revBody{padding:2px 14px 14px;border-top:1px dashed var(--line)}
+.revBody p{font-size:14px;color:var(--ink2);margin:8px 0}
+
+.memo{border:1px solid #e6d3a3;background:#fdf7e6;border-radius:10px;padding:10px 14px;margin:12px 0;font-size:13.5px}
+.memo b{color:#7a5a13}
+.kbd{font-family:var(--mono);background:#eee9dd;border-radius:4px;padding:0 4px;font-size:12.5px}
+h3{font-size:15px;color:var(--navy);margin:20px 0 6px}
+.small{font-size:12.5px;color:var(--mute)}
+.flow{font-family:var(--mono);font-size:12.5px;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow-x:auto;white-space:pre}
+footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:640px){
+  h1{font-size:30px}
+  .sec>summary .en{display:none}
+  .toc{display:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <span class="brand">段考猜題<small>18 題・先答案後反推</small></span>
+    <nav class="toc">
+      <a href="#p0"><b>0</b>總表</a>
+      <a href="#p1"><b>1</b>銀行家</a>
+    </nav>
+    <a class="back" href="index.html#exam">← 回段考題</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="cover">
+    <div class="kicker">OPERATING SYSTEMS · FINAL EXAM</div>
+    <h1>段考猜題與練習題</h1>
+    <p class="lede">18 個題型全部來自老師簡報與課本作業。每題先看答案，蓋住反推自己算一次；算不出來再看反推。
+      作業題有幾題就做幾題，一題一題過。</p>
+    <div class="meta">
+      <span class="badge gold">P0 銀行家已完成</span>
+      <span class="badge">作業題：10 版</span>
+      <span class="badge">表格已對 PDF 原文核對</span>
+    </div>
+  </div>
+
+<details class="sec" id="p0" open>
+  <summary><span class="sno">0</span><h2>18 題總表</h2><span class="en">What can be on the exam</span></summary>
+  <div class="secBody">
+    <div class="tblwrap"><table class="tbl">
+      <tr><th>#</th><th>題型</th><th>English</th><th>依據</th><th>簡報</th><th>作業</th></tr>
+      <tr><td class="n">1</td><td>銀行家演算法計算</td><td>Banker's Algorithm</td><td>P0</td><td>ch8 s25–31</td><td>8.3・8.9・8.27・8.28</td></tr>
+      <tr><td class="n">2</td><td>EAT／TLB</td><td>Effective access time</td><td>P1</td><td>ch9 s30–34</td><td>9.25</td></tr>
+      <tr><td class="n">3</td><td>階層式頁表位元切分</td><td>Hierarchical page tables</td><td>P1</td><td>ch9 s39–44</td><td>9.24 鄰近</td></tr>
+      <tr><td class="n">4</td><td>page 與硬體支援</td><td>What is a page</td><td>—</td><td>ch9 s23–28</td><td>9.7・9.24・10.1</td></tr>
+      <tr><td class="n">5</td><td>monitor</td><td>What is a monitor</td><td>—</td><td>ch6 s42–50</td><td>鄰近題</td></tr>
+      <tr><td class="n">6</td><td>wait()／signal()</td><td>wait() and signal()</td><td>—</td><td>ch6 s34–35、45</td><td>6.4・6.5</td></tr>
+      <tr><td class="n">7</td><td>monitor 解哲學家用餐</td><td>Dining philosophers</td><td>—</td><td>ch7 s12–16</td><td>7.4</td></tr>
+      <tr><td class="n">8</td><td>page replacement</td><td>Page replacement</td><td>—</td><td>ch10 s28–32</td><td>鄰近題</td></tr>
+      <tr><td class="n">9</td><td>thrashing</td><td>Thrashing</td><td>—</td><td>ch10 s55–57</td><td>鄰近題</td></tr>
+      <tr><td class="n">10</td><td>working-set model</td><td>Working-set model</td><td>—</td><td>ch10 s59–63</td><td>鄰近題</td></tr>
+      <tr><td class="n">11</td><td>FIFO／LRU／Optimal</td><td>Page-fault counting</td><td>—</td><td>ch10 s33–40</td><td>10.8・10.9・10.7</td></tr>
+      <tr><td class="n">12</td><td>encryption／decryption</td><td>Encryption and decryption</td><td>—</td><td>ch16 s26–27</td><td>鄰近題</td></tr>
+      <tr><td class="n">13</td><td>symmetric encryption</td><td>Symmetric encryption</td><td>—</td><td>ch16 s28</td><td>鄰近題</td></tr>
+      <tr><td class="n">14</td><td>asymmetric encryption</td><td>Asymmetric encryption</td><td>—</td><td>ch16 s30–34</td><td>鄰近題</td></tr>
+      <tr><td class="n">15</td><td>RSA 計算</td><td>RSA computation</td><td>—</td><td>ch16 s30–33</td><td>簡報例</td></tr>
+      <tr><td class="n">16</td><td>message digest</td><td>Message digest</td><td>—</td><td>ch16 s37</td><td>鄰近題</td></tr>
+      <tr><td class="n">17</td><td>digital signature</td><td>Digital signature</td><td>—</td><td>ch16 s39</td><td>鄰近題</td></tr>
+      <tr><td class="n">18</td><td>authentication</td><td>Authentication</td><td>—</td><td>ch16 s35–40</td><td>鄰近題</td></tr>
+    </table></div>
+    <p class="small">目前完成：第 1 題（5 個練習）。其餘依序補上，格式相同。</p>
+  </div>
+</details>
+
+<details class="sec" id="p1" open>
+  <summary><span class="sno">1</span><h2>銀行家演算法（P0）</h2><span class="en">Banker's Algorithm</span></summary>
+  <div class="secBody">
+
+    <p>考卷會給 Allocation、Max、Available 三張表，然後問三件事：Need 怎麼算、系統安不安全、某個請求能不能給。
+      先把三個答案背下來，再從答案反推每一步。</p>
+
+    <div class="memo">
+      <b>三檢查</b>：① Request ≤ Need？ ② Request ≤ Available？ ③ 假裝給它之後，系統還安不安全？
+    </div>
+
+    <h3>1.1 老師上課例題</h3>
+    <div class="paper">
+      <div class="qnum">P0 · 課堂例題</div>
+      <pre>5 threads T0–T4; resources A=10, B=5, C=7; Available = (3,3,2)</pre>
+      <div class="zh">課堂先算 Need、找安全序列，再判斷 T1 請求 (1,0,2) 能否核准。</div>
+    </div>
+
+    <div class="ans">
+      <h4>答案先看</h4>
+      <div class="tblwrap"><table class="tbl">
+        <tr><th></th><th>Allocation A B C</th><th>Max A B C</th><th>Need A B C</th></tr>
+        <tr><td>T0</td><td class="n">0 1 0</td><td class="n">7 5 3</td><td class="n">7 4 3</td></tr>
+        <tr><td>T1</td><td class="n">2 0 0</td><td class="n">3 2 2</td><td class="n">1 2 2</td></tr>
+        <tr><td>T2</td><td class="n">3 0 2</td><td class="n">9 0 2</td><td class="n">6 0 0</td></tr>
+        <tr><td>T3</td><td class="n">2 1 1</td><td class="n">2 2 2</td><td class="n">0 1 1</td></tr>
+        <tr><td>T4</td><td class="n">0 0 2</td><td class="n">4 3 3</td><td class="n">4 3 1</td></tr>
+      </table></div>
+      <ul>
+        <li>安全序列：<b>&lt; T1, T3, T4, T2, T0 &gt;</b></li>
+        <li>T1 請求 (1,0,2)：<b>核准</b>，核准後 Available = (2,3,0)</li>
+        <li>T4 請求 (3,3,0)：<b>不可核准</b></li>
+        <li>T0 請求 (0,2,0)：<b>可核准</b></li>
+      </ul>
+    </div>
+
+    <details class="rev">
+      <summary>反推：安全序列怎麼一步一步來</summary>
+      <div class="revBody">
+        <p>Work 起始 = Available = (3,3,2)。每一輪挑一條 Need 全部 ≤ Work 的執行緒，跑完把它的 <b>Allocation</b> 加回 Work。</p>
+        <div class="flow">Work (3,3,2) pick T1  Need (1,2,2)  +Alloc (2,0,0) = (5,3,2)
+Work (5,3,2) pick T3  Need (0,1,1)  +Alloc (2,1,1) = (7,4,3)
+Work (7,4,3) pick T4  Need (4,3,1)  +Alloc (0,0,2) = (7,4,5)
+Work (7,4,5) pick T2  Need (6,0,0)  +Alloc (3,0,2) = (10,4,7)
+Work (10,4,7) pick T0 Need (7,4,3)  done</div>
+        <p>T4 請求 (3,3,0) 為什麼不行：核准後 Available = (0,0,2)、T4 新 Need = (1,0,1)。此時 T0、T2、T3、T4 都缺 A，沒人跑得動 → 不安全 → 拒絕。</p>
+        <p>T0 請求 (0,2,0) 為什麼可以：Available 變 (3,1,2)，T1 仍能先跑，之後整條安全序列還在 → 核准。</p>
+      </div>
+    </details>
+
+    <h3>1.2 作業 8.3</h3>
+    <div class="paper">
+      <div class="qnum">HW5 · Exercise 8.3</div>
+      <pre>Allocation      Max        Available
+      A B C D         A B C D    A B C D
+T0    0 0 1 2         0 0 1 2    1 5 2 0
+T1    1 0 0 0         1 7 5 0
+T2    1 3 5 4         2 3 5 6
+T3    0 6 3 2         0 6 5 2
+T4    0 0 1 4         0 6 5 6
+
+a. What is the content of the matrix Need?
+b. Is the system in a safe state?
+c. If a request from thread T1 arrives for (0,4,2,0),
+   can the request be granted immediately?</pre>
+      <div class="zh">課本排版會把表格欄位拉歪，數字照上面這份；Available 是 (1,5,2,0)，不是 (0,0,1,2)。</div>
+    </div>
+
+    <div class="ans">
+      <h4>答案先看</h4>
+      <div class="tblwrap"><table class="tbl">
+        <tr><th>Need</th><th>A B C D</th></tr>
+        <tr><td>T0</td><td class="n">0 0 0 0</td></tr>
+        <tr><td>T1</td><td class="n">0 7 5 0</td></tr>
+        <tr><td>T2</td><td class="n">1 0 0 2</td></tr>
+        <tr><td>T3</td><td class="n">0 0 2 0</td></tr>
+        <tr><td>T4</td><td class="n">0 6 4 2</td></tr>
+      </table></div>
+      <ul>
+        <li>b. <b>安全</b>，例：&lt; T0, T2, T1, T3, T4 &gt;</li>
+        <li>c. T1 請求 (0,4,2,0)：<b>可以立即核准</b>（試算後仍安全）</li>
+      </ul>
+    </div>
+
+    <details class="rev">
+      <summary>反推：Need 與 Work 每一步</summary>
+      <div class="revBody">
+        <p>Need = Max − Allocation，逐欄相減：</p>
+        <div class="flow">T0 0012 - 0012 = 0000
+T1 1750 - 1000 = 0750
+T2 2356 - 1354 = 1002
+T3 0652 - 0632 = 0020
+T4 0656 - 0014 = 0642</div>
+        <div class="flow">Work (1,5,2,0) pick T0 +Alloc (0,0,1,2) = (1,5,3,2)
+Work (1,5,3,2) pick T2 +Alloc (1,3,5,4) = (2,8,8,6)
+Work (2,8,8,6) pick T1 +Alloc (1,0,0,0) = (3,8,8,6)
+Work (3,8,8,6) pick T3 +Alloc (0,6,3,2) = (3,14,11,8)
+Work (3,14,11,8) pick T4 +Alloc (0,0,1,4) = done</div>
+        <p>c 的三檢查：請求 (0,4,2,0) ≤ Need (0,7,5,0)、≤ Available (1,5,2,0)。
+          試算後 Available = (1,1,0,0)，T1 新 Need = (0,3,3,0)；照樣 T0 → T2 → T1 → T3 → T4 全部完成 → 核准。</p>
+      </div>
+    </details>
+
+    <h3>1.3 作業 8.9</h3>
+    <div class="paper">
+      <div class="qnum">HW5 · Exercise 8.9</div>
+      <pre>Allocation      Max
+      A B C D         A B C D
+T0    3 0 1 4         5 1 1 7
+T1    2 2 1 0         3 2 1 1
+T2    3 1 2 1         3 3 2 1
+T3    0 5 1 0         4 6 1 2
+T4    4 2 1 2         6 3 2 5
+
+Determine whether each state is unsafe.
+a. Available = (0,3,0,1)
+b. Available = (1,0,0,2)</pre>
+    </div>
+
+    <div class="ans">
+      <h4>答案先看</h4>
+      <div class="tblwrap"><table class="tbl">
+        <tr><th>Need</th><th>A B C D</th></tr>
+        <tr><td>T0</td><td class="n">2 1 0 3</td></tr>
+        <tr><td>T1</td><td class="n">1 0 0 1</td></tr>
+        <tr><td>T2</td><td class="n">0 2 0 0</td></tr>
+        <tr><td>T3</td><td class="n">4 1 0 2</td></tr>
+        <tr><td>T4</td><td class="n">2 1 1 3</td></tr>
+      </table></div>
+      <ul>
+        <li>a. (0,3,0,1)：<b>不安全</b></li>
+        <li>b. (1,0,0,2)：<b>安全</b>，&lt; T1, T2, T0, T3, T4 &gt;</li>
+      </ul>
+    </div>
+
+    <details class="rev">
+      <summary>反推：a 為什麼卡死、b 為什麼通</summary>
+      <div class="revBody">
+        <p>a：Work (0,3,0,1) 時只有 T2（Need 0200）能跑。</p>
+        <div class="flow">T2 done  +Alloc (3,1,2,1) = (3,4,2,2)
+T1 done  +Alloc (2,2,1,0) = (5,6,3,2)
+T3 done  +Alloc (0,5,1,0) = (5,11,4,2)
+T0 Need 2 1 0 3  -> D needs 3 > 2  STOP
+T4 Need 2 1 1 3  -> D needs 3 > 2  STOP</div>
+        <p>不安全的理由要寫成一句：「T0 與 T4 的 Need 在 D 欄都是 3，但可用 D 只有 2。」</p>
+        <p>b：</p>
+        <div class="flow">Work (1,0,0,2)
+T1 +Alloc (2,2,1,0) = (3,2,1,2)
+T2 +Alloc (3,1,2,1) = (6,3,3,3)
+T0 +Alloc (3,0,1,4) = (9,3,4,7)
+T3 +Alloc (0,5,1,0) = (9,8,5,7)
+T4 done</div>
+      </div>
+    </details>
+
+    <h3>1.4 作業 8.27</h3>
+    <div class="paper">
+      <div class="qnum">HW5 · Exercise 8.27</div>
+      <pre>Allocation      Max
+      A B C D         A B C D
+T0    1 2 0 2         4 3 1 6
+T1    0 1 1 2         2 4 2 4
+T2    1 2 4 0         3 6 5 1
+T3    1 2 0 1         2 6 2 3
+T4    1 0 0 1         3 1 1 2
+
+a. Available = (2,2,2,3)   b. Available = (4,4,1,1)
+c. Available = (3,0,1,4)   d. Available = (1,5,2,2)</pre>
+    </div>
+
+    <div class="ans">
+      <h4>答案先看</h4>
+      <div class="tblwrap"><table class="tbl">
+        <tr><th>Need</th><th>A B C D</th><th>答案</th></tr>
+        <tr><td>T0</td><td class="n">3 1 1 4</td><td rowspan="1"></td></tr>
+        <tr><td>T1</td><td class="n">2 3 1 2</td><td></td></tr>
+        <tr><td>T2</td><td class="n">2 4 1 1</td><td></td></tr>
+        <tr><td>T3</td><td class="n">1 4 2 2</td><td></td></tr>
+        <tr><td>T4</td><td class="n">2 1 1 1</td><td></td></tr>
+      </table></div>
+      <ul>
+        <li>a. <b>安全</b>，&lt; T4, T0, T1, T2, T3 &gt;</li>
+        <li>b. <b>安全</b>，&lt; T2, T4, T1, T0, T3 &gt;</li>
+        <li>c. <b>不安全</b>（所有 Need 的 B 都 ≥ 1，可用 B = 0）</li>
+        <li>d. <b>安全</b>，&lt; T3, T1, T2, T4, T0 &gt;</li>
+      </ul>
+    </div>
+
+    <details class="rev">
+      <summary>反推：每一小題的第一步</summary>
+      <div class="revBody">
+        <p>a (2,2,2,3)：T0 缺 A（3 &gt; 2）、T1 缺 B、T2 缺 B、T3 缺 B，只有 T4（2111）能跑 → 跑完 D 變 4 → 全部解鎖。</p>
+        <div class="flow">a: Work (2,2,2,3)
+T4 +(1,0,0,1) = (3,2,2,4)
+T0 +(1,2,0,2) = (4,4,2,6)
+T1 +(0,1,1,2) = (4,5,3,8)
+T2 +(1,2,4,0) = (5,7,7,8)
+T3 +(1,2,0,1) = done</div>
+        <p>b (4,4,1,1)：T0、T1、T3 的 D 都 ≥ 2 但可用 D = 1；T2 只要 C=1、D=1，先跑它。</p>
+        <div class="flow">b: Work (4,4,1,1)
+T2 +(1,2,4,0) = (5,6,5,1)   C 變 5、D 仍 1
+T4 +(1,0,0,1) = (6,6,5,2)   D 變 2
+T1 +(0,1,1,2) = (6,7,6,4)
+T0 +(1,2,0,2) = (7,9,6,6)
+T3 +(1,2,0,1) = done</div>
+        <p>c (3,0,1,4)：Work 的 B = 0，五條 Need 的 B 欄都是 1、3、4、4、1 → 第一步就沒人能跑 → 不安全。</p>
+        <p>d (1,5,2,2)：T0、T1、T2 都缺 A（2 或 3 &gt; 1），只有 T3（1422）剛好能跑。</p>
+        <div class="flow">d: Work (1,5,2,2)
+T3 +(1,2,0,1) = (2,7,2,3)
+T1 +(0,1,1,2) = (2,8,3,5)
+T2 +(1,2,4,0) = (3,10,7,5)
+T4 +(1,0,0,1) = (4,10,7,6)
+T0 +(1,2,0,2) = done</div>
+      </div>
+    </details>
+
+    <h3>1.5 作業 8.28</h3>
+    <div class="paper">
+      <div class="qnum">HW5 · Exercise 8.28</div>
+      <pre>Allocation      Max        Available
+      A B C D         A B C D    A B C D
+T0    3 1 4 1         6 4 7 3    2 2 2 4
+T1    2 1 0 2         4 2 3 2
+T2    2 4 1 3         2 5 3 3
+T3    4 1 1 0         6 3 3 2
+T4    2 2 2 1         5 6 7 5
+
+a. Is the system in a safe state?
+b. T4 requests (2,2,2,4): granted?
+c. T2 requests (0,1,1,0): granted?
+d. T3 requests (2,2,1,2): granted?</pre>
+    </div>
+
+    <div class="ans">
+      <h4>答案先看</h4>
+      <div class="tblwrap"><table class="tbl">
+        <tr><th>Need</th><th>A B C D</th></tr>
+        <tr><td>T0</td><td class="n">3 3 3 2</td></tr>
+        <tr><td>T1</td><td class="n">2 1 3 0</td></tr>
+        <tr><td>T2</td><td class="n">0 1 2 0</td></tr>
+        <tr><td>T3</td><td class="n">2 2 2 2</td></tr>
+        <tr><td>T4</td><td class="n">3 4 5 4</td></tr>
+      </table></div>
+      <ul>
+        <li>a. <b>安全</b>，&lt; T2, T0, T1, T3, T4 &gt;</li>
+        <li>b. T4 (2,2,2,4)：<b>不可核准</b></li>
+        <li>c. T2 (0,1,1,0)：<b>可核准</b></li>
+        <li>d. T3 (2,2,1,2)：<b>可核准</b></li>
+      </ul>
+    </div>
+
+    <details class="rev">
+      <summary>反推：b 為什麼明明資源剛好卻不能給</summary>
+      <div class="revBody">
+        <div class="flow">a: Work (2,2,2,4)
+T2 +(2,4,1,3) = (4,6,3,7)
+T0 +(3,1,4,1) = (7,7,7,8)
+T1 +(2,1,0,2) = (9,8,7,10)
+T3 +(4,1,1,0) = (13,9,8,10)
+T4 +(2,2,2,1) = done</div>
+        <p>b：請求 (2,2,2,4) ≤ Need T4 (3,4,5,4)、也剛好 ≤ Available (2,2,2,4)。
+          但試算後 Available = (0,0,0,0)，T4 新 Need = (1,2,3,0)，其他執行緒的 Need 也都不是 0000
+          → 第一步就跑不動 → 不安全 → 拒絕。「剛好等於 Available」不代表可以給。</p>
+        <p>c：試算後 Available = (2,1,1,4)，T2 新 Need = (0,0,1,0)。T2 自己能跑 → (4,6,3,7)，之後同 a → 核准。</p>
+        <p>d：試算後 Available = (0,0,1,2)，T3 新 Need = (0,0,1,0)。T3 自己能跑 → (6,3,3,4)，T0 接著也能跑 → 核准。</p>
+      </div>
+    </details>
+
+    <div class="memo">
+      <b>背這五句</b>：Need = Max − Allocation；Work 起始 = Available；跑完一條加的是 Allocation；
+      安全序列不唯一，找得到一條就算安全；不安全要指出「哪條 Need 的哪一欄 &gt; Work」。
+    </div>
+  </div>
+</details>
+
+  <footer>
+    <a class="back" href="index.html#exam">← 回段考題</a>
+    <a class="back" href="index.html#teach-x-banker">回第 1 題卡（複習站）</a>
+    <a class="back" href="banker_zero.html">銀行家零基礎地圖</a>
+  </footer>
+</div>
+</body>
+</html>
