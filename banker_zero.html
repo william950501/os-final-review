@@ -1,0 +1,1304 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>銀行家演算法：從零開始</title>
+<style>
+:root{
+  --bg:#f7f6f3; --card:#fff; --ink:#1d1d1f; --ink2:#3c3c40; --mute:#6b6b70;
+  --line:#e3e0d8; --paper:#fbfaf7;
+  --navy:#1e3a5f; --navy2:#2c4f78; --gold:#b88a2e; --red:#b23b3b; --green:#2f6b4f;
+  --chip:#eef2fa; --r:12px; --sh:0 1px 2px #0000000a,0 2px 6px #00000010;
+  --mono:"Cascadia Code",Consolas,ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.75 "Segoe UI","Microsoft JhengHei",system-ui,sans-serif}
+a{color:var(--navy)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px 90px}
+
+/* header */
+header{position:sticky;top:0;z-index:30;background:#fffdf8ee;backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line)}
+.bar{max-width:1180px;margin:0 auto;padding:10px 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.brand{font-weight:700;letter-spacing:.01em}
+.brand small{font-weight:400;color:var(--mute);margin-left:8px;font-size:12px}
+.toc{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.toc a{font-size:12.5px;text-decoration:none;color:var(--ink2);border:1px solid transparent;
+  border-radius:8px;padding:4px 9px;transition:background .12s,border-color .12s}
+.toc a:hover{background:#f2f0ea}
+.toc a b{font-family:var(--mono);font-weight:600;color:var(--gold);margin-right:4px;font-size:11px}
+.pbar{height:3px;background:#eee9dd}
+.pbar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#d8c48d,var(--gold));transition:width .2s}
+
+/* cover */
+.cover{padding:54px 0 30px}
+.kicker{font-size:13px;letter-spacing:.14em;color:var(--gold);font-weight:700}
+h1{font-size:44px;line-height:1.15;margin:14px 0 6px;color:var(--navy);letter-spacing:.01em}
+.lede{font-size:18px;color:var(--ink2);max-width:56ch}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.badge{font-size:12px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 11px;color:var(--ink2)}
+.badge.gold{border-color:#e6d3a3;background:#fdf7e6;color:#7a5a13}
+.badge.navy{border-color:#cfdbe9;background:#eef3f9;color:var(--navy)}
+
+/* section card */
+.sec{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:18px 0;box-shadow:var(--sh);overflow:hidden}
+.sec>summary{list-style:none;cursor:pointer;display:flex;gap:14px;align-items:baseline;padding:18px 22px;
+  transition:background .12s}
+.sec>summary::-webkit-details-marker{display:none}
+.sec>summary:hover{background:#fbfaf6}
+.sno{font-family:var(--mono);font-size:12px;color:#fff;background:var(--navy);border-radius:6px;
+  padding:2px 7px;align-self:center}
+.sec>summary h2{font-size:20px;margin:0;color:var(--navy);font-weight:700}
+.sec>summary .en{font-size:12.5px;color:var(--mute);margin-left:auto;text-align:right;max-width:46%}
+.secBody{padding:2px 22px 24px;border-top:1px dashed var(--line)}
+
+/* text blocks */
+.enline{border-left:3px solid var(--gold);background:var(--paper);padding:10px 14px;margin:14px 0;
+  font-size:15.5px;line-height:1.7}
+.enline .en{font-family:"Segoe UI",system-ui,sans-serif;color:var(--ink);font-style:italic}
+.enline .zh{color:var(--ink2);margin-top:6px}
+.enline .src{display:block;margin-top:6px;font-size:11.5px;color:var(--mute);font-family:var(--mono)}
+p.zh{color:var(--ink2);margin:12px 0}
+h3{font-size:15px;color:var(--navy);margin:22px 0 8px;letter-spacing:.02em}
+h3 span{color:var(--mute);font-weight:400;font-size:12.5px;margin-left:6px}
+
+/* term cards */
+.terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:14px 0}
+.term{border:1px solid var(--line);border-radius:10px;padding:13px 15px;background:var(--paper)}
+.term dt,.term b{display:block;color:var(--navy);font-size:14.5px}
+.term .zh{display:block;color:var(--gold);font-size:12px;font-weight:700;margin:1px 0 8px;letter-spacing:.04em}
+.term p{margin:0 0 6px;font-size:13px;color:var(--ink2);line-height:1.62}
+.term p.tag2{font-size:12.5px}
+.term p.tag2 i{font-style:normal;color:var(--gold);font-weight:700;margin-right:6px;font-size:11px;letter-spacing:.04em}
+.term p.enq{font-size:12px;color:var(--mute);font-style:italic}
+.term .role{display:block;margin-top:8px;font-size:12px;color:var(--ink2);
+  border-top:1px dotted var(--line);padding-top:7px}
+.term .role b{display:inline;color:var(--red);font-size:12px}
+.cond{border:1px solid var(--line);border-radius:10px;background:#fff;padding:12px 16px;margin:10px 0}
+.cond b{color:var(--navy)}
+.cond .row2{font-size:13.5px;color:var(--ink2);margin:4px 0 0}
+.cond .who{font-size:12px;color:var(--gold);font-weight:700;margin-top:6px;letter-spacing:.03em}
+
+/* tables */
+.tblWrap{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:13.5px;background:#fff}
+th,td{padding:7px 10px;border-bottom:1px solid #eeeae0;text-align:center;white-space:nowrap;
+  font-variant-numeric:tabular-nums}
+th{background:var(--navy);color:#fff;font-weight:600;font-size:12.5px}
+td.l,th.l{text-align:left}
+tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even){background:#fbf9f4}
+td.hi{background:#fdf4dd;font-weight:700;color:#7a5a13}
+td.ok{color:var(--green);font-weight:700}
+td.no{color:var(--red);font-weight:700}
+.tcap{font-size:12px;color:var(--mute);margin:-4px 0 12px}
+
+/* steps */
+.steps{counter-reset:s;margin:12px 0;padding:0;list-style:none}
+.steps li{counter-increment:s;position:relative;padding:8px 0 8px 34px;border-bottom:1px dotted var(--line);font-size:14px;color:var(--ink2)}
+.steps li:last-child{border-bottom:0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:9px;width:20px;height:20px;border-radius:50%;
+  background:var(--navy);color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono)}
+.steps b{color:var(--ink)}
+
+/* figure */
+figure{margin:18px 0;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:12px;color:var(--mute);padding:6px 4px 2px;text-align:center}
+
+/* note */
+.note{border-left:3px solid var(--red);background:#fdf3f3;padding:10px 14px;font-size:13.5px;color:#6d2a2a;margin:14px 0;border-radius:0 8px 8px 0}
+.note b{color:var(--red)}
+.good{border-left-color:var(--green);background:#f1f8f3;color:#24503a}
+.good b{color:var(--green)}
+
+/* fold within section */
+.sub{background:var(--paper);border:1px solid var(--line);border-radius:10px;margin:12px 0}
+.sub>summary{cursor:pointer;list-style:none;padding:10px 14px;font-size:13.5px;font-weight:600;color:var(--navy)}
+.sub>summary::-webkit-details-marker{display:none}
+.sub>summary::before{content:"▸";margin-right:8px;color:var(--gold)}
+.sub[open]>summary::before{content:"▾"}
+.sub .in{padding:0 14px 12px}
+
+/* practice reveal */
+.qa{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;background:#fff}
+.qa .q{font-size:14px}
+.qa button{margin-top:8px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 12px;
+  font:inherit;font-size:12.5px;cursor:pointer;color:var(--navy)}
+.qa button:hover{background:#f2f0ea}
+.qa .a{display:none;margin-top:8px;font-size:13.5px;color:var(--green);background:#f1f8f3;border-radius:8px;padding:8px 10px}
+.qa.on .a{display:block}
+
+/* simulator */
+.sim{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px}
+@media(max-width:900px){.sim{grid-template-columns:1fr}}
+.panel{border:1px solid var(--line);border-radius:12px;background:#fff;padding:14px}
+.panel h4{margin:0 0 10px;font-size:13px;letter-spacing:.06em;color:var(--mute)}
+textarea{width:100%;min-height:112px;border:1px solid var(--line);border-radius:8px;padding:9px 10px;
+  font:13px/1.6 var(--mono);resize:vertical;background:var(--paper);color:var(--ink)}
+input[type=text]{border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:13px var(--mono);
+  background:var(--paper);width:100%}
+label.f{display:block;font-size:12px;color:var(--mute);margin:8px 0 3px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 14px;font:inherit;font-size:13px;
+  cursor:pointer;color:var(--ink);transition:background .12s,border-color .12s}
+.btn:hover{background:#f5f3ec}
+.btn.pri{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.pri:hover{background:var(--navy2)}
+.btn.ghost{color:var(--mute);font-size:12px;padding:5px 10px}
+.workbox{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px}
+.wchip{font-family:var(--mono);font-size:13px;background:#eef3f9;border:1px solid #cfdbe9;color:var(--navy);
+  border-radius:8px;padding:4px 10px;display:flex;gap:7px;align-items:center}
+.wchip b{font-size:11px;color:var(--mute);font-weight:600}
+.wchip.gold{background:#fdf7e6;border-color:#e6d3a3;color:#7a5a13}
+.log{font-size:12.5px;color:var(--ink2);background:var(--paper);border:1px solid var(--line);border-radius:8px;
+  padding:10px 12px;max-height:220px;overflow:auto;line-height:1.65}
+.log div{padding:2px 0;border-bottom:1px dotted #eae5d8}
+.log div:last-child{border-bottom:0}
+.log .ok{color:var(--green)} .log .bad{color:var(--red)} .log .m{font-family:var(--mono)}
+tr.try{cursor:pointer}
+tr.try:hover{background:#fdf7e6}
+tr.done{opacity:.55}
+.reqout{margin-top:10px;font-size:13px;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.reqout .gate{padding:3px 0}
+.reqout .pass{color:var(--green)} .reqout .fail{color:var(--red)}
+.reqout .verdict{font-weight:700;margin-top:6px;padding-top:6px;border-top:1px solid var(--line)}
+
+/* cheat */
+.cheat{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.cheat .c{border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:14px}
+.cheat .c h4{margin:0 0 6px;font-size:13px;color:var(--gold);letter-spacing:.05em}
+.cheat .c p{margin:0;font-size:13px;color:var(--ink2)}
+.cheat .c code{font-family:var(--mono);font-size:12.5px;background:#fff;border:1px solid var(--line);
+  border-radius:5px;padding:0 4px;color:var(--navy)}
+
+@media(max-width:560px){
+  .bar{padding:8px 12px;gap:6px}
+  .brand small{display:none}
+  .toc{flex-wrap:nowrap;overflow-x:auto;width:100%;margin-left:0;padding-bottom:2px;scrollbar-width:none}
+  .toc::-webkit-scrollbar{display:none}
+  .toc a{white-space:nowrap}
+  h1{font-size:32px}
+  .wrap{padding:0 14px 80px}
+  .sec>summary{padding:14px 16px;gap:10px;flex-wrap:wrap}
+  .sec>summary .en{display:none}
+  .secBody{padding:2px 16px 20px}
+}
+footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mute);
+  display:flex;gap:14px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand">銀行家演算法<small>零基礎手把手 · 作業系統 ch8</small></div>
+    <nav class="toc">
+      <a href="#s0"><b>00</b>動機</a>
+      <a href="#s1"><b>01</b>四張表</a>
+      <a href="#s2"><b>02</b>Work</a>
+      <a href="#s3"><b>03</b>安全序列</a>
+      <a href="#s4"><b>04</b>不安全</a>
+      <a href="#s5"><b>05</b>請求三關</a>
+      <a href="#s6"><b>06</b>作業四題</a>
+      <a href="#s7"><b>07</b>模擬器</a>
+      <a href="#s8"><b>08</b>速讀</a>
+      <a href="#s9"><b>09</b>名詞總表</a>
+    </nav>
+  </div>
+  <div class="pbar"><i id="pbar"></i></div>
+</header>
+
+<div class="wrap">
+<section class="cover">
+  <div class="kicker">FROM ZERO · BANKER'S ALGORITHM</div>
+  <h1>銀行家演算法：<br>先假裝借你，算得出來才真的借</h1>
+  <p class="lede">每個數字從哪裡來、每一步為什麼這樣走、什麼時候要停、怎麼驗算。<br>
+  十段，一段一張圖，英文原句在前、中文說明緊接。</p>
+  <div class="meta">
+    <span class="badge navy">來源：簡報 ch8 s25–31</span>
+    <span class="badge navy">課本 10 版 8.6</span>
+    <span class="badge gold">HW5 8.3／8.9／8.27／8.28</span>
+    <span class="badge">考場只考英文，每段附英文句</span>
+  </div>
+</section>
+
+<!-- ============ S0 ============ -->
+<details class="sec" id="s0" open>
+  <summary><span class="sno">00</span><h2>為什麼需要它：死結、避免、銀行家</h2>
+    <span class="en">Why do we need a banker at all?</span></summary>
+  <div class="secBody">
+
+    <div class="enline">
+      <div class="en">"Deadlock avoidance requires that the system have some additional a priori information available."</div>
+      <div class="zh">死結避免法要求系統事先掌握一些資訊——最關鍵的一項是：每個執行緒「最多會要多少」。</div>
+      <span class="src">簡報 ch8 · s16</span>
+    </div>
+
+    <p class="zh">先把名詞釐清。這幾張小卡會一路用到最後，第一次出現先看仔細，之後直接使用。</p>
+
+    <div class="terms">
+      <div class="term"><b>Deadlock</b><span class="zh">死結</span>
+        <p>一群執行緒互相等對方手上的資源，形成一個誰也不肯先鬆手的圈，結果全體永遠停住。</p>
+        <p class="tag2"><i>比喻</i>兩台車在窄巷對向相遇，左邊的等右邊退，右邊的等左邊退，兩台都不動。</p>
+        <p class="tag2"><i>誤解</i>「跑很慢」不是死結；完全沒有任何一個執行緒還能推進，才是。</p>
+        <p class="tag2"><i>條件</i>要同時發生四個條件：互斥、持有並等待、不可搶佔、循環等待。</p>
+        <span class="role"><b>本題角色</b>：Banker 存在的唯一理由，就是「不要走進這個狀態」。</span></div>
+      <div class="term"><b>Safe state</b><span class="zh">安全狀態</span>
+        <p>存在一種排隊順序，讓每個執行緒都能靠「目前可用＋前面的人釋放」的資源做完。</p>
+        <p class="tag2"><i>比喻</i>銀行算過：就算所有客戶同時來提款，照某個順序付，錢一定夠。</p>
+        <p class="tag2"><i>誤解</i>安全不是「大家現在都有資源」，是「排得出一個保證做完的順序」。</p>
+        <span class="role"><b>本題角色</b>：安全序列就是這個順序的證據；排得出來才算安全。</span></div>
+      <div class="term"><b>A priori claim</b><span class="zh">事前宣告的最大需求</span>
+        <p>執行緒在開始前就說「我最多會用到 (7,5,3)」，不能中途改口。</p>
+        <p class="tag2"><i>比喻</i>貸款前先填「我這輩子最多借 7 萬」，銀行才能事先算風險。</p>
+        <p class="tag2"><i>誤解</i>Max 不是「現在要多少」，是「最多可能要到多少」。</p>
+        <span class="role"><b>本題角色</b>：Max 表就是這份宣告；沒有它，Banker 算不下去。</span></div>
+    </div>
+
+    <h3>死結的四個必要條件 <span>Four necessary conditions</span></h3>
+    <p class="zh">四個同時成立才有死結。處理死結有三種路線：不讓它發生（prevention／avoidance）、發生了再救（detection＋recovery）、裝作沒這回事（ignore）。Banker 屬於第二種裡面的「避免」。</p>
+
+    <h3>先把「死結」講到懂 <span>Deadlock, from zero</span></h3>
+    <p class="zh">假設只有兩個執行緒、兩種資源：T1 拿著印表機、在等掃描器；T2 拿著掃描器、在等印表機。兩個人都在等對方先鬆手，結果都沒進展——這就是死結。圖上畫成箭頭，就是一個閉合的圈。</p>
+
+    <figure>
+      <svg viewBox="0 0 900 260" role="img" aria-label="T1 持有 R1 等 R2，T2 持有 R2 等 R1，形成循環等待">
+        <defs><marker id="arD" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+          <path d="M0,0 L7,3 L0,6 z" fill="#b23b3b"/></marker></defs>
+        <g font-size="14" font-family="Segoe UI,system-ui">
+          <rect x="70" y="40" width="150" height="56" rx="10" fill="#eef3f9" stroke="#cfdbe9" stroke-width="1.5"/>
+          <text x="118" y="74" fill="#1e3a5f" font-weight="700">Thread T1</text>
+          <rect x="70" y="160" width="150" height="56" rx="10" fill="#eef3f9" stroke="#cfdbe9" stroke-width="1.5"/>
+          <text x="118" y="194" fill="#1e3a5f" font-weight="700">Thread T2</text>
+
+          <circle cx="480" cy="68" r="40" fill="#fff" stroke="#b88a2e" stroke-width="1.5"/>
+          <text x="461" y="74" fill="#7a5a13" font-weight="700">R1</text>
+          <circle cx="480" cy="188" r="40" fill="#fff" stroke="#b88a2e" stroke-width="1.5"/>
+          <text x="461" y="194" fill="#7a5a13" font-weight="700">R2</text>
+
+          <line x1="220" y1="68" x2="436" y2="68" stroke="#2c4f78" stroke-width="2"/>
+          <text x="286" y="58" fill="#2c4f78" font-size="12">holds（已持有）</text>
+          <line x1="220" y1="188" x2="436" y2="188" stroke="#2c4f78" stroke-width="2"/>
+          <text x="286" y="178" fill="#2c4f78" font-size="12">holds（已持有）</text>
+
+          <path d="M440 92 Q300 140 216 152" fill="none" stroke="#b23b3b" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arD)"/>
+          <path d="M440 164 Q300 116 216 104" fill="none" stroke="#b23b3b" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arD)"/>
+          <text x="236" y="240" fill="#b23b3b" font-size="12">waits for（在等）＝等待別人手上的資源</text>
+
+          <text x="600" y="60" fill="#6b6b70" font-size="13">T1 等 R2 → R2 在 T2 手上</text>
+          <text x="600" y="86" fill="#6b6b70" font-size="13">T2 等 R1 → R1 在 T1 手上</text>
+          <text x="600" y="126" fill="#b23b3b" font-size="13" font-weight="700">兩條等待箭頭接成一個圈</text>
+          <text x="600" y="152" fill="#6b6b70" font-size="12">圈上每個人都在等別人，</text>
+          <text x="600" y="172" fill="#6b6b70" font-size="12">沒有人能先動 → 死結</text>
+          <text x="600" y="212" fill="#6b6b70" font-size="12">只有一個實例時：有圈＝死結</text>
+          <text x="600" y="232" fill="#6b6b70" font-size="12">多個實例時：有圈只代表「可能」</text>
+        </g>
+      </svg>
+      <figcaption>圖 0a：死結的最小長相——一個閉合的等待圈。</figcaption>
+    </figure>
+
+    <div class="cond"><b>① Mutual exclusion（互斥）</b>
+      <p class="row2">白話：一個資源同一時間只能給一個人用。印表機一次只能印一份，另一個人只能等。</p>
+      <p class="who">如果想破：讓資源可以共享（例如唯讀檔案），但印表機這種資源做不到。</p></div>
+    <div class="cond"><b>② Hold and wait（持有並等待）</b>
+      <p class="row2">白話：手上已經拿著一個，還去等另一個；等的時候不放手。</p>
+      <p class="who">如果想破：規定「要嘛一次要齊，要嘛手上什麼都沒有」，代價是資源利用率變差。</p></div>
+    <div class="cond"><b>③ No preemption（不可搶佔）</b>
+      <p class="row2">白話：別人手上的東西不能硬搶，只能等它自己放。</p>
+      <p class="who">如果想破：允許搶佔（把持有者手上的資源收回），代價是執行緒要重做。</p></div>
+    <div class="cond"><b>④ Circular wait（循環等待）</b>
+      <p class="row2">白話：等待關係繞成一圈，A 等 B、B 等 C、C 又等 A。圖 0a 就是。</p>
+      <p class="who">如果想破：給資源編號，規定只能「由小到大」申請，圈就繞不起來。這是最常用的做法。</p></div>
+
+    <figure>
+      <svg viewBox="0 0 900 300" role="img" aria-label="死結四條件與三種對策，Banker 屬於避免">
+        <defs>
+          <marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+            <path d="M0,0 L7,3 L0,6 z" fill="#8a8f94"/>
+          </marker>
+        </defs>
+        <text x="20" y="26" font-size="13" fill="#6b6b70" font-family="monospace">FOUR CONDITIONS</text>
+        <g font-size="13.5" fill="#1d1d1f">
+          <rect x="20" y="44" width="196" height="44" rx="8" fill="#fff" stroke="#e3e0d8"/>
+          <text x="36" y="63">Mutual exclusion</text><text x="36" y="79" fill="#6b6b70" font-size="11.5">資源一次只能一個人用</text>
+          <rect x="20" y="98" width="196" height="44" rx="8" fill="#fff" stroke="#e3e0d8"/>
+          <text x="36" y="117">Hold and wait</text><text x="36" y="133" fill="#6b6b70" font-size="11.5">拿著一個還等另一個</text>
+          <rect x="20" y="152" width="196" height="44" rx="8" fill="#fff" stroke="#e3e0d8"/>
+          <text x="36" y="171">No preemption</text><text x="36" y="187" fill="#6b6b70" font-size="11.5">不能硬搶，只能自己放</text>
+          <rect x="20" y="206" width="196" height="44" rx="8" fill="#fff" stroke="#e3e0d8"/>
+          <text x="36" y="225">Circular wait</text><text x="36" y="241" fill="#6b6b70" font-size="11.5">繞成一圈互相等</text>
+        </g>
+        <line x1="228" y1="147" x2="300" y2="147" stroke="#8a8f94" stroke-width="1.4" marker-end="url(#ar)"/>
+        <text x="232" y="136" font-size="11" fill="#6b6b70">處理路線</text>
+
+        <g font-size="13">
+          <rect x="312" y="40" width="196" height="72" rx="10" fill="#fff" stroke="#e3e0d8"/>
+          <text x="328" y="64" fill="#1d1d1f" font-weight="700">Prevention</text>
+          <text x="328" y="82" fill="#6b6b70" font-size="11.5">破壞其中一個條件</text>
+          <text x="328" y="99" fill="#6b6b70" font-size="11.5">設計上不可能死結</text>
+
+          <rect x="312" y="126" width="196" height="86" rx="10" fill="#fdf7e6" stroke="#e6d3a3" stroke-width="1.6"/>
+          <text x="328" y="150" fill="#7a5a13" font-weight="700">Avoidance</text>
+          <text x="328" y="168" fill="#7a5a13" font-size="11.5">用「最大需求」事先判斷</text>
+          <text x="328" y="185" fill="#7a5a13" font-size="11.5">會走到不安全就拒絕</text>
+          <text x="328" y="202" fill="#b23b3b" font-size="11.5" font-weight="700">← Banker's Algorithm</text>
+
+          <rect x="312" y="226" width="196" height="58" rx="10" fill="#fff" stroke="#e3e0d8"/>
+          <text x="328" y="249" fill="#1d1d1f" font-weight="700">Detection</text>
+          <text x="328" y="267" fill="#6b6b70" font-size="11.5">已經卡住，再找出來救</text>
+        </g>
+
+        <rect x="548" y="40" width="330" height="244" rx="12" fill="#fbfaf7" stroke="#e3e0d8"/>
+        <text x="566" y="66" font-size="12" fill="#6b6b70" font-family="monospace">BANKER 的日常</text>
+        <text x="566" y="96" font-size="14" fill="#1d1d1f">1. 客戶說：我最多借 7 萬</text>
+        <text x="566" y="126" font-size="14" fill="#1d1d1f">2. 銀行手上只剩 3 萬</text>
+        <text x="566" y="156" font-size="14" fill="#1d1d1f">3. 客戶要借 2 萬</text>
+        <text x="566" y="192" font-size="14" fill="#b23b3b" font-weight="700">4. 先「假裝」借出去</text>
+        <text x="566" y="222" font-size="14" fill="#1d1d1f">5. 算：剩下的錢還排得出</text>
+        <text x="566" y="242" font-size="14" fill="#1d1d1f">   讓所有人還完的順序嗎？</text>
+        <text x="566" y="272" font-size="13" fill="#2f6b4f">排得出 → 真借　排不出 → 請等</text>
+      </svg>
+      <figcaption>圖 0：死結四條件、三條處理路線，以及 Banker 為什麼叫「銀行家」。</figcaption>
+    </figure>
+
+    <div class="enline">
+      <div class="en">"The deadlock-avoidance algorithm dynamically examines the resource-allocation state to ensure that there can never be a circular-wait condition."</div>
+      <div class="zh">避免法不是禁止環，而是每次分配前動態檢查狀態：這個動作會不會讓我們走到「可能繞出環」的地方。</div>
+      <span class="src">簡報 ch8 · s16</span>
+    </div>
+
+    <div class="note"><b>關鍵心態：</b>Banker 不算「未來最壞情況」，它只驗證一件事——「假設現在借出去，系統還排得出一個讓所有人做完的順序嗎？」排得出就借，排不出就等。</div>
+
+  </div>
+</details>
+
+<!-- ============ S1 ============ -->
+<details class="sec" id="s1">
+  <summary><span class="sno">01</span><h2>四張表：Available、Max、Allocation、Need</h2>
+    <span class="en">The four data structures, one subtraction</span></summary>
+  <div class="secBody">
+
+    <div class="enline">
+      <div class="en">"Available: a vector of length m. If Available[j] = k, there are k instances of resource type Rj available. Max: an n × m matrix; Max[i,j] = k means Ti may request at most k instances of Rj. Allocation: an n × m matrix; Allocation[i,j] = k means Ti is currently allocated k instances of Rj. Need: an n × m matrix; Need[i,j] = k means Ti may need k more instances to complete its task. Need[i,j] = Max[i,j] − Allocation[i,j]."</div>
+      <div class="zh">四個量：手上還有多少（Available 向量）、最多要多少（Max 矩陣）、已經拿到多少（Allocation 矩陣）、還差多少（Need 矩陣）。Need 不用背，是 Max 減 Allocation。</div>
+      <span class="src">簡報 ch8 · s26</span>
+    </div>
+
+    <div class="terms">
+      <div class="term"><b>Available</b><span class="zh">目前可用量</span>
+        <p>系統現在沒被拿走、可以立刻給出去的資源數量。是一條向量，不是矩陣。</p>
+        <p class="tag2"><i>比喻</i>銀行櫃檯抽屜裡現在有多少現金，客戶一走進來就能付。</p>
+        <p class="tag2"><i>誤解</i>不是「總共有多少」，總量扣掉已配置的才是 Available。</p>
+        <p class="tag2"><i>考卷</i>"The available vector is (3, 3, 2)."</p>
+        <span class="role"><b>本題角色</b>：課本例 Available = (3,3,2)，是 Work 的起點。</span></div>
+      <div class="term"><b>Max</b><span class="zh">最大需求</span>
+        <p>每個執行緒「宣告過」最多會用到多少。一輩子不變的承諾值。</p>
+        <p class="tag2"><i>比喻</i>客戶貸款前填的最高額度，不是這次要借多少。</p>
+        <p class="tag2"><i>誤解</i>Max 不會因為執行緒已經拿到一些而變小；會變的是 Need。</p>
+        <p class="tag2"><i>考卷</i>"Max[i][j] is the maximum claim of thread Ti for resource Rj."</p>
+        <span class="role"><b>本題角色</b>：T0 宣告最多 (7,5,3)，不是現在要 (7,5,3)。</span></div>
+      <div class="term"><b>Allocation</b><span class="zh">已配置量</span>
+        <p>它現在實際握在手上的數量。做完會全部釋放回系統。</p>
+        <p class="tag2"><i>比喻</i>客戶現在手上已經借走的錢。</p>
+        <p class="tag2"><i>誤解</i>Allocation 不是「已經用完的」，是「還沒還的」。</p>
+        <p class="tag2"><i>考卷</i>"Allocation[i][j] is the number of instances of Rj currently allocated to Ti."</p>
+        <span class="role"><b>本題角色</b>：T0 現在握 (0,1,0)，所以只佔了 B 的 1 個。</span></div>
+      <div class="term"><b>Need</b><span class="zh">尚需量</span>
+        <p>還能再要多少＝最大需求減掉已經拿到的。考卷第一步一定先算這張。</p>
+        <p class="tag2"><i>比喻</i>「我最多借 7 萬，已經借 1 萬，還能再借 6 萬」的那個 6 萬。</p>
+        <p class="tag2"><i>誤解</i>不是 Max 減 Available，是 Max 減自己的 Allocation。</p>
+        <p class="tag2"><i>考卷</i>"Need[i][j] = Max[i][j] − Allocation[i][j]."</p>
+        <span class="role"><b>本題角色</b>：T0 的 Need = (7,5,3) − (0,1,0) = (7,4,3)。</span></div>
+    </div>
+
+    <h3>課本範例的原始資料 <span>Textbook example, snapshot at time T0</span></h3>
+    <div class="tblWrap"><table>
+      <thead><tr><th class="l">Thread</th><th colspan="3">Allocation</th><th colspan="3">Max</th><th colspan="3">Available</th></tr>
+      <tr><th class="l"></th><th>A</th><th>B</th><th>C</th><th>A</th><th>B</th><th>C</th><th>A</th><th>B</th><th>C</th></tr></thead>
+      <tbody>
+        <tr><td class="l">T0</td><td>0</td><td>1</td><td>0</td><td>7</td><td>5</td><td>3</td><td rowspan="5" class="hi">3</td><td rowspan="5" class="hi">3</td><td rowspan="5" class="hi">2</td></tr>
+        <tr><td class="l">T1</td><td>2</td><td>0</td><td>0</td><td>3</td><td>2</td><td>2</td></tr>
+        <tr><td class="l">T2</td><td>3</td><td>0</td><td>2</td><td>9</td><td>0</td><td>2</td></tr>
+        <tr><td class="l">T3</td><td>2</td><td>1</td><td>1</td><td>2</td><td>2</td><td>2</td></tr>
+        <tr><td class="l">T4</td><td>0</td><td>0</td><td>2</td><td>4</td><td>3</td><td>3</td></tr>
+      </tbody>
+    </table></div>
+    <p class="tcap">資源總量：A 10 個、B 5 個、C 7 個。Available 只給一組，五個執行緒共用。</p>
+
+    <h3>Need 是怎麼一格一格算出來的</h3>
+    <figure>
+      <svg viewBox="0 0 900 250" role="img" aria-label="Need 矩陣由 Max 減 Allocation 逐格算出">
+        <g font-size="13" font-family="monospace">
+          <text x="20" y="26" fill="#6b6b70" font-size="12">Max</text>
+          <text x="250" y="26" fill="#6b6b70" font-size="12">− Allocation</text>
+          <text x="520" y="26" fill="#6b6b70" font-size="12">= Need</text>
+          <g fill="#1d1d1f">
+            <text x="20" y="58">T0  7 5 3</text>
+            <text x="20" y="86">T1  3 2 2</text>
+            <text x="20" y="114">T2  9 0 2</text>
+            <text x="20" y="142">T3  2 2 2</text>
+            <text x="20" y="170">T4  4 3 3</text>
+          </g>
+          <g fill="#1d1d1f">
+            <text x="250" y="58">0 1 0</text>
+            <text x="250" y="86">2 0 0</text>
+            <text x="250" y="114">3 0 2</text>
+            <text x="250" y="142">2 1 1</text>
+            <text x="250" y="170">0 0 2</text>
+          </g>
+          <g fill="#7a5a13" font-weight="700">
+            <text x="520" y="58">7 4 3</text>
+            <text x="520" y="86">1 2 2</text>
+            <text x="520" y="114">6 0 0</text>
+            <text x="520" y="142">0 1 1</text>
+            <text x="520" y="170">4 3 1</text>
+          </g>
+          <text x="650" y="58" fill="#6b6b70" font-size="11">7−0=7　5−1=4　3−0=3</text>
+          <text x="650" y="86" fill="#6b6b70" font-size="11">3−2=1　2−0=2　2−0=2</text>
+          <text x="650" y="114" fill="#6b6b70" font-size="11">9−3=6　0−0=0　2−2=0</text>
+          <text x="650" y="142" fill="#6b6b70" font-size="11">2−2=0　2−1=1　2−1=1</text>
+          <text x="650" y="170" fill="#6b6b70" font-size="11">4−0=4　3−0=3　3−2=1</text>
+        </g>
+        <rect x="505" y="34" width="130" height="150" rx="6" fill="none" stroke="#b88a2e" stroke-dasharray="4 3"/>
+        <text x="20" y="210" fill="#6b6b70" font-size="12">同一個執行緒、同一個資源：Need 一定 ≤ Max，因為 Allocation 是已經借走的部分。</text>
+        <text x="20" y="232" fill="#b23b3b" font-size="12">驗算法：任一個 Need 若出現負數，代表 Max 抄錯或 Allocation 抄錯——停下來檢查。</text>
+      </svg>
+      <figcaption>圖 1：Need 不是查表得來，是每一格「同列同欄」相減。</figcaption>
+    </figure>
+
+    <div class="qa"><div class="q"><b>自己算一個：</b>T2 的 Max = (9,0,2)，Allocation = (3,0,2)，Need 是多少？</div>
+      <button onclick="this.parentNode.classList.toggle('on')">看答案</button>
+      <div class="a">(9−3, 0−0, 2−2) = <b>(6,0,0)</b>。代表 T2 只還差 6 個 A，B 和 C 都已經拿滿了。</div></div>
+
+  </div>
+</details>
+
+<!-- ============ S2 ============ -->
+<details class="sec" id="s2">
+  <summary><span class="sno">02</span><h2>Work 掃描：一步吃掉一個執行緒</h2>
+    <span class="en">The safety algorithm, one step at a time</span></summary>
+  <div class="secBody">
+
+    <div class="enline">
+      <div class="en">"Let Work and Finish be vectors. Work = Available; Finish[i] = false. Find an i such that Finish[i] = false and Need_i ≤ Work. If no such i exists, go to step 4. Work = Work + Allocation_i; Finish[i] = true; go to step 2. If Finish[i] == true for all i, the system is in a safe state."</div>
+      <div class="zh">Work 是「假裝現在手上有的資源」，一開始等於 Available。每次找一個「還沒做完、而且它還差的需求 ≤ Work」的執行緒，讓它跑完，把它手上的 Allocation 加回 Work，然後重找。全部做完＝安全；找不下去＝不安全。</div>
+      <span class="src">簡報 ch8 · s27</span>
+    </div>
+
+    <div class="terms">
+      <div class="term"><b>Work vector</b><span class="zh">工作向量</span>
+        <p>安全檢查過程中的「虛擬庫存」。起點是 Available，只會變大不會變小。</p>
+        <p class="tag2"><i>比喻</i>銀行在紙上推演：假設大家都照順序還錢，我手邊的錢會怎麼累積。</p>
+        <p class="tag2"><i>誤解</i>Work 不是真正的 Available；只是試算用的假設值，不會改變系統。</p>
+        <p class="tag2"><i>考卷</i>"Work is initialized to Available and is updated as Work = Work + Allocation_i."</p>
+        <span class="role"><b>本題角色</b>：本題 Work 起始 (3,3,2)；跑完 T1 變 (5,3,2)。</span></div>
+      <div class="term"><b>Finish[i]</b><span class="zh">完成旗標</span>
+        <p>記錄「這個執行緒有沒有被證明做得完」。一開始全部 false。</p>
+        <p class="tag2"><i>比喻</i>點名表：證明過他能畢業的，打勾。</p>
+        <p class="tag2"><i>誤解</i>true 不代表執行緒真的跑完了，只代表「在這個假設順序裡做得到」。</p>
+        <p class="tag2"><i>考卷</i>"Finish[i] = true when Ti can complete; if all are true, the state is safe."</p>
+        <span class="role"><b>本題角色</b>：五個全部 true 才叫安全，只要一個 false 就是不安全。</span></div>
+      <div class="term"><b>Need_i ≤ Work</b><span class="zh">逐格比較</span>
+        <p>不是比總和，是每個資源欄位都要 ≤：A 比 A、B 比 B、C 比 C。</p>
+        <p class="tag2"><i>比喻</i>買三種水果，每種都要買得起才算買得起，不能拿便宜的補貴的。</p>
+        <p class="tag2"><i>誤解</i>(5,0,0) ≤ (3,3,3) 是 false，因為第一欄 5 &gt; 3。總和 5 ≤ 9 不算數。</p>
+        <p class="tag2"><i>考卷</i>"Find i such that Need_i ≤ Work, comparing every resource type."</p>
+        <span class="role"><b>本題角色</b>：T1 的 (1,2,2) 對 Work (3,3,2)：1≤3、2≤3、2≤2，三欄都過。</span></div>
+    </div>
+
+    <h3>課本例：Work 怎麼一格格長大</h3>
+    <p class="zh">起點 Work = Available = (3,3,2)。每次挑一個「還沒完成、且 Need 每欄都 ≤ Work」的人。下面照課本的示範順序走：第 3 步先挑 T4——其實那時 T0 的 Need (7,4,3) 也剛好等於 Work，挑 T0 同樣合法。</p>
+
+    <figure>
+      <svg viewBox="0 0 900 420" role="img" aria-label="課本例五步 Work 增長與安全序列">
+        <g font-family="monospace" font-size="13">
+          <text x="20" y="24" fill="#6b6b70" font-size="11.5">START</text>
+          <rect x="20" y="34" width="150" height="38" rx="8" fill="#eef3f9" stroke="#cfdbe9"/>
+          <text x="38" y="58" fill="#1e3a5f">Work (3,3,2)</text>
+          <text x="188" y="58" fill="#6b6b70" font-size="11.5">= Available</text>
+
+          <text x="20" y="104" fill="#6b6b70" font-size="11.5">STEP 1</text>
+          <rect x="20" y="114" width="150" height="38" rx="8" fill="#fdf7e6" stroke="#e6d3a3"/>
+          <text x="38" y="138" fill="#7a5a13">T1  Need (1,2,2)</text>
+          <text x="188" y="138" fill="#2f6b4f" font-size="11.5">1≤3 · 2≤3 · 2≤2 ✓</text>
+          <text x="410" y="138" fill="#1d1d1f" font-size="12">+ Alloc (2,0,0)</text>
+          <text x="560" y="138" fill="#1e3a5f" font-size="13" font-weight="700">→ Work (5,3,2)</text>
+
+          <text x="20" y="188" fill="#6b6b70" font-size="11.5">STEP 2</text>
+          <rect x="20" y="198" width="150" height="38" rx="8" fill="#fdf7e6" stroke="#e6d3a3"/>
+          <text x="38" y="222" fill="#7a5a13">T3  Need (0,1,1)</text>
+          <text x="188" y="222" fill="#2f6b4f" font-size="11.5">0≤5 · 1≤3 · 1≤2 ✓</text>
+          <text x="410" y="222" fill="#1d1d1f" font-size="12">+ Alloc (2,1,1)</text>
+          <text x="560" y="222" fill="#1e3a5f" font-size="13" font-weight="700">→ Work (7,4,3)</text>
+
+          <text x="20" y="272" fill="#6b6b70" font-size="11.5">STEP 3</text>
+          <rect x="20" y="282" width="150" height="38" rx="8" fill="#fdf7e6" stroke="#e6d3a3"/>
+          <text x="38" y="306" fill="#7a5a13">T4  Need (4,3,1)</text>
+          <text x="188" y="306" fill="#2f6b4f" font-size="11.5">4≤7 · 3≤4 · 1≤3 ✓</text>
+          <text x="410" y="306" fill="#1d1d1f" font-size="12">+ Alloc (0,0,2)</text>
+          <text x="560" y="306" fill="#1e3a5f" font-size="13" font-weight="700">→ Work (7,4,5)</text>
+
+          <text x="20" y="356" fill="#6b6b70" font-size="11.5">STEP 4</text>
+          <rect x="20" y="366" width="150" height="38" rx="8" fill="#fdf7e6" stroke="#e6d3a3"/>
+          <text x="38" y="390" fill="#7a5a13">T2  Need (6,0,0)</text>
+          <text x="188" y="390" fill="#2f6b4f" font-size="11.5">6≤7 · 0≤4 · 0≤5 ✓</text>
+          <text x="410" y="390" fill="#1d1d1f" font-size="12">+ Alloc (3,0,2)</text>
+          <text x="560" y="390" fill="#1e3a5f" font-size="13" font-weight="700">→ Work (10,4,7)</text>
+        </g>
+      </svg>
+      <figcaption>圖 2a：四步的 Work 變化。最後一步 T0 的 Need (7,4,3) ≤ Work (10,4,7)，同樣成立。</figcaption>
+    </figure>
+
+    <div class="tblWrap"><table>
+      <thead><tr><th class="l">Step</th><th class="l">選擇</th><th>Need</th><th>Work 變化</th><th class="l">Finish</th></tr></thead>
+      <tbody>
+        <tr><td class="l">0</td><td class="l">—</td><td>—</td><td>(3,3,2) 起始</td><td class="l">全部 false</td></tr>
+        <tr><td class="l">1</td><td class="l">T1</td><td>(1,2,2)</td><td>(3,3,2) + (2,0,0) = (5,3,2)</td><td class="l">T1 ✓</td></tr>
+        <tr><td class="l">2</td><td class="l">T3</td><td>(0,1,1)</td><td>(5,3,2) + (2,1,1) = (7,4,3)</td><td class="l">T1,T3 ✓</td></tr>
+        <tr><td class="l">3</td><td class="l">T4</td><td>(4,3,1)</td><td>(7,4,3) + (0,0,2) = (7,4,5)</td><td class="l">T1,T3,T4 ✓</td></tr>
+        <tr><td class="l">4</td><td class="l">T2</td><td>(6,0,0)</td><td>(7,4,5) + (3,0,2) = (10,4,7)</td><td class="l">T1,T3,T4,T2 ✓</td></tr>
+        <tr><td class="l">5</td><td class="l">T0</td><td>(7,4,3)</td><td>(10,4,7) + (0,1,0) = (10,5,7)</td><td class="l">全部 ✓</td></tr>
+      </tbody>
+    </table></div>
+    <p class="tcap">工作向量只增不減；每次增加的量，就是那個執行緒手上的 Allocation。</p>
+
+    <div class="note"><b>最常錯的一步：</b>Work 加的是 <b>Allocation</b>（它拿走的全部），不是 Need，也不是「剛借給它的那部分」。做完了，手上全部東西都要還回系統。</div>
+
+    <div class="qa"><div class="q"><b>為什麼第一步不能選 T2？</b>T2 的 Need 是 (6,0,0)，Work 是 (3,3,2)。</div>
+      <button onclick="this.parentNode.classList.toggle('on')">看答案</button>
+      <div class="a">A 需要 6 個，但 Work 只有 3 個：6 ≤ 3 不成立，所以 T2 現在還不能跑。要等前面的人做完、把 A 釋放出來。</div></div>
+
+  </div>
+</details>
+
+<!-- ============ S3 ============ -->
+<details class="sec" id="s3">
+  <summary><span class="sno">03</span><h2>安全序列：順序不唯一，但都要找到</h2>
+    <span class="en">A safe sequence is proof, not a number</span></summary>
+  <div class="secBody">
+
+    <div class="enline">
+      <div class="en">"The system is in a safe state since the sequence &lt; T1, T3, T4, T2, T0 &gt; satisfies the safety criteria."</div>
+      <div class="zh">只要能排出一條「照這個順序做，每個人都做得完」的序列，系統就是安全的。這條序列就是考卷要的證據。</div>
+      <span class="src">簡報 ch8 · s30</span>
+    </div>
+
+    <figure>
+      <svg viewBox="0 0 900 210" role="img" aria-label="安全序列 T1 T3 T4 T2 T0 與資源回到系統">
+        <g font-family="monospace" font-size="13">
+          <text x="20" y="24" fill="#6b6b70" font-size="11.5">SAFE SEQUENCE</text>
+          <g>
+            <rect x="20" y="40" width="118" height="52" rx="8" fill="#1e3a5f"/>
+            <text x="46" y="62" fill="#fff" font-size="15" font-weight="700">T1</text>
+            <text x="40" y="80" fill="#c9d4df" font-size="10.5">Need (1,2,2)</text>
+            <rect x="156" y="40" width="118" height="52" rx="8" fill="#2c4f78"/>
+            <text x="182" y="62" fill="#fff" font-size="15" font-weight="700">T3</text>
+            <text x="176" y="80" fill="#c9d4df" font-size="10.5">Need (0,1,1)</text>
+            <rect x="292" y="40" width="118" height="52" rx="8" fill="#2c4f78"/>
+            <text x="318" y="62" fill="#fff" font-size="15" font-weight="700">T4</text>
+            <text x="312" y="80" fill="#c9d4df" font-size="10.5">Need (4,3,1)</text>
+            <rect x="428" y="40" width="118" height="52" rx="8" fill="#2c4f78"/>
+            <text x="454" y="62" fill="#fff" font-size="15" font-weight="700">T2</text>
+            <text x="448" y="80" fill="#c9d4df" font-size="10.5">Need (6,0,0)</text>
+            <rect x="564" y="40" width="118" height="52" rx="8" fill="#b88a2e"/>
+            <text x="590" y="62" fill="#fff" font-size="15" font-weight="700">T0</text>
+            <text x="584" y="80" fill="#f4ead2" font-size="10.5">Need (7,4,3)</text>
+          </g>
+          <g stroke="#b88a2e" stroke-width="1.6" fill="none" marker-end="url(#ar2)">
+            <path d="M138 66 H152"/><path d="M274 66 H288"/><path d="M410 66 H424"/><path d="M546 66 H560"/>
+          </g>
+          <defs><marker id="ar2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6 z" fill="#b88a2e"/></marker></defs>
+
+          <text x="20" y="124" fill="#6b6b70" font-size="11.5">WORK 一路變大</text>
+          <text x="20" y="148" fill="#1d1d1f" font-size="12">(3,3,2) → (5,3,2) → (7,4,3) → (7,4,5) → (10,4,7) → (10,5,7)</text>
+          <text x="20" y="176" fill="#2f6b4f" font-size="12">每個執行緒做完 = 它的 Allocation 全部回到 Work，所以 Work 只會變大。</text>
+        </g>
+      </svg>
+      <figcaption>圖 3：一條安全序列。每格下面是「它當時的 Need」，不是 Max。</figcaption>
+    </figure>
+
+    <div class="note good"><b>序列不唯一：</b>課本例另一條合法序列是 &lt; T1, T3, T4, T0, T2 &gt;。只要每一步都符合 Need ≤ Work，任何一條都算對。考卷上寫「One safe sequence is …」就好。</div>
+
+    <div class="enline">
+      <div class="en">"If Finish[i] == true for all i, then the system is in a safe state."</div>
+      <div class="zh">五個 Finish 全部 true 才算安全。只要有一個還是 false、而且再也找不到人能跑，就是不安全——不要硬湊順序。</div>
+      <span class="src">簡報 ch8 · s27</span>
+    </div>
+
+    <div class="qa"><div class="q"><b>換你排：</b>若 Work 起始是 (5,3,2)（T1 已經做完），下一步可以選誰？</div>
+      <button onclick="this.parentNode.classList.toggle('on')">看答案</button>
+      <div class="a">T3 的 Need (0,1,1) 可以。T4 的 (4,3,1) 也比得過 (5,3,2)：4≤5、3≤3、1≤2，其實也合格——所以 T3、T4 都可以選，順序不同但都合法。</div></div>
+
+  </div>
+</details>
+
+<!-- ============ S4 ============ -->
+<details class="sec" id="s4">
+  <summary><span class="sno">04</span><h2>不安全長什麼樣：卡在最後一格</h2>
+    <span class="en">What an unsafe state looks like</span></summary>
+  <div class="secBody">
+
+    <div class="enline">
+      <div class="en">"If no such i exists, go to step 4… otherwise it is an unsafe state."</div>
+      <div class="zh">當你掃完所有還沒完成的執行緒，發現沒有任何一個的 Need ≤ Work，掃描就停住。此時不是「算錯」，而是這個狀態本來就不安全。</div>
+      <span class="src">簡報 ch8 · s27</span>
+    </div>
+
+    <h3>例：HW5 8.27(c)，Available = (3,0,1,4)</h3>
+    <p class="zh">這題的 Need 表五列全部一樣的特徵：<b>B 欄至少是 1</b>。而 Work 的 B 是 0。逐列比對，每一列都在 B 這一欄失敗。</p>
+
+    <figure>
+      <svg viewBox="0 0 900 330" role="img" aria-label="8.27c 不安全：B 為 0，所有 Need 都卡在 B 欄">
+        <g font-family="monospace" font-size="13">
+          <rect x="20" y="30" width="180" height="44" rx="8" fill="#fdf3f3" stroke="#e8c4c4"/>
+          <text x="36" y="50" fill="#6b6b70" font-size="11">Work 起點</text>
+          <text x="36" y="68" fill="#b23b3b" font-weight="700">(3, 0, 1, 4)</text>
+          <text x="216" y="58" fill="#6b6b70" font-size="12">B = 0，這欄就是死因</text>
+
+          <g>
+            <rect x="20" y="96" width="520" height="34" rx="6" fill="#fff" stroke="#e3e0d8"/>
+            <text x="34" y="118">T0  Need (3,1,1,4)</text>
+            <text x="230" y="118" fill="#b23b3b">B: 1 &gt; 0 ✗</text>
+            <text x="380" y="118" fill="#6b6b70" font-size="11.5">其餘欄位過也沒用</text>
+
+            <rect x="20" y="136" width="520" height="34" rx="6" fill="#fff" stroke="#e3e0d8"/>
+            <text x="34" y="158">T1  Need (2,3,1,2)</text>
+            <text x="230" y="158" fill="#b23b3b">B: 3 &gt; 0 ✗</text>
+
+            <rect x="20" y="176" width="520" height="34" rx="6" fill="#fff" stroke="#e3e0d8"/>
+            <text x="34" y="198">T2  Need (2,4,1,1)</text>
+            <text x="230" y="198" fill="#b23b3b">B: 4 &gt; 0 ✗</text>
+
+            <rect x="20" y="216" width="520" height="34" rx="6" fill="#fff" stroke="#e3e0d8"/>
+            <text x="34" y="238">T3  Need (1,4,2,2)</text>
+            <text x="230" y="238" fill="#b23b3b">B: 4 &gt; 0 ✗</text>
+
+            <rect x="20" y="256" width="520" height="34" rx="6" fill="#fff" stroke="#e3e0d8"/>
+            <text x="34" y="278">T4  Need (2,1,1,1)</text>
+            <text x="230" y="278" fill="#b23b3b">B: 1 &gt; 0 ✗</text>
+          </g>
+
+          <rect x="580" y="96" width="300" height="130" rx="10" fill="#fdf3f3" stroke="#e8c4c4"/>
+          <text x="598" y="122" fill="#b23b3b" font-weight="700" font-size="14">UNSAFE</text>
+          <text x="598" y="148" fill="#6d2a2a" font-size="12">五個 Finish 全是 false</text>
+          <text x="598" y="170" fill="#6d2a2a" font-size="12">Work 一步都沒動</text>
+          <text x="598" y="192" fill="#6d2a2a" font-size="12">沒有任何執行緒被選中</text>
+          <text x="598" y="214" fill="#6b6b70" font-size="11.5">答法：no thread fits → unsafe</text>
+
+          <text x="20" y="316" fill="#6b6b70" font-size="12">考卷要寫「為什麼」：指出是哪一個資源不足、誰因此動不了。只寫 unsafe 不給分。</text>
+        </g>
+      </svg>
+      <figcaption>圖 4：不安全不是「找到零」，是「找不到人」。第一欄全部失敗，掃描結束。</figcaption>
+    </figure>
+
+    <div class="terms">
+      <div class="term"><b>Safe state</b><span class="zh">安全狀態</span>
+        <p>排得出一條讓所有人做完的順序。這條順序叫安全序列。</p>
+        <p class="tag2"><i>比喻</i>銀行算過現金流，確認就算全部客戶同時提款也付得出。</p>
+        <p class="tag2"><i>誤解</i>安全不代表「每個人都已經拿到資源」；只是保證有路可走。</p>
+        <p class="tag2"><i>考卷</i>"The system is in a safe state because a safe sequence exists."</p></div>
+      <div class="term"><b>Unsafe state</b><span class="zh">不安全狀態</span>
+        <p>掃描停住：剩下的執行緒，每一個都至少缺一種資源，Work 再也長不大。</p>
+        <p class="tag2"><i>比喻</i>銀行算完發現：照任何順序付，都有人領不到錢。</p>
+        <p class="tag2"><i>誤解</i>不安全 ≠ 已經死結。運氣好、請求順序剛好，仍可能全部完成。</p>
+        <p class="tag2"><i>考卷</i>"The state is unsafe because no unfinished thread has Need ≤ Work."</p></div>
+    </div>
+
+    <div class="note"><b>safe ⊂ unsafe 是錯的寫法。</b>正確關係：deadlock 一定 unsafe；unsafe 不一定 deadlock（運氣好可能全部做完）；safe 一定不會 deadlock。考卷常考這句。</div>
+
+    <div class="qa"><div class="q"><b>判斷題：</b>系統不安全，代表已經發生死結了嗎？</div>
+      <button onclick="this.parentNode.classList.toggle('on')">看答案</button>
+      <div class="a">不代表。不安全只表示「沒有任何順序可以保證全部做完」；如果執行緒剛好用幸運的順序請求資源，還是可能全部完成。不安全是死結的「超集」。</div></div>
+
+  </div>
+</details>
+
+<!-- ============ S5 ============ -->
+<details class="sec" id="s5">
+  <summary><span class="sno">05</span><h2>請求三關：能不能借，一次判完</h2>
+    <span class="en">The resource-request algorithm: three gates</span></summary>
+  <div class="secBody">
+
+    <div class="enline">
+      <div class="en">"If Request_i ≤ Need_i go to step 2; otherwise raise an error, since the thread has exceeded its maximum claim. If Request_i ≤ Available go to step 3; otherwise Ti must wait. Pretend to allocate… If safe, the resources are allocated; if unsafe, Ti must wait and the old state is restored."</div>
+      <div class="zh">三關依序過：①不能超過它宣告的 Need（超過就是程式說謊）②不能超過目前 Available（真的沒有）③先假裝借出去，重跑一次安全檢查（借了會變危險）。三關全過才真的借。</div>
+      <span class="src">簡報 ch8 · s28</span>
+    </div>
+
+    <figure>
+      <svg viewBox="0 0 900 300" role="img" aria-label="請求三關：不超過 Need、不超過 Available、試分配後仍安全">
+        <defs><marker id="ar3" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+          <path d="M0,0 L7,3 L0,6 z" fill="#8a8f94"/></marker></defs>
+        <g font-family="Segoe UI,system-ui" font-size="13">
+          <rect x="20" y="96" width="120" height="52" rx="8" fill="#eef3f9" stroke="#cfdbe9"/>
+          <text x="42" y="119" fill="#1e3a5f" font-weight="700">Request</text>
+          <text x="36" y="138" fill="#6b6b70" font-size="11">來自 Ti 的向量</text>
+
+          <g>
+            <rect x="170" y="86" width="196" height="72" rx="10" fill="#fff" stroke="#e3e0d8" stroke-width="1.4"/>
+            <text x="188" y="110" fill="#1d1d1f" font-weight="700">Gate 1 · Need</text>
+            <text x="188" y="130" fill="#6b6b70" font-size="12">Request ≤ Need_i ?</text>
+            <text x="188" y="148" fill="#b23b3b" font-size="11">否：超過最大宣告，報錯</text>
+          </g>
+          <line x1="142" y1="122" x2="164" y2="122" stroke="#8a8f94" stroke-width="1.4" marker-end="url(#ar3)"/>
+          <line x1="366" y1="122" x2="396" y2="122" stroke="#8a8f94" stroke-width="1.4" marker-end="url(#ar3)"/>
+
+          <g>
+            <rect x="400" y="86" width="196" height="72" rx="10" fill="#fff" stroke="#e3e0d8" stroke-width="1.4"/>
+            <text x="418" y="110" fill="#1d1d1f" font-weight="700">Gate 2 · Available</text>
+            <text x="418" y="130" fill="#6b6b70" font-size="12">Request ≤ Available ?</text>
+            <text x="418" y="148" fill="#b23b3b" font-size="11">否：資源不夠，等</text>
+          </g>
+          <line x1="596" y1="122" x2="626" y2="122" stroke="#8a8f94" stroke-width="1.4" marker-end="url(#ar3)"/>
+
+          <g>
+            <rect x="630" y="80" width="230" height="84" rx="10" fill="#fdf7e6" stroke="#e6d3a3" stroke-width="1.8"/>
+            <text x="648" y="104" fill="#7a5a13" font-weight="700">Gate 3 · Safety</text>
+            <text x="648" y="124" fill="#7a5a13" font-size="12">試分配 → 重跑安全檢查</text>
+            <text x="648" y="146" fill="#7a5a13" font-size="11.5">安全才給；不安全就還原狀態</text>
+          </g>
+
+          <text x="20" y="40" fill="#6b6b70" font-size="11.5" font-family="monospace">ORDER MATTERS</text>
+          <text x="20" y="62" fill="#1d1d1f" font-size="13">先比 Need 再比 Available：第一關是「合不合法」，第二關是「有沒有貨」，第三關是「借了會不會出事」。</text>
+
+          <rect x="20" y="196" width="840" height="80" rx="10" fill="#fbfaf7" stroke="#e3e0d8"/>
+          <text x="38" y="220" fill="#6b6b70" font-size="11.5" font-family="monospace">試分配的三行</text>
+          <text x="38" y="244" fill="#1d1d1f" font-size="13" font-family="monospace">Available = Available − Request　　Allocationᵢ = Allocationᵢ + Request　　Needᵢ = Needᵢ − Request</text>
+          <text x="38" y="266" fill="#6b6b70" font-size="12">只要第三關失敗，這三行要全部還原——不是「先借再要回來」，是「從來沒借過」。</text>
+        </g>
+      </svg>
+      <figcaption>圖 5：三關的順序與每關的失敗原因。考卷要逐關寫。</figcaption>
+    </figure>
+
+    <div class="terms">
+      <div class="term"><b>Request vector</b><span class="zh">請求向量</span>
+        <p>某個執行緒這次想再要多少資源，通常寫成 Request_i = (a, b, c)。</p>
+        <p class="tag2"><i>比喻</i>客戶這次走進櫃檯說「我要再領 2 萬」的那個 2 萬。</p>
+        <p class="tag2"><i>誤解</i>Request 不是它總共要多少；是「這一次」的增量。</p>
+        <p class="tag2"><i>考卷</i>"Thread T1 requests (1, 0, 2)."</p></div>
+      <div class="term"><b>Trial allocation</b><span class="zh">試分配</span>
+        <p>先假裝借出去：Available 減掉 Request、Allocation 加上 Request、Need 減掉 Request，然後重跑安全檢查。</p>
+        <p class="tag2"><i>比喻</i>銀行在紙上算「如果現在借他，還排得出付款順序嗎」，算完不滿意就整張紙撕掉。</p>
+        <p class="tag2"><i>誤解</i>試分配失敗要「全部還原」，不是真的借了再收回。</p>
+        <p class="tag2"><i>考卷</i>"Pretend to allocate the request and rerun the safety algorithm."</p></div>
+      <div class="term"><b>Wait vs. grant</b><span class="zh">等待與核准</span>
+        <p>三關全過 → grant（核准）；任一關失敗 → wait（等待），系統狀態保持不變。</p>
+        <p class="tag2"><i>誤解</i>「等」不是拒絕；等資源回來後，同一個請求可以再送。</p>
+        <p class="tag2"><i>考卷</i>"Ti must wait, and the old resource-allocation state is restored."</p></div>
+    </div>
+
+    <h3>課本例：T1 要 (1,0,2)</h3>
+    <ol class="steps">
+      <li><b>Gate 1：</b>(1,0,2) ≤ Need<sub>T1</sub> = (1,2,2)？　1≤1、0≤2、2≤2 → <b>通過</b>。</li>
+      <li><b>Gate 2：</b>(1,0,2) ≤ Available = (3,3,2)？　1≤3、0≤3、2≤2 → <b>通過</b>。</li>
+      <li><b>試分配：</b>Available 變 (2,3,0)；Allocation<sub>T1</sub> 變 (3,0,2)；Need<sub>T1</sub> 變 (0,2,0)。</li>
+      <li><b>重跑安全檢查：</b>Work (2,3,0) → T1 完成 → (5,3,2) → T3 → (7,4,3) → T4 → (7,4,5) → T0 → (7,5,5) → T2。序列 &lt;T1,T3,T4,T0,T2&gt;，<b>安全</b>。</li>
+      <li><b>結論：</b>三關全過，核准。</li>
+    </ol>
+
+    <h3>反例：HW5 8.28(b)，T4 要 (2,2,2,4)</h3>
+    <ol class="steps">
+      <li><b>Gate 1：</b>(2,2,2,4) ≤ Need<sub>T4</sub> = (3,4,5,4)？ → 通過。</li>
+      <li><b>Gate 2：</b>(2,2,2,4) ≤ Available = (2,2,2,4)？ → 剛好通過。</li>
+      <li><b>試分配：</b>Available 變 (0,0,0,0)，Need<sub>T4</sub> 變 (1,2,3,0)。</li>
+      <li><b>重跑安全檢查：</b>Work 全 0，沒有任何一個 Need ≤ 0（T4 自己還要 1 個 A）。<b>不安全</b>。</li>
+      <li><b>結論：</b>第三關失敗，拒絕申請，狀態還原。</li>
+    </ol>
+
+    <div class="note"><b>閱卷重點：</b>三關要寫成三行，第三關要寫出「試分配後的 Available 與 Need」，並指出是哪一個執行緒、哪一個資源讓掃描停住。</div>
+
+    <div class="qa"><div class="q"><b>課本追問：</b>在上面的狀態下，T4 請求 (3,3,0)，可以給嗎？</div>
+      <button onclick="this.parentNode.classList.toggle('on')">看答案</button>
+      <div class="a">不行。Gate 1 通過（(3,3,0) ≤ Need<sub>T4</sub>=(4,3,1)），但 Gate 2 失敗：Available 是 (2,3,0)，A 只有 2 個，請求要 3 個。答案寫「Request ≤ Available is false, so T4 must wait」。</div></div>
+
+  </div>
+</details>
+
+<!-- ============ S6 ============ -->
+<details class="sec" id="s6">
+  <summary><span class="sno">06</span><h2>作業四題：8.3、8.9、8.27、8.28</h2>
+    <span class="en">HW5 walkthrough, question by question</span></summary>
+  <div class="secBody">
+
+    <p class="zh">四題都是同一個動作：算 Need → 從 Available 開始掃 → 找安全序列（或指出卡住原因）→ 請求題再加三關。點開看每題的資料與逐步。</p>
+
+    <details class="sub"><summary>8.3　Need 表、安全序列、T1 請求 (0,4,2,0)</summary>
+      <div class="in">
+        <div class="tblWrap"><table>
+          <thead><tr><th class="l">Thread</th><th colspan="4">Allocation</th><th colspan="4">Max</th><th colspan="4">Need</th></tr>
+          <tr><th class="l"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>A</th><th>B</th><th>C</th><th>D</th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
+          <tbody>
+            <tr><td class="l">T0</td><td>0</td><td>0</td><td>1</td><td>2</td><td>0</td><td>0</td><td>1</td><td>2</td><td class="hi">0</td><td class="hi">0</td><td class="hi">0</td><td class="hi">0</td></tr>
+            <tr><td class="l">T1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>7</td><td>5</td><td>0</td><td class="hi">0</td><td class="hi">7</td><td class="hi">5</td><td class="hi">0</td></tr>
+            <tr><td class="l">T2</td><td>1</td><td>3</td><td>5</td><td>4</td><td>2</td><td>3</td><td>5</td><td>6</td><td class="hi">1</td><td class="hi">0</td><td class="hi">0</td><td class="hi">2</td></tr>
+            <tr><td class="l">T3</td><td>0</td><td>6</td><td>3</td><td>2</td><td>0</td><td>6</td><td>5</td><td>2</td><td class="hi">0</td><td class="hi">0</td><td class="hi">2</td><td class="hi">0</td></tr>
+            <tr><td class="l">T4</td><td>0</td><td>0</td><td>1</td><td>4</td><td>0</td><td>6</td><td>5</td><td>6</td><td class="hi">0</td><td class="hi">6</td><td class="hi">4</td><td class="hi">2</td></tr>
+          </tbody>
+        </table></div>
+        <p class="tcap">Available = (1,5,2,0)。</p>
+        <ol class="steps">
+          <li>T0 的 Need 是 (0,0,0,0)，直接完成，Work 變 (1,5,3,2)。</li>
+          <li>T2 的 Need (1,0,0,2) ≤ (1,5,3,2)，完成，Work 變 (2,8,8,6)。</li>
+          <li>T1、T3、T4 在這個 Work 下全部合格，依序完成。</li>
+          <li><b>安全序列：T0, T2, T1, T3, T4</b>，狀態安全。</li>
+        </ol>
+        <p style="font-size:13.5px;color:var(--ink2)"><b>(c) T1 請求 (0,4,2,0)：</b>(0,4,2,0) ≤ Need<sub>T1</sub>=(0,7,5,0) 且 ≤ Available=(1,5,2,0)，兩關通過。試分配後 Need<sub>T1</sub> 變 (0,3,3,0)、Available 變 (1,1,0,0)；重跑安全檢查仍有 &lt;T0,T2,T1,T3,T4&gt;，<b>可以核准</b>。</p>
+      </div>
+    </details>
+
+    <details class="sub"><summary>8.9　兩個 Available，一個安全一個不安全</summary>
+      <div class="in">
+        <div class="tblWrap"><table>
+          <thead><tr><th class="l">Thread</th><th colspan="4">Allocation</th><th colspan="4">Max</th><th colspan="4">Need</th></tr>
+          <tr><th class="l"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>A</th><th>B</th><th>C</th><th>D</th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
+          <tbody>
+            <tr><td class="l">T0</td><td>3</td><td>0</td><td>1</td><td>4</td><td>5</td><td>1</td><td>1</td><td>7</td><td class="hi">2</td><td class="hi">1</td><td class="hi">0</td><td class="hi">3</td></tr>
+            <tr><td class="l">T1</td><td>2</td><td>2</td><td>1</td><td>0</td><td>3</td><td>2</td><td>1</td><td>1</td><td class="hi">1</td><td class="hi">0</td><td class="hi">0</td><td class="hi">1</td></tr>
+            <tr><td class="l">T2</td><td>3</td><td>1</td><td>2</td><td>1</td><td>3</td><td>3</td><td>2</td><td>1</td><td class="hi">0</td><td class="hi">2</td><td class="hi">0</td><td class="hi">0</td></tr>
+            <tr><td class="l">T3</td><td>0</td><td>5</td><td>1</td><td>0</td><td>4</td><td>6</td><td>1</td><td>2</td><td class="hi">4</td><td class="hi">1</td><td class="hi">0</td><td class="hi">2</td></tr>
+            <tr><td class="l">T4</td><td>4</td><td>2</td><td>1</td><td>2</td><td>6</td><td>3</td><td>2</td><td>5</td><td class="hi">2</td><td class="hi">1</td><td class="hi">1</td><td class="hi">3</td></tr>
+          </tbody>
+        </table></div>
+        <p><b>(a) Available = (0,3,0,1)：不安全。</b>只有 T2 能跑（Need (0,2,0,0)）→ Work (3,4,2,2)；接著只有 T1 → (5,6,3,2)；只有 T3 → (5,11,4,2)。此時 T0 還要 D=3、T4 還要 D=3，但 D 只剩 2，全部卡住。</p>
+        <p><b>(b) Available = (1,0,0,2)：安全。</b>T1 → (3,2,1,2)；T2 → (6,3,3,3)；T0 → (9,3,4,7)；T3 → (9,8,5,7)；T4。序列 <b>T1, T2, T0, T3, T4</b>。</p>
+      </div>
+    </details>
+
+    <details class="sub"><summary>8.27　四組 Available，三組安全一組不安全</summary>
+      <div class="in">
+        <div class="tblWrap"><table>
+          <thead><tr><th class="l">Thread</th><th colspan="4">Allocation</th><th colspan="4">Max</th><th colspan="4">Need</th></tr>
+          <tr><th class="l"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>A</th><th>B</th><th>C</th><th>D</th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
+          <tbody>
+            <tr><td class="l">T0</td><td>1</td><td>2</td><td>0</td><td>2</td><td>4</td><td>3</td><td>1</td><td>6</td><td class="hi">3</td><td class="hi">1</td><td class="hi">1</td><td class="hi">4</td></tr>
+            <tr><td class="l">T1</td><td>0</td><td>1</td><td>1</td><td>2</td><td>2</td><td>4</td><td>2</td><td>4</td><td class="hi">2</td><td class="hi">3</td><td class="hi">1</td><td class="hi">2</td></tr>
+            <tr><td class="l">T2</td><td>1</td><td>2</td><td>4</td><td>0</td><td>3</td><td>6</td><td>5</td><td>1</td><td class="hi">2</td><td class="hi">4</td><td class="hi">1</td><td class="hi">1</td></tr>
+            <tr><td class="l">T3</td><td>1</td><td>2</td><td>0</td><td>1</td><td>2</td><td>6</td><td>2</td><td>3</td><td class="hi">1</td><td class="hi">4</td><td class="hi">2</td><td class="hi">2</td></tr>
+            <tr><td class="l">T4</td><td>1</td><td>0</td><td>0</td><td>1</td><td>3</td><td>1</td><td>1</td><td>2</td><td class="hi">2</td><td class="hi">1</td><td class="hi">1</td><td class="hi">1</td></tr>
+          </tbody>
+        </table></div>
+        <ol class="steps">
+          <li><b>(a) Available (2,2,2,3)：安全。</b>T4 → T0 → T1 → T2 → T3。</li>
+          <li><b>(b) Available (4,4,1,1)：安全。</b>T2 → T4 → T1 → T0 → T3。</li>
+          <li><b>(c) Available (3,0,1,4)：不安全。</b>B = 0，所有 Need 的 B 都 ≥ 1，一個都跑不了。</li>
+          <li><b>(d) Available (1,5,2,2)：安全。</b>T3 → T1 → T2 → T0 → T4。</li>
+        </ol>
+      </div>
+    </details>
+
+    <details class="sub"><summary>8.28　安全序列＋三個請求判斷</summary>
+      <div class="in">
+        <div class="tblWrap"><table>
+          <thead><tr><th class="l">Thread</th><th colspan="4">Allocation</th><th colspan="4">Max</th><th colspan="4">Need</th></tr>
+          <tr><th class="l"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>A</th><th>B</th><th>C</th><th>D</th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
+          <tbody>
+            <tr><td class="l">T0</td><td>3</td><td>1</td><td>4</td><td>1</td><td>6</td><td>4</td><td>7</td><td>3</td><td class="hi">3</td><td class="hi">3</td><td class="hi">3</td><td class="hi">2</td></tr>
+            <tr><td class="l">T1</td><td>2</td><td>1</td><td>0</td><td>2</td><td>4</td><td>2</td><td>3</td><td>2</td><td class="hi">2</td><td class="hi">1</td><td class="hi">3</td><td class="hi">0</td></tr>
+            <tr><td class="l">T2</td><td>2</td><td>4</td><td>1</td><td>3</td><td>2</td><td>5</td><td>3</td><td>3</td><td class="hi">0</td><td class="hi">1</td><td class="hi">2</td><td class="hi">0</td></tr>
+            <tr><td class="l">T3</td><td>4</td><td>1</td><td>1</td><td>0</td><td>6</td><td>3</td><td>3</td><td>2</td><td class="hi">2</td><td class="hi">2</td><td class="hi">2</td><td class="hi">2</td></tr>
+            <tr><td class="l">T4</td><td>2</td><td>2</td><td>2</td><td>1</td><td>5</td><td>6</td><td>7</td><td>5</td><td class="hi">3</td><td class="hi">4</td><td class="hi">5</td><td class="hi">4</td></tr>
+          </tbody>
+        </table></div>
+        <p class="tcap">Available = (2,2,2,4)。</p>
+        <ol class="steps">
+          <li><b>(a)</b> T2 → Work (4,6,3,7)；T0 → (7,7,7,8)；T1 → (9,8,7,10)；T3 → (13,9,8,10)；T4。序列 <b>T2, T0, T1, T3, T4</b>，安全。</li>
+          <li><b>(b)</b> T4 要 (2,2,2,4)：兩關通過，但試分配後 Available = (0,0,0,0)，<b>不安全 → 拒絕</b>。</li>
+          <li><b>(c)</b> T2 要 (0,1,1,0)：試分配後 Available (2,1,1,4)，T2 完成 → (4,6,3,7)，再 T3 → T0 → T1 → T4，<b>安全 → 核准</b>。</li>
+          <li><b>(d)</b> T3 要 (2,2,1,2)：試分配後 Available (0,0,1,2)，T3 完成 → (6,3,3,4)，再 T2 → T0 → T1 → T4，<b>安全 → 核准</b>。</li>
+        </ol>
+        <div class="note"><b>同一題三種結果：</b>(b) 拒絕、(c)(d) 核准。差別只在「試分配後 Work 還能不能讓人跑」。所以第三關不能跳過，也不能憑感覺。</div>
+      </div>
+    </details>
+
+  </div>
+</details>
+
+<!-- ============ S7 ============ -->
+<details class="sec" id="s7">
+  <summary><span class="sno">07</span><h2>逐步模擬器：自己按、自己看</h2>
+    <span class="en">Step through the algorithm yourself</span></summary>
+  <div class="secBody">
+
+    <p class="zh">下面預設載入課本例。你可以改任一個數字，按「下一步」看演算法怎麼挑人；也可以直接點表格裡某一列，測試「先選它會怎樣」。所有結果都是即時算的，沒有藏答案。</p>
+
+    <div class="sim">
+      <div class="panel">
+        <h4>輸入</h4>
+        <div class="row" style="margin-bottom:6px">
+          <button class="btn ghost" data-preset="textbook">課本例</button>
+          <button class="btn ghost" data-preset="hw83">8.3</button>
+          <button class="btn ghost" data-preset="hw827">8.27(c) 不安全</button>
+          <button class="btn ghost" data-preset="hw828">8.28</button>
+        </div>
+        <label class="f">Available（空白分隔）</label>
+        <input type="text" id="simAvail" value="3 3 2">
+        <label class="f">Allocation（每列一個執行緒，T0 起）</label>
+        <textarea id="simAlloc">0 1 0
+2 0 0
+3 0 2
+2 1 1
+0 0 2</textarea>
+        <label class="f">Max</label>
+        <textarea id="simMax">7 5 3
+3 2 2
+9 0 2
+2 2 2
+4 3 3</textarea>
+        <div class="row" style="margin-top:10px">
+          <button class="btn pri" id="simNext">下一步</button>
+          <button class="btn" id="simAuto">直接跑完</button>
+          <button class="btn" id="simReset">重設</button>
+        </div>
+        <div id="simErr" style="color:var(--red);font-size:12.5px;margin-top:8px"></div>
+      </div>
+
+      <div class="panel">
+        <h4>狀態</h4>
+        <div class="workbox" id="simWork"></div>
+        <div class="tblWrap" id="simTbl"></div>
+        <div class="log" id="simLog"></div>
+      </div>
+    </div>
+
+    <h3>請求檢查 <span>把某個執行緒的請求丟進三關</span></h3>
+    <div class="panel">
+      <div class="row">
+        <label class="f" style="margin:0">執行緒</label>
+        <select id="reqT" style="border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--paper)"></select>
+        <label class="f" style="margin:0 0 0 8px">Request</label>
+        <input type="text" id="reqV" value="1 0 2" style="width:180px">
+        <button class="btn" id="reqRun">檢查三關</button>
+      </div>
+      <div class="reqout" id="reqOut">按「檢查三關」，會逐關顯示通過或失敗，最後給核准／等待的結論。</div>
+    </div>
+
+  </div>
+</details>
+
+<!-- ============ S8 ============ -->
+<details class="sec" id="s8">
+  <summary><span class="sno">08</span><h2>考前 60 秒：公式、答題骨架、五個坑</h2>
+    <span class="en">The one-minute version</span></summary>
+  <div class="secBody">
+
+    <div class="cheat">
+      <div class="c"><h4>NEED</h4><p><code>Need = Max − Allocation</code><br>每格同列同欄相減；出現負數就是抄錯。</p></div>
+      <div class="c"><h4>WORK 起點</h4><p><code>Work = Available</code><br>不是 Max，也不是總量。</p></div>
+      <div class="c"><h4>選人條件</h4><p><code>Finish[i]=false && Need_i ≤ Work</code><br>每個資源欄位都要 ≤，不是比總和。</p></div>
+      <div class="c"><h4>完成一步</h4><p><code>Work += Allocation_i</code><br>加 Allocation，不是 Need。</p></div>
+      <div class="c"><h4>安全判定</h4><p>全部 <code>Finish[i]=true</code> → safe；<br>掃不到人 → unsafe。</p></div>
+      <div class="c"><h4>請求三關</h4><p>① Request ≤ Need<br>② Request ≤ Available<br>③ 試分配後仍安全</p></div>
+      <div class="c"><h4>答題骨架（英文）</h4><p>Compute Need = Max − Allocation.<br>Set Work = Available.<br>Repeat: pick i with Need_i ≤ Work; Work += Allocation_i.<br>One safe sequence is …<br>The request is (not) granted because …</p></div>
+      <div class="c"><h4>五個坑</h4><p>① Work 加錯成 Need<br>② Need 方向減反<br>③ 只寫 unsafe 不寫原因<br>④ 請求題漏第三關<br>⑤ 以為不安全＝已死結</p></div>
+    </div>
+
+    <div class="enline" style="margin-top:18px">
+      <div class="en">"If the state is safe, the resources are allocated to Ti. If unsafe, Ti must wait, and the old resource-allocation state is restored."</div>
+      <div class="zh">這句話就是整章結論：安全就借，不安全就等，狀態還原。考卷最後一段結論句可以照抄這個句型。</div>
+      <span class="src">簡報 ch8 · s28</span>
+    </div>
+
+  </div>
+</details>
+
+<!-- ============ S9 ============ -->
+<details class="sec" id="s9">
+  <summary><span class="sno">09</span><h2>附錄：名詞總表（保母級）</h2>
+    <span class="en">Every term, one table</span></summary>
+  <div class="secBody">
+
+    <p class="zh">全部名詞排成一張表：英文、中文、白話、考卷上長什麼樣。考前掃這一張就夠。</p>
+
+    <div class="tblWrap"><table>
+      <thead><tr><th class="l" style="min-width:190px">English</th><th class="l">中文</th><th class="l" style="min-width:300px">白話（怎麼記）</th><th class="l" style="min-width:280px">考卷上的樣子</th></tr></thead>
+      <tbody>
+        <tr><td class="l"><b>Deadlock</b></td><td class="l">死結</td><td class="l">互相等，圈起來，誰都不動。</td><td class="l">"The system is in deadlock."</td></tr>
+        <tr><td class="l"><b>Deadlock avoidance</b></td><td class="l">死結避免</td><td class="l">每次分配前先算，危險就別給。</td><td class="l">"using the banker's algorithm"</td></tr>
+        <tr><td class="l"><b>Safe state</b></td><td class="l">安全狀態</td><td class="l">排得出一條人人做完的順序。</td><td class="l">"Is the system in a safe state?"</td></tr>
+        <tr><td class="l"><b>Unsafe state</b></td><td class="l">不安全狀態</td><td class="l">掃描卡住，找不到人能跑。</td><td class="l">"Otherwise the state is unsafe."</td></tr>
+        <tr><td class="l"><b>Safe sequence</b></td><td class="l">安全序列</td><td class="l">證明安全的那個排隊順序。</td><td class="l">"One safe sequence is …"</td></tr>
+        <tr><td class="l"><b>Available</b></td><td class="l">目前可用量</td><td class="l">抽屜裡現在有的，向量。</td><td class="l">"Available = (3, 3, 2)"</td></tr>
+        <tr><td class="l"><b>Max</b></td><td class="l">最大需求</td><td class="l">事先宣告的最高額度，矩陣。</td><td class="l">"Max[i][j]"</td></tr>
+        <tr><td class="l"><b>Allocation</b></td><td class="l">已配置量</td><td class="l">現在手上握著的，矩陣。</td><td class="l">"Allocation[i][j]"</td></tr>
+        <tr><td class="l"><b>Need</b></td><td class="l">尚需量</td><td class="l">Max − Allocation，還能再要多少。</td><td class="l">"What is the content of the matrix Need?"</td></tr>
+        <tr><td class="l"><b>Work</b></td><td class="l">工作向量</td><td class="l">試算用的虛擬庫存，從 Available 起。</td><td class="l">"Set Work = Available"</td></tr>
+        <tr><td class="l"><b>Finish</b></td><td class="l">完成旗標</td><td class="l">點名表，證明做得完就打勾。</td><td class="l">"Finish[i] = true"</td></tr>
+        <tr><td class="l"><b>Resource request</b></td><td class="l">資源請求</td><td class="l">這次要的增量，不是總量。</td><td class="l">"Ti requests (1, 0, 2)"</td></tr>
+        <tr><td class="l"><b>Maximum claim</b></td><td class="l">最大宣告</td><td class="l">Request 不能超過的那條線。</td><td class="l">"has exceeded its maximum claim"</td></tr>
+        <tr><td class="l"><b>Mutual exclusion</b></td><td class="l">互斥</td><td class="l">一個資源一次只能一人用。</td><td class="l">條件一</td></tr>
+        <tr><td class="l"><b>Hold and wait</b></td><td class="l">持有並等待</td><td class="l">拿著一個還等另一個。</td><td class="l">條件二</td></tr>
+        <tr><td class="l"><b>No preemption</b></td><td class="l">不可搶佔</td><td class="l">不能硬搶，只能等它自己放。</td><td class="l">條件三</td></tr>
+        <tr><td class="l"><b>Circular wait</b></td><td class="l">循環等待</td><td class="l">等待關係繞成一圈。</td><td class="l">條件四</td></tr>
+      </tbody>
+    </table></div>
+    <p class="tcap">前 13 個是 Banker 的解題用詞；後 4 個是死結四條件，選擇題常考。</p>
+
+    <div class="cheat" style="margin-top:16px">
+      <div class="c"><h4>英文答題三句</h4><p>"Compute Need = Max − Allocation."<br>"Set Work = Available and repeatedly pick any thread with Need ≤ Work."<br>"One safe sequence is …, so the state is safe."</p></div>
+      <div class="c"><h4>請求答題三句</h4><p>"Request ≤ Need and Request ≤ Available."<br>"Pretending to allocate leaves Available = …"<br>"The state remains safe / becomes unsafe, so the request is granted / must wait."</p></div>
+    </div>
+
+  </div>
+</details>
+
+<footer>
+  <span>來源：作業系統 ch8 簡報 s16–34、課本 10 版 8.6、HW5 8.3／8.9／8.27／8.28</span>
+  <span>單檔離線 · 無外部資源</span>
+</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+/* ---------- 進度條 ---------- */
+var secs=[].slice.call(document.querySelectorAll("details.sec"));
+var pbar=document.getElementById("pbar");
+function updProg(){var o=secs.filter(function(d){return d.open}).length;pbar.style.width=(o/secs.length*100)+"%";}
+secs.forEach(function(d){d.addEventListener("toggle",updProg)});
+if(location.search.indexOf("allopen")>=0){secs.forEach(function(d){d.open=true})}
+updProg();
+
+/* ---------- 預設資料 ---------- */
+var PRESETS={
+  textbook:{avail:[3,3,2],alloc:[[0,1,0],[2,0,0],[3,0,2],[2,1,1],[0,0,2]],max:[[7,5,3],[3,2,2],[9,0,2],[2,2,2],[4,3,3]]},
+  hw83:{avail:[1,5,2,0],alloc:[[0,0,1,2],[1,0,0,0],[1,3,5,4],[0,6,3,2],[0,0,1,4]],max:[[0,0,1,2],[1,7,5,0],[2,3,5,6],[0,6,5,2],[0,6,5,6]]},
+  hw827:{avail:[3,0,1,4],alloc:[[1,2,0,2],[0,1,1,2],[1,2,4,0],[1,2,0,1],[1,0,0,1]],max:[[4,3,1,6],[2,4,2,4],[3,6,5,1],[2,6,2,3],[3,1,1,2]]},
+  hw828:{avail:[2,2,2,4],alloc:[[3,1,4,1],[2,1,0,2],[2,4,1,3],[4,1,1,0],[2,2,2,1]],max:[[6,4,7,3],[4,2,3,2],[2,5,3,3],[6,3,3,2],[5,6,7,5]]}
+};
+
+var S=null; // {avail,alloc,max,need,work,finish,seq,log,m}
+
+function parseVec(t){return t.trim().split(/[\s,]+/).filter(Boolean).map(Number);}
+function parseMat(t){
+  var rows=t.trim().split(/\n+/).map(function(l){return l.trim()}).filter(Boolean).map(function(l){return parseVec(l)});
+  return rows;
+}
+function eqVec(a,b){return a.every(function(v,i){return v===b[i]})}
+function leq(a,b){return a.every(function(v,i){return v<=b[i]})}
+function minus(a,b){return a.map(function(v,i){return v-b[i]})}
+function plus(a,b){return a.map(function(v,i){return v+b[i]})}
+function fmt(v){return "("+v.join(",")+")"}
+
+function loadFromInputs(silent){
+  var err=document.getElementById("simErr");err.textContent="";
+  var avail=parseVec(document.getElementById("simAvail").value);
+  var alloc=parseMat(document.getElementById("simAlloc").value);
+  var max=parseMat(document.getElementById("simMax").value);
+  if(!avail.length||!alloc.length||!max.length){err.textContent="請填 Available、Allocation、Max。";return false;}
+  var m=avail.length;
+  if(alloc.length!==max.length){err.textContent="Allocation 與 Max 的列數不同（執行緒數不一致）。";return false;}
+  for(var i=0;i<alloc.length;i++){
+    if(alloc[i].length!==m||max[i].length!==m){err.textContent="第 "+i+" 列的欄數與 Available 不符。";return false;}
+    for(var j=0;j<m;j++){
+      if(alloc[i][j]>max[i][j]){err.textContent="T"+i+" 的 Allocation 大於 Max（第 "+(j+1)+" 欄），請檢查。";return false;}
+    }
+  }
+  var need=max.map(function(r,i){return minus(r,alloc[i])});
+  S={avail:avail,alloc:alloc,max:max,need:need,work:avail.slice(),finish:alloc.map(function(){return false}),
+     seq:[],log:[],m:m,n:alloc.length,cand:[]};
+  if(!silent)addLog("載入資料：Available "+fmt(avail)+"，"+alloc.length+" 個執行緒，"+m+" 種資源。");
+  render();
+  return true;
+}
+function addLog(html,cls){S.log.push({h:html,c:cls||""});}
+
+function candidates(){
+  var out=[];
+  for(var i=0;i<S.n;i++){
+    if(!S.finish[i]&&leq(S.need[i],S.work))out.push(i);
+  }
+  return out;
+}
+function step(chosen){
+  if(allDone())return false;
+  var cand=candidates();
+  if(!cand.length){
+    addLog("掃描結束：沒有任何未完成的執行緒滿足 <span class='m'>Need ≤ Work</span>。→ <span class='bad'>UNSAFE</span>","bad");
+    render();return false;
+  }
+  var i=(typeof chosen==="number")?chosen:cand[0];
+  if(!cand.includes(i)){addLog("T"+i+" 的 Need "+fmt(S.need[i])+" 大於 Work "+fmt(S.work)+"，現在不能選。","bad");render();return false;}
+  var before=S.work.slice();
+  S.finish[i]=true;S.seq.push(i);
+  S.work=plus(S.work,S.alloc[i]);
+  addLog("選 <b>T"+i+"</b>：Need "+fmt(S.need[i])+" ≤ Work "+fmt(before)+" ✓　Work + Alloc "+fmt(S.alloc[i])+" = <b>"+fmt(S.work)+"</b>","ok");
+  render();
+  return true;
+}
+function allDone(){return S.finish.every(Boolean)}
+
+function render(){
+  if(!S)return;
+  var wb=document.getElementById("simWork");
+  wb.innerHTML='<div class="wchip gold"><b>Work</b>'+fmt(S.work)+'</div>'+
+    '<div class="wchip"><b>已完成</b>'+(S.seq.length?S.seq.map(function(i){return "T"+i}).join(" → "):"—")+'</div>';
+  var cand=candidates();
+  var head='<thead><tr><th class="l" rowspan="2">Thread</th><th colspan="'+S.m+'">Max</th><th colspan="'+S.m+'">Allocation</th><th colspan="'+S.m+'">Need</th><th rowspan="2">Finish</th></tr><tr>';
+  for(var j=0;j<S.m;j++)head+='<th>'+String.fromCharCode(65+j)+'</th>';
+  for(var j5=0;j5<S.m;j5++)head+='<th>'+String.fromCharCode(65+j5)+'</th>';
+  for(var j6=0;j6<S.m;j6++)head+='<th>'+String.fromCharCode(65+j6)+'</th>';
+  head+='</tr></thead>';
+  var body="";
+  for(var i=0;i<S.n;i++){
+    var cls=S.finish[i]?"done":(cand.indexOf(i)>=0?"try":"");
+    body+='<tr class="'+cls+'" data-i="'+i+'"><td class="l">T'+i+'</td>';
+    for(var j2=0;j2<S.m;j2++)body+='<td>'+S.max[i][j2]+'</td>';
+    for(var j3=0;j3<S.m;j3++)body+='<td style="color:#6b6b70">'+S.alloc[i][j3]+'</td>';
+    for(var j4=0;j4<S.m;j4++)body+='<td class="hi">'+S.need[i][j4]+'</td>';
+    body+='<td>'+(S.finish[i]?'<span class="ok">✓</span>':'')+'</td></tr>';
+  }
+  document.getElementById("simTbl").innerHTML='<table>'+head+'<tbody>'+body+'</tbody></table>';
+  [].slice.call(document.querySelectorAll("#simTbl tr.try")).forEach(function(tr){
+    tr.addEventListener("click",function(){step(parseInt(tr.getAttribute("data-i"),10));});
+  });
+  var lg=document.getElementById("simLog");
+  lg.innerHTML=S.log.map(function(x){return '<div class="'+x.c+'">'+x.h+'</div>'}).join("");
+  lg.scrollTop=lg.scrollHeight;
+  // request thread select
+  var sel=document.getElementById("reqT");
+  if(sel.options.length!==S.n){
+    sel.innerHTML="";
+    for(var k=0;k<S.n;k++){var o=document.createElement("option");o.value=k;o.textContent="T"+k;sel.appendChild(o);}
+  }
+  // verdict line when done
+  if(allDone()){
+    addLogOnce("全部 Finish=true → <b>SAFE</b>，安全序列：<span class='m'>"+S.seq.map(function(i){return "T"+i}).join(" → ")+"</span>","ok");
+  }
+}
+var verdictOnce=false;
+function addLogOnce(h,c){
+  var last=S.log[S.log.length-1];
+  if(last&&last.h===h)return;
+  if(last&&last.h.indexOf("SAFE")>=0&&G_done())return;
+  S.log.push({h:h,c:c||""});
+  var lg=document.getElementById("simLog");
+  lg.innerHTML=S.log.map(function(x){return '<div class="'+x.c+'">'+x.h+'</div>'}).join("");
+  lg.scrollTop=lg.scrollHeight;
+}
+function G_done(){return S&&S.finish.every(Boolean)}
+
+/* ---------- buttons ---------- */
+document.getElementById("simNext").addEventListener("click",function(){
+  if(!S||allDone())return;
+  step();
+  if(allDone()){addLogOnce("全部 Finish=true → <b>SAFE</b>，安全序列：<span class='m'>"+S.seq.map(function(i){return "T"+i}).join(" → ")+"</span>","ok");}
+});
+document.getElementById("simAuto").addEventListener("click",function(){
+  if(!S)return;
+  var guard=0;
+  while(!allDone()&&guard++<50){if(!step())break;}
+  if(allDone()){addLogOnce("全部 Finish=true → <b>SAFE</b>，安全序列：<span class='m'>"+S.seq.map(function(i){return "T"+i}).join(" → ")+"</span>","ok");}
+});
+document.getElementById("simReset").addEventListener("click",function(){
+  loadFromInputs(true);
+});
+[].slice.call(document.querySelectorAll("[data-preset]")).forEach(function(b){
+  b.addEventListener("click",function(){
+    var p=PRESETS[b.getAttribute("data-preset")];
+    if(!p)return;
+    document.getElementById("simAvail").value=p.avail.join(" ");
+    document.getElementById("simAlloc").value=p.alloc.map(function(r){return r.join(" ")}).join("\n");
+    document.getElementById("simMax").value=p.max.map(function(r){return r.join(" ")}).join("\n");
+    loadFromInputs(false);
+  });
+});
+
+/* ---------- request check ---------- */
+document.getElementById("reqRun").addEventListener("click",function(){
+  var out=document.getElementById("reqOut");
+  if(!S){out.textContent="請先載入資料。";return;}
+  var i=parseInt(document.getElementById("reqT").value,10)||0;
+  var req=parseVec(document.getElementById("reqV").value);
+  if(req.length!==S.m){out.innerHTML="<span class='fail'>Request 要有 "+S.m+" 個數字。</span>";return;}
+  var need=S.need[i], avail=S.avail;
+  var g1=leq(req,need), g2=leq(req,avail);
+  var html="";
+  html+='<div class="gate '+(g1?"pass":"fail")+'">Gate 1　Request '+fmt(req)+' ≤ Need<sub>T'+i+'</sub> '+fmt(need)+' → '+(g1?"通過":"<b>失敗</b>：超過它宣告的最大需求")+'</div>';
+  html+='<div class="gate '+(g2?"pass":"fail")+'">Gate 2　Request ≤ Available '+fmt(avail)+' → '+(g2?"通過":"<b>失敗</b>：目前沒有那麼多")+'</div>';
+  if(!g1||!g2){
+    html+='<div class="verdict fail">結論：'+(g1?"Request 超過可用量，T"+i+" 必須等待。":"Request 超過 Need，視為錯誤請求。")+'</div>';
+    out.innerHTML=html;return;
+  }
+  // gate 3: trial
+  var tAvail=minus(avail,req);
+  var tAlloc=S.alloc.map(function(r,k){return k===i?plus(r,req):r.slice()});
+  var tNeed=S.need.map(function(r,k){return k===i?minus(r,req):r.slice()});
+  var work=tAvail.slice(), finish=tAlloc.map(function(){return false}), seq=[], guard=0, ok=false;
+  while(guard++<60){
+    var pick=-1;
+    for(var k=0;k<tAlloc.length;k++){if(!finish[k]&&leq(tNeed[k],work)){pick=k;break;}}
+    if(pick<0)break;
+    finish[pick]=true;seq.push(pick);work=plus(work,tAlloc[pick]);
+  }
+  ok=finish.every(Boolean);
+  html+='<div class="gate pass">Gate 3　試分配：Available → '+fmt(tAvail)+'，Need<sub>T'+i+'</sub> → '+fmt(tNeed[i])+'</div>';
+  if(ok){
+    html+='<div class="gate pass">重跑安全檢查：安全序列 <span style="font-family:var(--mono)">'+seq.map(function(k){return "T"+k}).join(" → ")+'</span></div>';
+    html+='<div class="verdict pass">結論：三關全過 → 可以立即核准（granted）。</div>';
+  }else{
+    html+='<div class="gate fail">重跑安全檢查：Work '+fmt(work)+'，沒有任何 Need ≤ Work，掃描停住。</div>';
+    html+='<div class="verdict fail">結論：第三關失敗 → 拒絕／等待，狀態還原（wait）。</div>';
+  }
+  out.innerHTML=html;
+});
+
+/* ---------- pure algorithm (also used by self-test) ---------- */
+function runSafety(avail,alloc,max){
+  var need=max.map(function(r,i){return minus(r,alloc[i])});
+  var work=avail.slice(),finish=alloc.map(function(){return false}),seq=[],g=0;
+  while(g++<100){
+    var pick=-1;
+    for(var i=0;i<alloc.length;i++){if(!finish[i]&&leq(need[i],work)){pick=i;break;}}
+    if(pick<0)break;
+    finish[pick]=true;seq.push(pick);work=plus(work,alloc[pick]);
+  }
+  return {seq:seq,safe:finish.every(Boolean),need:need};
+}
+function runRequest(p,ti,req){
+  var need=maxNeed(p).need,avail=p.avail;
+  var g1=leq(req,need[ti]),g2=leq(req,avail);
+  if(!g1||!g2)return {g1:g1,g2:g2,safe:false,granted:false};
+  var tA=minus(avail,req);
+  var tAl=p.alloc.map(function(r,k){return k===ti?plus(r,req):r.slice()});
+  var tM=p.max.map(function(r){return r.slice()});
+  var r=runSafety(tA,tAl,tM);
+  return {g1:true,g2:true,safe:r.safe,granted:r.safe,seq:r.seq};
+}
+function maxNeed(p){return {need:p.max.map(function(r,i){return minus(r,p.alloc[i])})}}
+if(location.search.indexOf("selftest")>=0){
+  var st={};
+  ["textbook","hw83","hw827","hw828"].forEach(function(k){
+    var p=PRESETS[k],r=runSafety(p.avail,p.alloc,p.max);
+    st[k]=r.seq.map(function(i){return "T"+i}).join(",")+(r.safe?"|safe":"|unsafe");
+  });
+  st.req_textbook_T1=JSON.stringify(runRequest(PRESETS.textbook,1,[1,0,2]));
+  st.req_hw83_T1=JSON.stringify(runRequest(PRESETS.hw83,1,[0,4,2,0]));
+  st.req_hw828_T4=JSON.stringify(runRequest(PRESETS.hw828,4,[2,2,2,4]));
+  st.req_hw828_T2=JSON.stringify(runRequest(PRESETS.hw828,2,[0,1,1,0]));
+  st.req_hw828_T3=JSON.stringify(runRequest(PRESETS.hw828,3,[2,2,1,2]));
+  st.__w=document.documentElement.scrollWidth+"x"+document.documentElement.clientWidth;
+  var wide=[];
+  [].forEach.call(document.querySelectorAll("*"),function(el){
+    var r=el.getBoundingClientRect();
+    if(r.right>document.documentElement.clientWidth+1&&r.width>0){
+      wide.push(el.tagName+"."+(el.className||"")+"@"+Math.round(r.right));
+    }
+  });
+  st.__wide=wide.slice(0,12).join(" | ");
+  document.documentElement.setAttribute("data-selftest",JSON.stringify(st));
+}
+
+/* ---------- init ---------- */
+loadFromInputs(true);
+S.log=[];
+addLog("已載入課本例：Available (3,3,2)。按「下一步」開始，或直接點表格黃底的那一列自己挑人。");
+render();
+})();
+</script>
+</body>
+</html>
