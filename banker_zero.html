@@ -30,6 +30,8 @@ header{position:sticky;top:0;z-index:30;background:#fffdf8ee;backdrop-filter:blu
   border-radius:8px;padding:4px 9px;transition:background .12s,border-color .12s}
 .toc a:hover{background:#f2f0ea}
 .toc a b{font-family:var(--mono);font-weight:600;color:var(--gold);margin-right:4px;font-size:11px}
+.back{font-size:12.5px;text-decoration:none;color:var(--ink2);border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 11px;white-space:nowrap}
+.back:hover{border-color:#dcc48a;color:#a8842a}
 .pbar{height:3px;background:#eee9dd}
 .pbar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#d8c48d,var(--gold));transition:width .2s}
 
@@ -190,11 +192,91 @@ tr.done{opacity:.55}
 }
 footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mute);
   display:flex;gap:14px;flex-wrap:wrap}
+/* ===== S10 考場九層（由複習站手把手深入卡整併） ===== */
+#s10 .bi{display:block}
+#s10 .bi .ben{display:block;font-family:Georgia,"Noto Serif TC",serif;font-size:14px;line-height:1.75;color:#33333a}
+#s10 .bi .bzh{display:block;font-size:13.5px;line-height:1.8;color:var(--ink2);margin-top:2px}
+#s10 .hP{font-family:Georgia,"Noto Serif TC","Songti TC",serif;font-size:15px;line-height:1.95;color:var(--ink2);margin:8px 0}
+#s10 .hSmall{font-size:12.5px;color:var(--mute);line-height:1.75}
+#s10 .hTop{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:7px}
+#s10 .kBd{font-size:10.5px;letter-spacing:.16em;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:2px 9px;background:#fff}
+#s10 .bg{display:inline-flex;align-items:center;font-size:11px;line-height:1;padding:4px 9px;border-radius:5px;border:1px solid transparent;white-space:nowrap}
+#s10 .bg.p0{background:#a8842a;color:#fff;border-color:#a8842a}
+#s10 .bg.star{background:#fff;color:#9b4b4b;border-color:#e7cccc}
+#s10 .bg.mute{background:#fff;color:var(--mute);border-color:var(--line)}
+#s10 .bg.hw{background:#eef6ef;color:#3c7a52;border-color:#cfe4d4}
+#s10 .bg.sc{background:#f5f1e6;color:#8a6d2f;border-color:#e4dcc4}
+#s10 .bg.limit{background:#fbf3ea;color:#a2662a;border-color:#eed9c2}
+#s10 .hMeta{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 0;font-size:12px;color:var(--mute)}
+#s10 .hMeta b{color:var(--ink2);font-weight:600}
+#s10 .hTOC{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 4px}
+#s10 .hTOC a{font-size:12px;color:var(--ink2);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 11px;background:#fff;transition:border-color .12s,color .12s}
+#s10 .hTOC a:hover{border-color:#dcc48a;color:#a8842a}
+#s10 .hLayer{border-top:1px dashed var(--line);padding:12px 0 2px;margin-top:14px}
+#s10 .hLayer:first-of-type{border-top:0;margin-top:4px}
+#s10 .hLayer>summary{cursor:pointer;list-style:none;font-size:14.5px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:2px 0}
+#s10 .hLayer>summary::-webkit-details-marker{display:none}
+#s10 .hLayer>summary::before{content:"+";font-family:var(--mono);font-size:14px;color:#a8842a;width:14px;flex:0 0 14px;display:inline-block}
+#s10 .hLayer[open]>summary::before{content:"−"}
+#s10 .hLayer>summary:hover{color:#a8842a}
+#s10 .hLayer summary .tag{margin-left:auto;font-size:11px;color:var(--mute);font-weight:400;letter-spacing:.03em}
+#s10 .hLayB{padding-top:6px}
+#s10 .hSub{font-size:13.5px;margin:18px 0 6px;font-weight:600;color:var(--ink);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#s10 .hTerm{border:1px solid #e7dcbe;border-left:3px solid #a8842a;border-radius:0 8px 8px 0;background:#fffdf6;padding:9px 13px;margin:9px 0}
+#s10 .hTerm .th{display:flex;gap:9px;align-items:baseline;flex-wrap:wrap}
+#s10 .hTerm .th b{font-family:Georgia,serif;font-size:14.5px;color:var(--ink)}
+#s10 .hTerm .th span{font-size:12px;color:var(--mute)}
+#s10 .hTerm p{margin:5px 0 0;font-size:13px;line-height:1.75;color:var(--ink2)}
+#s10 .hTerm p.role{background:#fff;border:1px dashed #e7dcbe;border-radius:6px;padding:6px 9px;margin-top:7px;font-size:12.5px}
+#s10 .hVocab{border-top:1px dotted var(--line);margin:14px 0 0;padding-top:7px}
+#s10 .hVocab>summary{cursor:pointer;font-size:12px;color:var(--mute);list-style:none;padding:2px 0}
+#s10 .hVocab>summary::-webkit-details-marker{display:none}
+#s10 .hVocab>summary::before{content:"▸ ";color:#a8842a}
+#s10 .hVocab[open]>summary::before{content:"▾ "}
+#s10 .hVocab[open]>summary{color:var(--ink2)}
+#s10 .hTw{overflow-x:auto;margin:10px 0;border-radius:6px;max-width:760px}
+#s10 .hTw table{border-collapse:collapse;width:max-content;max-width:100%;font-size:13px;background:#fff}
+#s10 .hTw th,#s10 .hTw td{border:1px solid #efeadc;padding:5px 11px;text-align:center;white-space:nowrap;min-width:42px}
+#s10 .hTw th{background:#f4f0e3;font-weight:600;font-size:12px;color:var(--ink2)}
+#s10 .hTw tbody tr:nth-child(even) td{background:#fbfaf4}
+#s10 .hTw.wrap table{width:100%}
+#s10 .hTw.wrap th,#s10 .hTw.wrap td{white-space:normal;text-align:left}
+#s10 .hTw .l{text-align:left}
+#s10 .hFill{background:#fff8e2!important;border:1.5px dashed #dcc48a!important;color:#a8842a;position:relative}
+#s10 .hFill::after{content:"填";font-size:9px;color:#dcc48a;position:absolute;top:1px;right:3px}
+#s10 .hPaper{border:1px solid #ddd6c3;border-radius:6px;background:#fffdf6;padding:12px 14px;margin:12px 0}
+#s10 .hPaper .ph{font-size:11px;letter-spacing:.1em;color:var(--mute);border-bottom:1px solid #efeadc;padding-bottom:6px;margin-bottom:9px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#s10 .hPaper .fl{font-family:var(--mono);font-size:13px;color:var(--ink2);margin:8px 0;line-height:1.9}
+#s10 .hIdea{border-left:2px solid #dcc48a;background:#fffdf4;padding:9px 13px;margin:9px 0;border-radius:0 6px 6px 0}
+#s10 .hIdea p{margin:2px 0;font-size:14.5px;line-height:1.8;color:var(--ink2)}
+#s10 .hIdea b{color:var(--ink)}
+#s10 .hMx{border-left:2px solid #d9d4c4;background:#fff;padding:8px 12px;margin:9px 0;border-radius:0 6px 6px 0}
+#s10 .hMx .lab{font-size:10.5px;letter-spacing:.08em;color:var(--mute);font-weight:600;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#s10 .hMx .ans{margin-top:5px;font-size:14px;line-height:1.8;color:var(--ink2)}
+#s10 .hMx .ans b{color:#a8842a}
+#s10 .hMx .bad{color:#9b4b4b;font-size:12.5px}
+#s10 .hChain{font-family:var(--mono);font-size:12.5px;line-height:1.95;background:#faf8f0;border:1px solid #efeadc;border-radius:6px;padding:9px 12px;margin:8px 0;overflow-x:auto;white-space:nowrap}
+#s10 .hChain b{color:#a8842a;font-weight:600}
+#s10 .hChain .ok{color:#2f7d4f}
+#s10 .hNote{font-size:13px;color:var(--ink2);background:#edf2fa;border:1px solid #d8e3f2;border-radius:8px;padding:9px 13px;margin:12px 0}
+#s10 .hErr{background:#fbeeee;border:1px solid #f0dcdc;border-radius:8px;padding:10px 14px;margin-top:6px}
+#s10 .hErr ol{margin:0;padding-left:20px}
+#s10 .hErr li{margin:5px 0;font-size:13.5px;color:var(--ink2);line-height:1.7}
+#s10 .hErr li b{color:#9b4b4b;font-weight:600}
+#s10 .hErr .shape{display:block;font-size:11.5px;color:var(--mute)}
+#s10 .tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;margin-left:8px;vertical-align:middle;font-weight:600}
+#s10 .role{display:block;margin-top:8px;font-size:12px;color:var(--ink2)}
+@media (max-width:640px){
+  #s10 .hTw th,#s10 .hTw td{padding:3px 5px;font-size:12px}
+  #s10 .hChain{font-size:11.5px}
+}
+
 </style>
 </head>
 <body>
 <header>
   <div class="bar">
+    <a class="back" href="00_study_hub.html#teach-x-banker">← 回段考題</a>
     <div class="brand">銀行家演算法<small>零基礎手把手 · 作業系統 ch8</small></div>
     <nav class="toc">
       <a href="#s0"><b>00</b>動機</a>
@@ -207,6 +289,7 @@ footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);font-si
       <a href="#s7"><b>07</b>模擬器</a>
       <a href="#s8"><b>08</b>速讀</a>
       <a href="#s9"><b>09</b>名詞總表</a>
+      <a href="#s10"><b>10</b>考場演練</a>
     </nav>
   </div>
   <div class="pbar"><i id="pbar"></i></div>
@@ -217,7 +300,7 @@ footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);font-si
   <div class="kicker">FROM ZERO · BANKER'S ALGORITHM</div>
   <h1>銀行家演算法：<br>先假裝借你，算得出來才真的借</h1>
   <p class="lede">每個數字從哪裡來、每一步為什麼這樣走、什麼時候要停、怎麼驗算。<br>
-  十段，一段一張圖，英文原句在前、中文說明緊接。</p>
+  十一段，一段一張圖，英文原句在前、中文說明緊接。</p>
   <div class="meta">
     <span class="badge navy">來源：簡報 ch8 s25–31</span>
     <span class="badge navy">課本 10 版 8.6</span>
@@ -1059,6 +1142,344 @@ footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);font-si
   </div>
 </details>
 
+<!-- ============ S10 ============ -->
+<details class="sec" id="s10">
+  <summary><span class="sno">10</span><h2>考場九層拆解：題目長相、評分、逐句文法、範例、錯誤庫</h2>
+    <span class="en">The exam paper, layer by layer</span></summary>
+  <div class="secBody">
+
+    <p class="zh">前面 00–09 教會你「怎麼算」。這一節換成考生視角：考卷實際長什麼樣、每一小題幾分、英文題幹每個字在做什麼、答案怎麼寫才拿分、錯在哪裡會被扣。九層由淺到深，第一層預設展開。</p>
+    <p class="zh" style="font-size:13px;color:var(--mute)">這一節原本是複習站「手把手」裡的深入卡，2026-12-13 整併進本頁；複習站那張卡改成跳轉入口，看完按頁首「← 回段考題」就回到原本的卡。</p>
+
+      <div class="hMeta"><span><b>6</b> 個考點</span><span><b>13</b> 個微例</span><span><b>2</b> 個完整範例</span><span>預估 <b>14</b> 分鐘</span><span>對應 ch8 235–275</span></div>
+      <nav class="hTOC"><a href="#x-banker-l0" data-hjump="x-banker-l0">考場題型解碼</a><a href="#x-banker-l1" data-hjump="x-banker-l1">英文題幹拆解</a><a href="#x-banker-l2" data-hjump="x-banker-l2">題目全文＋逐句翻譯</a><a href="#x-banker-l3" data-hjump="x-banker-l3">名詞與原理</a><a href="#x-banker-l4" data-hjump="x-banker-l4">逐步模板</a><a href="#x-banker-l5" data-hjump="x-banker-l5">六個考點</a><a href="#x-banker-l6" data-hjump="x-banker-l6">完整範例 ×2</a><a href="#x-banker-l7" data-hjump="x-banker-l7">對答案</a><a href="#x-banker-l8" data-hjump="x-banker-l8">錯誤庫</a></nav>
+      <details class="hLayer" id="x-banker-l0" open="">
+        <summary>① 考場題型解碼<span class="tag">英文原題長相</span></summary>
+        <div class="hLayB">
+  <p class="hP"><span class="bi"><span class="ben">The exam does not ask you to invent anything. It gives you tables and asks you to fill them in a fixed order.</span><span class="bzh">考題不會叫你發明演算法，只會給你表格，叫你照固定順序填完。</span></span></p>
+  <div class="hPaper">
+    <div class="ph"><span>EXAM PAPER · Chapter 8 · Question 1</span><span>12 points · 12 分</span></div>
+    <p class="hP" style="font-size:14px;margin-top:2px">A system contains five threads T0–T4 and three resource types A, B and C with 10, 5 and 7 instances respectively. Available = (3, 3, 2).</p>
+    <p class="hSmall">系統有 5 個執行緒 T0–T4，三種資源 A、B、C，分別有 10、5、7 個 instance（資源單位）。目前可用量 Available = (3, 3, 2)。</p>
+    <div class="hTw"><table>
+      <thead><tr><th>Thread</th><th colspan="3">Allocation</th><th colspan="3">Max</th></tr>
+      <tr><th></th><th>A</th><th>B</th><th>C</th><th>A</th><th>B</th><th>C</th></tr></thead>
+      <tbody><tr><td>T0</td><td>0</td><td>1</td><td>0</td><td>7</td><td>5</td><td>3</td></tr><tr><td>T1</td><td>2</td><td>0</td><td>0</td><td>3</td><td>2</td><td>2</td></tr><tr><td>T2</td><td>3</td><td>0</td><td>2</td><td>9</td><td>0</td><td>2</td></tr><tr><td>T3</td><td>2</td><td>1</td><td>1</td><td>2</td><td>2</td><td>2</td></tr><tr><td>T4</td><td>0</td><td>0</td><td>2</td><td>4</td><td>3</td><td>3</td></tr></tbody></table></div>
+    <div class="fl" style="margin-top:10px">(1) Compute the Need matrix.　<span style="font-size:12px;color:var(--mute)">算出 Need 矩陣</span></div>
+    <div class="hTw"><table>
+      <thead><tr><th>Thread</th><th colspan="3">Need</th></tr><tr><th></th><th>A</th><th>B</th><th>C</th></tr></thead>
+      <tbody><tr><td>T0</td><td class="hFill"></td><td class="hFill"></td><td class="hFill"></td></tr><tr><td>T1</td><td class="hFill"></td><td class="hFill"></td><td class="hFill"></td></tr><tr><td>T2</td><td class="hFill"></td><td class="hFill"></td><td class="hFill"></td></tr><tr><td>T3</td><td class="hFill"></td><td class="hFill"></td><td class="hFill"></td></tr><tr><td>T4</td><td class="hFill"></td><td class="hFill"></td><td class="hFill"></td></tr></tbody></table></div>
+    <div class="fl">(2) Is the system in a safe state? If so, give a safe sequence.　<span style="font-size:12px;color:var(--mute)">是否處於安全狀態？若是，寫出一條安全序列</span></div>
+    <div class="fl">(3) Thread T1 requests (1, 0, 2). Can the request be granted immediately?　<span style="font-size:12px;color:var(--mute)">T1 請求 (1, 0, 2)，可以立刻核准嗎？</span></div>
+  </div>
+  <h4 class="hSub">Scoring · 評分怎麼給</h4>
+  <div class="hTw wrap"><table>
+    <thead><tr><th class="l">Part · 小題</th><th class="l">Where to write · 寫在哪</th><th>Points</th><th class="l">Process marks · 過程分</th></tr></thead>
+    <tbody>
+      <tr><td class="l">(1) Need</td><td class="l">第三張表 15 格</td><td>3</td><td class="l">每格 0.2 分，錯一格扣一點</td></tr>
+      <tr><td class="l">(2) Safe sequence</td><td class="l">序列＋每步 Work 變化</td><td>5</td><td class="l">序列 3 分、過程 2 分</td></tr>
+      <tr><td class="l">(3) Request</td><td class="l">三關各一行＋結論</td><td>4</td><td class="l">Need 1、Available 1、安全檢查 1、結論 1</td></tr>
+    </tbody></table></div>
+  <div class="hNote"><span class="bi"><span class="ben">An answer with no working gets at most half. A safe sequence is not unique; any sequence whose every step holds is full marks, but without the Work chain the grader cannot tell whether you computed it or guessed.</span><span class="bzh">只寫答案不寫過程最多拿一半。安全序列不唯一，每一步都成立就滿分；但沒寫 Work 鏈，閱卷老師無法確認你是算的還是猜的。</span></span></div>
+  <details class="hVocab"><summary>本層英文詞彙 · 12 個（點開對照）</summary>
+    <div class="hTw wrap"><table>
+      <thead><tr><th class="l">English</th><th class="l">中文</th><th class="l">考卷上怎麼出現</th></tr></thead>
+      <tbody><tr><td class="l"><b>thread</b></td><td class="l">執行緒</td><td class="l">five threads T0–T4</td></tr><tr><td class="l"><b>resource type</b></td><td class="l">資源種類</td><td class="l">three resource types A, B and C</td></tr><tr><td class="l"><b>instance</b></td><td class="l">一個資源單位</td><td class="l">10 instances of A（A 有 10 個）</td></tr><tr><td class="l"><b>allocation</b></td><td class="l">已配置量（已借走的）</td><td class="l">the Allocation matrix</td></tr><tr><td class="l"><b>maximum claim / Max</b></td><td class="l">最大宣告需求</td><td class="l">the Max (maximum claim) table</td></tr><tr><td class="l"><b>available</b></td><td class="l">目前可用量（還沒借出的）</td><td class="l">Available = (3, 3, 2)</td></tr><tr><td class="l"><b>need</b></td><td class="l">還需量（還能再借的上限）</td><td class="l">Compute the Need matrix.</td></tr><tr><td class="l"><b>safe state</b></td><td class="l">安全狀態</td><td class="l">Is the system in a safe state?</td></tr><tr><td class="l"><b>safe sequence</b></td><td class="l">安全序列</td><td class="l">give a safe sequence</td></tr><tr><td class="l"><b>request</b></td><td class="l">請求（動詞／名詞同形）</td><td class="l">T1 requests (1, 0, 2).</td></tr><tr><td class="l"><b>grant</b></td><td class="l">核准</td><td class="l">Can the request be granted?</td></tr><tr><td class="l"><b>immediately</b></td><td class="l">立刻，不必等</td><td class="l">granted immediately</td></tr></tbody>
+    </table></div></details></div>
+      </details><details class="hLayer" id="x-banker-l1">
+        <summary>② 英文題幹拆解<span class="tag">逐句看懂文法</span></summary>
+        <div class="hLayB">
+  <p class="hP"><span class="bi"><span class="ben">Read the stem in five pieces. The same five shapes appear in almost every Banker question.</span><span class="bzh">把題幹拆成五塊看。銀行家考題幾乎都長這五個樣子。</span></span></p>
+  <div class="hTerm"><div class="th"><b>Stem 1</b><span>主詞＋動詞＋兩個受詞</span></div>
+    <p style="font-family:Georgia,'Noto Serif TC',serif;font-size:13.5px;color:#33333a">A system contains five threads T0–T4 and three resource types A, B and C with 10, 5 and 7 instances respectively.</p>
+    <p>系統含有五個執行緒 T0–T4 與三種資源。</p></div>
+  <div class="hTw wrap"><table>
+    <thead><tr><th class="l">英文片段</th><th class="l">語法角色</th><th class="l">中文</th></tr></thead>
+    <tbody>
+      <tr><td class="l">A system <b>contains</b></td><td class="l">主詞＋動詞</td><td class="l">系統「含有」</td></tr>
+      <tr><td class="l">five threads T0–T4</td><td class="l">受詞一</td><td class="l">五個執行緒，代號 T0 到 T4</td></tr>
+      <tr><td class="l">three resource types A, B and C</td><td class="l">受詞二</td><td class="l">三種資源種類 A、B、C</td></tr>
+      <tr><td class="l"><b>with</b> 10, 5 and 7 <b>instances</b></td><td class="l">修飾語</td><td class="l">分別有 10、5、7 個單位</td></tr>
+      <tr><td class="l"><b>respectively</b></td><td class="l">副詞</td><td class="l">依序對應：10→A、5→B、7→C</td></tr>
+    </tbody></table></div>
+  <div class="hIdea"><p><b>遇到 instance 不要翻成「例子」。</b>在這裡它是「資源的一份」，A 有 10 個 instance＝A 這種資源總共 10 個單位。整題最常誤讀的字就是它。</p></div>
+  <div class="hTerm"><div class="th"><b>Stem 2</b><span>等號＋向量</span></div>
+    <p style="font-family:Georgia,'Noto Serif TC',serif;font-size:13.5px;color:#33333a">Available = (3, 3, 2).</p>
+    <p>目前可用量是 (3, 3, 2)。</p></div>
+  <div class="hIdea"><p><b>括號是向量，不是總和。</b>(3, 3, 2) 依序代表 A 剩 3、B 剩 3、C 剩 2。中間的逗號是「分欄」，任何計算都要一欄一欄對，不能加起來比。</p></div>
+  <div class="hTerm"><div class="th"><b>Stem 3</b><span>祈使句（主詞省略）</span></div>
+    <p style="font-family:Georgia,'Noto Serif TC',serif;font-size:13.5px;color:#33333a">(1) Compute the Need matrix.</p>
+    <p>算出 Need 矩陣。</p></div>
+  <div class="hIdea"><p><b>祈使句，主詞 You 被省略。</b>Compute＝算出來、填出來。matrix＝矩陣：每一列一個執行緒，每一欄一種資源。答題＝把 15 格填滿。</p></div>
+  <div class="hTerm"><div class="th"><b>Stem 4</b><span>是非問句＋條件句</span></div>
+    <p style="font-family:Georgia,'Noto Serif TC',serif;font-size:13.5px;color:#33333a">(2) Is the system in a safe state? If so, give a safe sequence.</p>
+    <p>系統是否在安全狀態？若是，給出一條安全序列。</p></div>
+  <div class="hIdea"><p><b>兩個問句綁在一起。</b>第一句要 Yes/No，第二句用 If so（若是）接條件：安全才需要序列。只寫 Yes 不寫序列＝沒答完；寫 No 要說明為什麼找不到。</p></div>
+  <div class="hTerm"><div class="th"><b>Stem 5</b><span>動詞／名詞同形＋被動</span></div>
+    <p style="font-family:Georgia,'Noto Serif TC',serif;font-size:13.5px;color:#33333a">(3) Thread T1 requests (1, 0, 2). Can the request be granted immediately?</p>
+    <p>執行緒 T1 請求 (1, 0, 2)。這筆請求可以立刻核准嗎？</p></div>
+  <div class="hIdea"><p><b>request 一下動詞一下名詞。</b>requests 是動詞「請求」；the request 是名詞「這筆請求」。be granted 是被動「被核准」；immediately 是「立刻、不必排隊」。標準答法：Grant 或 Wait，加上三關檢查。</p></div>
+
+  <h4 class="hSub">Common instructions · 常考指令句</h4>
+  <div class="hTw wrap"><table>
+    <thead><tr><th class="l">英文</th><th class="l">意思</th><th class="l">考場要寫什麼</th></tr></thead>
+    <tbody>
+      <tr><td class="l">Show your work.</td><td class="l">寫出過程</td><td class="l">每一條 Work 鏈都要寫，不能只寫答案</td></tr>
+      <tr><td class="l">Justify your answer.</td><td class="l">說明理由</td><td class="l">核准→寫三關；拒絕→寫哪一關不過</td></tr>
+      <tr><td class="l">Assume the request is granted.</td><td class="l">假設已核准</td><td class="l">先改表，再對新狀態做安全檢查</td></tr>
+      <tr><td class="l">Is the resulting state safe?</td><td class="l">結果狀態安全嗎</td><td class="l">重新從新 Available 起算 Work</td></tr>
+      <tr><td class="l">If not, explain why.</td><td class="l">若不行，說明原因</td><td class="l">指出是哪個執行緒的 Need 卡住</td></tr>
+    </tbody></table></div>
+  <details class="hVocab"><summary>本層英文詞彙 · 10 個（點開對照）</summary>
+    <div class="hTw wrap"><table>
+      <thead><tr><th class="l">English</th><th class="l">中文</th><th class="l">考卷上怎麼出現</th></tr></thead>
+      <tbody><tr><td class="l"><b>contains</b></td><td class="l">含有</td><td class="l">A system contains five threads.</td></tr><tr><td class="l"><b>respectively</b></td><td class="l">分別／依序對應</td><td class="l">with 10, 5 and 7 instances respectively</td></tr><tr><td class="l"><b>compute / calculate</b></td><td class="l">計算</td><td class="l">Compute the Need matrix.</td></tr><tr><td class="l"><b>determine</b></td><td class="l">判定</td><td class="l">Determine whether the state is safe.</td></tr><tr><td class="l"><b>matrix / vector</b></td><td class="l">矩陣／向量</td><td class="l">Need matrix, resource vector</td></tr><tr><td class="l"><b>if so</b></td><td class="l">若是（承接上一個問句）</td><td class="l">If so, give a safe sequence.</td></tr><tr><td class="l"><b>justify</b></td><td class="l">說明理由</td><td class="l">Justify your answer.</td></tr><tr><td class="l"><b>assume</b></td><td class="l">假設</td><td class="l">Assume the request is granted.</td></tr><tr><td class="l"><b>resulting state</b></td><td class="l">結果狀態</td><td class="l">Is the resulting state safe?</td></tr><tr><td class="l"><b>explain why</b></td><td class="l">解釋原因</td><td class="l">If not, explain why.</td></tr></tbody>
+    </table></div></details></div>
+      </details><details class="hLayer" id="x-banker-l2">
+        <summary>③ 題目全文＋逐句翻譯<span class="tag">一句一句對</span></summary>
+        <div class="hLayB">
+  <p class="hSmall">下面是這類題最常見的英文寫法（整理自原文書與考卷慣用句，不是簡報原句照抄）。每句英文下面直接給中文。</p>
+  <div class="hPaper">
+    <div class="ph"><span>FULL QUESTION · 題目全文</span><span>逐句翻譯</span></div>
+    <p class="hP" style="font-size:14px;margin-top:2px">A system contains five threads T0–T4 and three resource types A, B and C. There are 10 instances of A, 5 instances of B and 7 instances of C. At time t, the allocation and the maximum claim of each thread are recorded in the table below, and Available = (3, 3, 2).</p>
+    <p class="hSmall">系統含有五個執行緒 T0–T4 與三種資源 A、B、C。A 有 10 個單位、B 有 5 個、C 有 7 個。在時間 t，每個執行緒已配置的資源與最大宣告需求記錄於下表，目前可用量為 (3, 3, 2)。</p>
+  </div>
+  <div class="hTerm"><div class="th"><b>S1</b><span>英文原句 → 中文</span></div>
+    <p style="font-family:Georgia,'Noto Serif TC',serif;font-size:13.5px;color:#33333a">A system contains five threads T0–T4 and three resource types A, B and C.</p>
+    <p>系統含有五個執行緒 T0–T4，以及三種資源種類 A、B、C。</p></div>
+  <div class="hTerm"><div class="th"><b>S2</b><span>英文原句 → 中文</span></div>
+    <p style="font-family:Georgia,'Noto Serif TC',serif;font-size:13.5px;color:#33333a">There are 10 instances of A, 5 instances of B and 7 instances of C.</p>
+    <p>A 有 10 個單位、B 有 5 個、C 有 7 個。</p></div>
+  <div class="hTerm"><div class="th"><b>S3</b><span>英文原句 → 中文</span></div>
+    <p style="font-family:Georgia,'Noto Serif TC',serif;font-size:13.5px;color:#33333a">At time t, the allocation and the maximum claim of each thread are recorded in the table below.</p>
+    <p>在時間 t，每個執行緒的已配置量與最大宣告需求記錄在下表。</p></div>
+  <div class="hTerm"><div class="th"><b>S4</b><span>英文原句 → 中文</span></div>
+    <p style="font-family:Georgia,'Noto Serif TC',serif;font-size:13.5px;color:#33333a">Available = (3, 3, 2).</p>
+    <p>目前可用量是 (3, 3, 2)。</p></div>
+  <div class="hTerm"><div class="th"><b>S5</b><span>英文原句 → 中文</span></div>
+    <p style="font-family:Georgia,'Noto Serif TC',serif;font-size:13.5px;color:#33333a">(1) Compute the Need matrix.</p>
+    <p>(1) 計算 Need 矩陣。</p></div>
+  <div class="hTerm"><div class="th"><b>S6</b><span>英文原句 → 中文</span></div>
+    <p style="font-family:Georgia,'Noto Serif TC',serif;font-size:13.5px;color:#33333a">(2) Is the system in a safe state? If so, give a safe sequence.</p>
+    <p>(2) 系統是否處於安全狀態？若是，給出一條安全序列。</p></div>
+  <div class="hTerm"><div class="th"><b>S7</b><span>英文原句 → 中文</span></div>
+    <p style="font-family:Georgia,'Noto Serif TC',serif;font-size:13.5px;color:#33333a">(3) Thread T1 requests (1, 0, 2). Can the request be granted immediately? Justify your answer.</p>
+    <p>(3) 執行緒 T1 請求 (1, 0, 2)。可以立刻核准嗎？請說明理由。</p></div>
+  <div class="hNote"><b>maximum claim</b> 就是表格上的 Max。原文書與考卷兩種都寫，看到它不要以為是新的量：它是「事先申報、這輩子最多會用多少」。</div>
+  <details class="hVocab"><summary>本層英文詞彙 · 6 個（點開對照）</summary>
+    <div class="hTw wrap"><table>
+      <thead><tr><th class="l">English</th><th class="l">中文</th><th class="l">考卷上怎麼出現</th></tr></thead>
+      <tbody><tr><td class="l"><b>maximum claim</b></td><td class="l">最大宣告需求（＝Max）</td><td class="l">the maximum claim of each thread</td></tr><tr><td class="l"><b>recorded in the table</b></td><td class="l">記錄在表中</td><td class="l">are recorded in the table below</td></tr><tr><td class="l"><b>at time t</b></td><td class="l">在時間 t（取快照的那一刻）</td><td class="l">At time t, ...</td></tr><tr><td class="l"><b>below</b></td><td class="l">（文件）下方</td><td class="l">in the table below</td></tr><tr><td class="l"><b>full question</b></td><td class="l">題目全文</td><td class="l">讀全文先確認有沒有漏句</td></tr><tr><td class="l"><b>justify your answer</b></td><td class="l">說明你的答案理由</td><td class="l">Justify your answer.</td></tr></tbody>
+    </table></div></details></div>
+      </details><details class="hLayer" id="x-banker-l3">
+        <summary>④ 名詞與原理<span class="tag">Work 從哪來</span></summary>
+        <div class="hLayB">
+  <p class="hP"><span class="bi"><span class="ben">Five numbers run this whole question. If you can say what each one means, the algorithm is just bookkeeping.</span><span class="bzh">整題只靠五個量在跑。說得出每個量是什麼，演算法就只是記帳。</span></span></p>
+  <h4 class="hSub">First-seen terms · 首見名詞</h4>
+  <div class="hTerm"><div class="th"><b>Max (maximum claim)</b><span>最大宣告需求</span></div>
+    <p>執行緒一開始就申報的上限：我這輩子最多會用掉多少。不是它現在要的，也不是它已經拿到的。</p><p class="role"><b>本題角色：</b>T0 申報 A 最多 7 個；目前它只拿到 0 個、還想再要 7 個。</p></div>
+  <div class="hTerm"><div class="th"><b>Allocation</b><span>已配置量</span></div>
+    <p>系統已經借出去、執行緒正握在手上的資源。做完工作時，它歸還的就是這一筆。</p><p class="role"><b>本題角色：</b>T1 的 Allocation (2, 0, 0) 代表它手上已經有 2 個 A。</p></div>
+  <div class="hTerm"><div class="th"><b>Need</b><span>還需量</span></div>
+    <p>Need = Max − Allocation。它「還能再借」的額度上限，不是剩餘工作量、也不是它持有的東西。</p><p class="role"><b>本題角色：</b>T1 的 Need (1, 2, 2)：最多還會再要 1 個 A、2 個 B、2 個 C。</p></div>
+  <div class="hTerm"><div class="th"><b>Available</b><span>目前可用量</span></div>
+    <p>系統手上還沒借出去、可以馬上給出去的資源。</p><p class="role"><b>本題角色：</b>本題 Available = (3, 3, 2)。</p></div>
+  <div class="hTerm"><div class="th"><b>Work</b><span>工作向量（安全檢查用的模擬錢包）</span></div>
+    <p>只存在於你的計算紙上：代表「照這條順序放行，系統手上會剩多少」。起點是影印一份 Available，每放行一個執行緒就加上它的 Allocation。</p><p class="role"><b>本題角色：</b>起點 Work = (3, 3, 2)；放行 T1 後 Work = (5, 3, 2)。它不寫回題目表格。</p></div>
+  <div class="hTerm"><div class="th"><b>safe state</b><span>安全狀態</span></div>
+    <p>存在至少一條完成順序，讓每個執行緒遲早都拿得到它還缺的資源。</p><p class="role"><b>本題角色：</b>本題是安全狀態，序列例如 T1 → T3 → T4 → T2 → T0。</p></div>
+  <div class="hTerm"><div class="th"><b>safe sequence</b><span>安全序列</span></div>
+    <p>那條「每個都過得了關」的放行順序。不唯一。</p><p class="role"><b>本題角色：</b>同一個狀態可以寫出好幾條，只要每一步都成立。</p></div>
+  <div class="hTerm"><div class="th"><b>request / grant / deny</b><span>請求／核准／拒絕</span></div>
+    <p>request 是執行緒要更多資源；grant 是系統核准；deny 或 wait 是拒絕、讓它排隊。</p><p class="role"><b>本題角色：</b>T1 要 (1, 0, 2)：三關都過就 grant，否則 wait。</p></div>
+
+  <h4 class="hSub">課本原表 · ch8 p29–30（四個名詞在同一張表）</h4>
+  <p class="hP"><span class="bi"><span class="ben">This is the slide's own example: five threads, three resource types, 10, 5 and 7 instances. Allocation and Max come from slide 29; Need is computed; Available is one shared vector.</span><span class="bzh">這是簡報自己的例子：5 個執行緒、3 種資源、分別 10／5／7 個。Allocation 與 Max 在 p29、Need 是算出來的、Available 全題共用一組。</span></span></p>
+  <div class="hTw"><table>
+    <thead>
+      <tr><th rowspan="2">Thread</th><th colspan="3">Allocation</th><th colspan="3">Max</th><th colspan="3">Need</th><th colspan="3">Available</th></tr>
+      <tr><th>A</th><th>B</th><th>C</th><th>A</th><th>B</th><th>C</th><th>A</th><th>B</th><th>C</th><th>A</th><th>B</th><th>C</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>T0</td><td>0</td><td>1</td><td>0</td><td>7</td><td>5</td><td>3</td><td>7</td><td>4</td><td>3</td><td rowspan="5">3</td><td rowspan="5">3</td><td rowspan="5">2</td></tr>
+      <tr><td>T1</td><td>2</td><td>0</td><td>0</td><td>3</td><td>2</td><td>2</td><td>1</td><td>2</td><td>2</td></tr>
+      <tr><td>T2</td><td>3</td><td>0</td><td>2</td><td>9</td><td>0</td><td>2</td><td>6</td><td>0</td><td>0</td></tr>
+      <tr><td>T3</td><td>2</td><td>1</td><td>1</td><td>2</td><td>2</td><td>2</td><td>0</td><td>1</td><td>1</td></tr>
+      <tr><td>T4</td><td>0</td><td>0</td><td>2</td><td>4</td><td>3</td><td>3</td><td>4</td><td>3</td><td>1</td></tr>
+    </tbody></table></div>
+  <p class="hSmall">Available 是全系統一個向量，不是每個執行緒各一組，所以用 rowspan 合併成一大格；其餘三欄才是每個執行緒各一列。</p>
+  <div class="hChain">
+    Need = Max − Allocation（逐格相減，不是整列相減）<br>
+    T0：(7,5,3) − (0,1,0) = (7,4,3)　T1：(3,2,2) − (2,0,0) = (1,2,2)<br>
+    T2：(9,0,2) − (3,0,2) = (6,0,0)　T3：(2,2,2) − (2,1,1) = (0,1,1)<br>
+    T4：(4,3,3) − (0,0,2) = (4,3,1)
+  </div>
+  <div class="hNote">簡報 p30 結論：系統在安全狀態，因為序列 &lt;T1, T3, T4, T2, T0&gt; 通過安全檢查。這張表的四欄就是考卷最常要你補齊的四個名詞——Allocation、Max、Need、Available。</div>
+  <h4 class="hSub">Why it works · 為什麼這樣算</h4>
+  <div class="hIdea"><p><b>Need 為什麼是 Max − Allocation？</b>Max 是「我這輩子最多會借多少」，Allocation 是「已經借走多少」，相減才是「還要再借多少」。它不是剩餘工作量，是<b>尚未提出的需求上限</b>。若算出負數，代表表格矛盾（Allocation 超過 Max），考場要敢舉手。</p></div>
+  <div class="hIdea"><p><b>Work 為什麼加 Allocation，不是加 Need？</b>執行緒做完時，把手上持有的資源全部還回來，還的是 Allocation。Need 只是它「打算再借」的額度，不是它持有的東西。加錯這一步，後面每個 Work 都會偏大，整題崩。</p></div>
+  <div class="hIdea"><p><b>「安全」到底保證什麼？</b>安全的意思是：<b>存在</b>至少一條完成順序，讓每個執行緒遲早都能拿到它還缺的資源。系統照這條順序放行就不會死結。反之「不安全」只代表<b>照目前狀態繼續借，可能</b>走進死結，不代表已經死結——所以 OS 保守，寧可讓請求等待。</p></div>
+  <div class="hIdea"><p><b>為什麼叫銀行家？</b>銀行不會把存款全借出去，只借到「就算所有客戶同時來提款也還撐得住」的程度。Available 是銀行的現金，Max 是客戶事先申報的最高提款額，安全檢查就是放款前的壓力測試。</p></div>
+  <h4 class="hSub">Safe vs unsafe vs deadlocked · 三種狀態別混</h4>
+  <div class="hTw wrap"><table>
+    <thead><tr><th class="l">State</th><th class="l">意思</th><th class="l">銀行家會怎麼做</th></tr></thead>
+    <tbody>
+      <tr><td class="l"><b>safe</b> 安全</td><td class="l">找得到一條全員完成的順序</td><td class="l">可核准請求</td></tr>
+      <tr><td class="l"><b>unsafe</b> 不安全</td><td class="l">找不到保證順序，可能死結但還沒發生</td><td class="l">拒絕或讓它等，狀態回復</td></tr>
+      <tr><td class="l"><b>deadlocked</b> 死結</td><td class="l">已經卡死，誰都不動</td><td class="l">銀行家不負責解，那是偵測與復原</td></tr>
+    </tbody></table></div>
+  <details class="hVocab"><summary>本層英文詞彙 · 8 個（點開對照）</summary>
+    <div class="hTw wrap"><table>
+      <thead><tr><th class="l">English</th><th class="l">中文</th><th class="l">考卷上怎麼出現</th></tr></thead>
+      <tbody><tr><td class="l"><b>safe state / unsafe state</b></td><td class="l">安全／不安全狀態</td><td class="l">Is the system in a safe state?</td></tr><tr><td class="l"><b>deadlock</b></td><td class="l">死結</td><td class="l">會造成 deadlock 嗎</td></tr><tr><td class="l"><b>maximum claim</b></td><td class="l">最大宣告需求</td><td class="l">maximum claim table</td></tr><tr><td class="l"><b>hold</b></td><td class="l">持有（手上的）</td><td class="l">resources held by a thread</td></tr><tr><td class="l"><b>release</b></td><td class="l">釋放（做完還回去）</td><td class="l">a thread releases its resources</td></tr><tr><td class="l"><b>work</b></td><td class="l">工作向量（模擬用）</td><td class="l">Work = Work + Allocation</td></tr><tr><td class="l"><b>finish</b></td><td class="l">完成標記</td><td class="l">finish[i] = true 表示做完</td></tr><tr><td class="l"><b>resulting state</b></td><td class="l">結果狀態</td><td class="l">the resulting state after the grant</td></tr></tbody>
+    </table></div></details></div>
+      </details><details class="hLayer" id="x-banker-l4">
+        <summary>⑤ 逐步模板<span class="tag">六步＋Work 專練</span></summary>
+        <div class="hLayB">
+  <h4 class="hSub">Six steps · 考場照這六步寫</h4>
+  <div class="hTw wrap"><table>
+    <thead><tr><th style="width:26px">#</th><th class="l">英文指令</th><th class="l">做什麼</th><th class="l">考卷上寫什麼</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td class="l">Compute Need = Max − Allocation.</td><td class="l">逐格相減，填滿 15 格</td><td class="l">第三張表</td></tr>
+      <tr><td>2</td><td class="l">Set Work = Available.</td><td class="l">影印一份 Available 當起點</td><td class="l">Work = (3, 3, 2)</td></tr>
+      <tr><td>3</td><td class="l">Find a thread with Need ≤ Work.</td><td class="l">從 T0 開始掃，逐座標比</td><td class="l">T1 的 (1,2,2) ≤ (3,3,2) ✔</td></tr>
+      <tr><td>4</td><td class="l">Work = Work + Allocation.</td><td class="l">把它的 Allocation 加回來，劃掉它</td><td class="l">(3,3,2) + (2,0,0) = (5,3,2)</td></tr>
+      <tr><td>5</td><td class="l">Repeat until every thread finishes.</td><td class="l">重複到全劃掉（安全）或沒人過關（不安全）</td><td class="l">完整 Work 鏈</td></tr>
+      <tr><td>6</td><td class="l">For a request: check Need, check Available, then test the resulting state.</td><td class="l">三關都過才核准</td><td class="l">三關各一行＋結論</td></tr>
+    </tbody></table></div>
+
+  <h4 class="hSub">Work 到底是什麼？ <span class="bg p0">★ 最常卡住</span></h4>
+  <p class="hP">Work 不是題目給你的表，是你在計算紙上自己維護的一組數字。它回答一個問題：<b>如果照這條順序放行，系統手上還剩下多少資源？</b></p>
+  <div class="hTw wrap"><table>
+    <thead><tr><th class="l">問題</th><th class="l">答案</th></tr></thead>
+    <tbody>
+      <tr><td class="l">Work 從哪裡開始？</td><td class="l">影印一份 Available：Work = (3, 3, 2)。不是 0，也不是資源總量。</td></tr>
+      <tr><td class="l">每一步怎麼變？</td><td class="l">Work(新) = Work(舊) + 該執行緒的 <b>Allocation</b>。</td></tr>
+      <tr><td class="l">為什麼不是加 Need？</td><td class="l">Need 是「還沒借的額度」，不是它手上的東西；它做完還回來的是 Allocation。</td></tr>
+      <tr><td class="l">什麼時候停？</td><td class="l">全部執行緒都劃掉 → 安全；某一輪沒有任何 Need ≤ Work → 不安全。</td></tr>
+      <tr><td class="l">算完怎麼檢查？</td><td class="l">最後 Work 應等於資源總量 (10, 5, 7)；對不上表示中間加錯。</td></tr>
+    </tbody></table></div>
+  <h4 class="hSub">用原題走一次（每一行只做兩件事：比大小、加 Allocation）</h4>
+  <div class="hChain">起點　Work = Available = <b>(3, 3, 2)</b>（影印，不動題目原表）</div>
+  <div class="hChain">T1　Need (1, 2, 2) ≤ Work (3, 3, 2) ✔<br>　　Work (3, 3, 2) + Alloc (2, 0, 0) = <b>(5, 3, 2)</b><br>T3　Need (0, 1, 1) ≤ Work (5, 3, 2) ✔<br>　　Work (5, 3, 2) + Alloc (2, 1, 1) = <b>(7, 4, 3)</b><br>T4　Need (4, 3, 1) ≤ Work (7, 4, 3) ✔<br>　　Work (7, 4, 3) + Alloc (0, 0, 2) = <b>(7, 4, 5)</b><br>T2　Need (6, 0, 0) ≤ Work (7, 4, 5) ✔<br>　　Work (7, 4, 5) + Alloc (3, 0, 2) = <b>(10, 4, 7)</b><br>T0　Need (7, 4, 3) ≤ Work (10, 4, 7) ✔<br>　　Work (10, 4, 7) + Alloc (0, 1, 0) = <b>(10, 5, 7)</b></div>
+  <div class="hIdea"><p><b>逐座標比，不是比總和。</b>T1 的 Need (1, 2, 2) 對 Work (3, 3, 2)：1≤3 ✔、2≤3 ✔、2≤2 ✔，三個欄位都成立才算過關。若只比「加起來 5 ≤ 8」就錯了，因為 B、C 可能單獨不夠。</p></div>
+  <div class="hIdea"><p><b>最後 Work = (10, 5, 7)</b>，正好是 A 10、B 5、C 7 的總量。這是一個免費的驗算：所有執行緒都做完，資源當然全部回到系統手上。</p></div>
+  <p class="hSmall">箭頭一律寫「→」，資源向量寫 (A,B,C)。閱卷老師看的就是這條鏈。</p>
+  <details class="hVocab"><summary>本層英文詞彙 · 8 個（點開對照）</summary>
+    <div class="hTw wrap"><table>
+      <thead><tr><th class="l">English</th><th class="l">中文</th><th class="l">考卷上怎麼出現</th></tr></thead>
+      <tbody><tr><td class="l"><b>set Work = Available</b></td><td class="l">把 Work 設成 Available</td><td class="l">Step 2 的寫法</td></tr><tr><td class="l"><b>find a thread</b></td><td class="l">找一個執行緒</td><td class="l">Find a thread whose Need ≤ Work.</td></tr><tr><td class="l"><b>repeat until</b></td><td class="l">重複直到</td><td class="l">Repeat until all threads finish.</td></tr><tr><td class="l"><b>compare component by component</b></td><td class="l">逐項比較</td><td class="l">每個座標都要 ≤，不能比總和</td></tr><tr><td class="l"><b>update</b></td><td class="l">更新</td><td class="l">Work = Work + Allocation</td></tr><tr><td class="l"><b>mark as finished</b></td><td class="l">標記為完成</td><td class="l">finish[i] = true</td></tr><tr><td class="l"><b>remaining</b></td><td class="l">剩下的</td><td class="l">the remaining available resources</td></tr><tr><td class="l"><b>check</b></td><td class="l">檢查</td><td class="l">check whether the state is safe</td></tr></tbody>
+    </table></div></details></div>
+      </details><details class="hLayer" id="x-banker-l5">
+        <summary>⑥ 六個考點<span class="tag">每考點 2 個微例</span></summary>
+        <div class="hLayB">
+  <h4 class="hSub">Point 1 · Need = Max − Allocation <span class="bg p0">★ 必考</span></h4>
+  <div class="hMx"><div class="lab">Micro A · 微例 A <span class="bg mute">2 resources</span></div><div class="hTw"><table>
+      <thead><tr><th></th><th colspan="2">Alloc</th><th colspan="2">Max</th><th colspan="2">Need</th></tr>
+      <tr><th></th><th>A</th><th>B</th><th>A</th><th>B</th><th>A</th><th>B</th></tr></thead>
+      <tbody><tr><td>T0</td><td>2</td><td>1</td><td>4</td><td>3</td><td>2</td><td>2</td></tr><tr><td>T1</td><td>1</td><td>0</td><td>2</td><td>1</td><td>1</td><td>1</td></tr><tr><td>T2</td><td>0</td><td>2</td><td>3</td><td>2</td><td>3</td><td>0</td></tr></tbody></table></div>
+    <div class="ans">驗算：T2 的 B 是 2 − 2 = <b>0</b>，不是 2。整欄一起算，別只看第一欄。</div></div>
+  <div class="hMx"><div class="lab">Micro B · 微例 B <span class="bg mute">反向考</span></div><div class="ans">題目改給 Need 與 Allocation，要你回推 Max：T0 Alloc (3,1)、Need (1,2) → Max = (3+1, 1+2) = <b>(4,3)</b>。<br><span class="bad">錯法：把 Need 當成 Max，直接抄上去。</span></div></div>
+
+  <h4 class="hSub">Point 2 · Safe scan <span class="bg p0">★ 必考</span></h4>
+  <div class="hMx"><div class="lab">Micro A · 微例 A <span class="bg mute">只有一個過關</span></div><div class="ans">Work = (1,0)。T0 Need (2,0)、T1 Need (1,0)、T2 Need (0,1)。<br>
+    逐個比：T0 ✘、T1 ✔、T2 ✘ → 只有 <b>T1</b> 成立；T0 差 A 1 個，T2 差 B 1 個。</div></div>
+  <div class="hMx"><div class="lab">Micro B · 微例 B <span class="bg mute">順序不唯一</span></div><div class="ans">同一個簡報題，兩條序列都合法：</div>
+    <div class="hChain">T1 → T3 → T4 → T2 → T0　<span class="ok">✔</span><br>T1 → T3 → T4 → T0 → T2　<span class="ok">✔</span></div>
+    <div class="ans">兩條都在 T3、T4 之後分岔：T2 的 (6,0,0) 與 T0 的 (7,4,3) 誰先都可以，因為 Work 已經夠大。</div></div>
+
+  <h4 class="hSub">Point 3 · Work update（加 Allocation） <span class="bg p0">★ 必考</span></h4>
+  <div class="hMx"><div class="lab">Micro A · 微例 A <span class="bg mute">一步</span></div><div class="hChain">Work (1,1,0) + T1 Alloc (2,0,0) = <b>(3, 1, 0)</b></div>
+    <div class="ans bad">錯法：加 T1 的 Need (1,2,2)，得到 (2,3,2)——Need 不是它持有的資源。</div></div>
+  <div class="hMx"><div class="lab">Micro B · 微例 B <span class="bg mute">連鎖兩步</span></div><div class="hChain">(0,0,1) + T2 Alloc (2,1,0) = (2,1,1)<br>(2,1,1) + T0 Alloc (0,1,1) = <b>(2, 2, 2)</b></div></div>
+
+  <h4 class="hSub">Point 4 · Unsafe judgement <span class="bg p0">★ 必考</span></h4>
+  <div class="hMx"><div class="lab">Micro A · 微例 A <span class="bg mute">全卡</span></div><div class="ans">Work = (1,0)。T0 Need (2,0)、T1 Need (0,1)，比對結果 T0 ✘、T1 ✘ → 沒有人過關 → <b>不安全</b>。</div></div>
+  <div class="hMx"><div class="lab">Micro B · 微例 B <span class="bg mute">只差一單位</span></div><div class="ans">Work = (0,1,2)、T0 Need (0,2,0)：B 需要 2、只有 1，差 1 也不行，<b>仍不安全</b>。<br><span class="bad">錯法：看到 A、C 都夠就說安全；必須每個座標都 ≤。</span></div></div>
+
+  <h4 class="hSub">Point 5 · Request：three gates <span class="bg p0">★ 必考</span></h4>
+  <div class="hMx"><div class="lab">Micro A · 微例 A <span class="bg star">Gate 1 · Need</span></div><div class="ans">T1 要求 (3,0,0)，但它的 Need 是 (1, 2, 2)：(3, 0, 0) 超過 T1 的 Need (1, 2, 2)，程式會報 exceeded maximum claim。<br>此時不必看 Available。</div></div>
+  <div class="hMx"><div class="lab">Micro B · 微例 B <span class="bg star">Gate 2 · Available</span></div><div class="ans">T4 要求 (4, 3, 1)，而 Available 是 (3, 3, 2)：Need 過了，但 Available (3, 3, 2) 不夠，只能讓它等待。<br><span class="bad">錯法：只比 Need 就核准。</span></div></div>
+  <div class="hNote">第三關「假裝配置後仍安全」在⑦完整範例用簡報原題三筆請求示範。</div>
+
+  <h4 class="hSub">Point 6 · Total resource check <span class="bg star">※ 陷阱</span></h4>
+  <div class="hMx"><div class="lab">Micro A · 微例 A <span class="bg mute">驗簡報表格</span></div><div class="ans">A 欄：Alloc 0+2+3+2+0 = 7，加 Available 3 = <b>10</b><br>B 欄：Alloc 1+0+0+1+0 = 2，加 Available 3 = <b>5</b><br>C 欄：Alloc 0+0+2+1+2 = 5，加 Available 2 = <b>7</b></div></div>
+  <div class="hMx"><div class="lab">Micro B · 微例 B <span class="bg mute">抓印錯</span></div><div class="ans">若某張考卷寫 Available 的 A = 4，則 7 + 4 = 11 ≠ 10。<b>先別算</b>，舉手確認表格。</div></div>
+  <details class="hVocab"><summary>本層英文詞彙 · 8 個（點開對照）</summary>
+    <div class="hTw wrap"><table>
+      <thead><tr><th class="l">English</th><th class="l">中文</th><th class="l">考卷上怎麼出現</th></tr></thead>
+      <tbody><tr><td class="l"><b>component by component</b></td><td class="l">逐項（逐座標）</td><td class="l">compare component by component</td></tr><tr><td class="l"><b>fit</b></td><td class="l">放得下、符合 ≤</td><td class="l">Need fits Work</td></tr><tr><td class="l"><b>unsafe</b></td><td class="l">不安全（可能死結但還沒）</td><td class="l">the state is unsafe</td></tr><tr><td class="l"><b>grant the request</b></td><td class="l">核准請求</td><td class="l">grant / do not grant</td></tr><tr><td class="l"><b>make the thread wait</b></td><td class="l">讓執行緒等待</td><td class="l">the request must wait</td></tr><tr><td class="l"><b>restore / roll back</b></td><td class="l">回復狀態</td><td class="l">restore Available if denied</td></tr><tr><td class="l"><b>total instances</b></td><td class="l">資源總量</td><td class="l">10 + 0 + 0 = 10</td></tr><tr><td class="l"><b>inconsistent</b></td><td class="l">不一致（表格印錯）</td><td class="l">the table is inconsistent</td></tr></tbody>
+    </table></div></details></div>
+      </details><details class="hLayer" id="x-banker-l6">
+        <summary>⑦ 完整範例 ×2<span class="tag">先小題再原題</span></summary>
+        <div class="hLayB">
+  <h4 class="hSub">Worked example 1 · 入門版（3 執行緒、2 資源）</h4>
+  <p class="hSmall">總資源 A = 4、B = 3。Available = (2, 0)。先看小題，把 Work 鏈走順。</p>
+  <div class="hTw"><table>
+    <thead><tr><th>Thread</th><th colspan="2">Allocation</th><th colspan="2">Max</th><th colspan="2">Need</th></tr>
+    <tr><th></th><th>A</th><th>B</th><th>A</th><th>B</th><th>A</th><th>B</th></tr></thead>
+    <tbody><tr><td>T0</td><td>1</td><td>0</td><td>2</td><td>1</td><td>1</td><td>1</td></tr><tr><td>T1</td><td>0</td><td>2</td><td>1</td><td>2</td><td>1</td><td>0</td></tr><tr><td>T2</td><td>1</td><td>1</td><td>2</td><td>2</td><td>1</td><td>1</td></tr></tbody></table></div>
+  <div class="hChain">T1　Need (1, 0) ≤ Work (2, 0) ✔<br>　　Work (2, 0) + Alloc (0, 2) = <b>(2, 2)</b><br>T0　Need (1, 1) ≤ Work (2, 2) ✔<br>　　Work (2, 2) + Alloc (1, 0) = <b>(3, 2)</b><br>T2　Need (1, 1) ≤ Work (3, 2) ✔<br>　　Work (3, 2) + Alloc (1, 1) = <b>(4, 3)</b></div>
+  <p class="hSmall">安全序列：<b>T1 → T0 → T2</b>　檢核：A 的 1+0+1 + 2 = 4 ✔；B 的 0+2+1 + 0 = 3 ✔</p>
+
+  <h4 class="hSub">Worked example 2 · 簡報原題（slide 29–31）</h4>
+  <div class="hTw"><table>
+    <thead><tr><th>Thread</th><th colspan="3">Allocation</th><th colspan="3">Max</th><th colspan="3">Need</th></tr>
+    <tr><th></th><th>A</th><th>B</th><th>C</th><th>A</th><th>B</th><th>C</th><th>A</th><th>B</th><th>C</th></tr></thead>
+    <tbody><tr><td>T0</td><td>0</td><td>1</td><td>0</td><td>7</td><td>5</td><td>3</td><td>7</td><td>4</td><td>3</td></tr><tr><td>T1</td><td>2</td><td>0</td><td>0</td><td>3</td><td>2</td><td>2</td><td>1</td><td>2</td><td>2</td></tr><tr><td>T2</td><td>3</td><td>0</td><td>2</td><td>9</td><td>0</td><td>2</td><td>6</td><td>0</td><td>0</td></tr><tr><td>T3</td><td>2</td><td>1</td><td>1</td><td>2</td><td>2</td><td>2</td><td>0</td><td>1</td><td>1</td></tr><tr><td>T4</td><td>0</td><td>0</td><td>2</td><td>4</td><td>3</td><td>3</td><td>4</td><td>3</td><td>1</td></tr></tbody></table></div>
+  <h4 class="hSub">Safety check（Work 從 (3, 3, 2) 開始）</h4>
+  <div class="hChain">T1　Need (1, 2, 2) ≤ Work (3, 3, 2) ✔<br>　　Work (3, 3, 2) + Alloc (2, 0, 0) = <b>(5, 3, 2)</b><br>T3　Need (0, 1, 1) ≤ Work (5, 3, 2) ✔<br>　　Work (5, 3, 2) + Alloc (2, 1, 1) = <b>(7, 4, 3)</b><br>T4　Need (4, 3, 1) ≤ Work (7, 4, 3) ✔<br>　　Work (7, 4, 3) + Alloc (0, 0, 2) = <b>(7, 4, 5)</b><br>T2　Need (6, 0, 0) ≤ Work (7, 4, 5) ✔<br>　　Work (7, 4, 5) + Alloc (3, 0, 2) = <b>(10, 4, 7)</b><br>T0　Need (7, 4, 3) ≤ Work (10, 4, 7) ✔<br>　　Work (10, 4, 7) + Alloc (0, 1, 0) = <b>(10, 5, 7)</b></div>
+  <p class="hSmall">簡報序列 <b>T1 → T3 → T4 → T2 → T0</b>；程式找到的另一條 <b>T1 → T3 → T0 → T2 → T4</b> 也成立。</p>
+  <h4 class="hSub">Request (a)：T1 要 (1, 0, 2)</h4>
+      <div class="hChain">Gate 1　Need 檢查：(1, 0, 2) ≤ T1 的 Need (1, 2, 2) ✔<br>Gate 2　Available 檢查：(1, 0, 2) ≤ (3, 3, 2) ✔<br>Gate 3　假裝配置：Available → <b>(2, 3, 0)</b>　T1 Alloc → (3, 0, 2)　T1 Need → (0, 2, 0)</div>
+      <div class="hChain">T1　Need (0, 2, 0) ≤ Work (2, 3, 0) ✔<br>　　Work (2, 3, 0) + Alloc (3, 0, 2) = <b>(5, 3, 2)</b><br>T3　Need (0, 1, 1) ≤ Work (5, 3, 2) ✔<br>　　Work (5, 3, 2) + Alloc (2, 1, 1) = <b>(7, 4, 3)</b><br>T0　Need (7, 4, 3) ≤ Work (7, 4, 3) ✔<br>　　Work (7, 4, 3) + Alloc (0, 1, 0) = <b>(7, 5, 3)</b><br>T2　Need (6, 0, 0) ≤ Work (7, 5, 3) ✔<br>　　Work (7, 5, 3) + Alloc (3, 0, 2) = <b>(10, 5, 5)</b><br>T4　Need (4, 3, 1) ≤ Work (10, 5, 5) ✔<br>　　Work (10, 5, 5) + Alloc (0, 0, 2) = <b>(10, 5, 7)</b></div>
+      <div class="hSmall">每一步都 ✔ → 配置後仍安全 → <b>核准（grant）</b></div>
+  <h4 class="hSub">Request (b)：T4 要 (3, 3, 0)　<span class="bg p0">課堂追問</span></h4>
+      <div class="hChain">Gate 1　Need 檢查：(3, 3, 0) ≤ T4 的 Need (4, 3, 1) ✔<br>Gate 2　Available 檢查：(3, 3, 0) ≤ (3, 3, 2) ✔<br>Gate 3　假裝配置：Available → <b>(0, 0, 2)</b>　T4 Alloc → (3, 3, 2)　T4 Need → (1, 0, 1)</div>
+      <div class="hChain">T0 Need (7, 4, 3) ≤ Work (0, 0, 2) ✘<br>T1 Need (1, 2, 2) ≤ Work (0, 0, 2) ✘<br>T2 Need (6, 0, 0) ≤ Work (0, 0, 2) ✘<br>T3 Need (0, 1, 1) ≤ Work (0, 0, 2) ✘<br>T4 Need (1, 0, 1) ≤ Work (0, 0, 2) ✘</div>
+      <div class="hSmall">沒有任何執行緒過關 → 不安全 → <b>讓它等待（wait）</b></div>
+  <h4 class="hSub">Request (c)：T0 要 (0, 2, 0)　<span class="bg p0">課堂追問</span></h4>
+      <div class="hChain">Gate 1　Need 檢查：(0, 2, 0) ≤ T0 的 Need (7, 4, 3) ✔<br>Gate 2　Available 檢查：(0, 2, 0) ≤ (3, 3, 2) ✔<br>Gate 3　假裝配置：Available → <b>(3, 1, 2)</b>　T0 Alloc → (0, 3, 0)　T0 Need → (7, 2, 3)</div>
+      <div class="hChain">T3　Need (0, 1, 1) ≤ Work (3, 1, 2) ✔<br>　　Work (3, 1, 2) + Alloc (2, 1, 1) = <b>(5, 2, 3)</b><br>T1　Need (1, 2, 2) ≤ Work (5, 2, 3) ✔<br>　　Work (5, 2, 3) + Alloc (2, 0, 0) = <b>(7, 2, 3)</b><br>T0　Need (7, 2, 3) ≤ Work (7, 2, 3) ✔<br>　　Work (7, 2, 3) + Alloc (0, 3, 0) = <b>(7, 5, 3)</b><br>T2　Need (6, 0, 0) ≤ Work (7, 5, 3) ✔<br>　　Work (7, 5, 3) + Alloc (3, 0, 2) = <b>(10, 5, 5)</b><br>T4　Need (4, 3, 1) ≤ Work (10, 5, 5) ✔<br>　　Work (10, 5, 5) + Alloc (0, 0, 2) = <b>(10, 5, 7)</b></div>
+      <div class="hSmall">每一步都 ✔ → 配置後仍安全 → <b>核准（grant）</b></div>
+  <details class="hVocab"><summary>本層英文詞彙 · 6 個（點開對照）</summary>
+    <div class="hTw wrap"><table>
+      <thead><tr><th class="l">English</th><th class="l">中文</th><th class="l">考卷上怎麼出現</th></tr></thead>
+      <tbody><tr><td class="l"><b>worked example</b></td><td class="l">完整範例</td><td class="l">Worked example 1</td></tr><tr><td class="l"><b>request (a) / (b) / (c)</b></td><td class="l">第 a／b／c 筆請求</td><td class="l">Request (b) is denied.</td></tr><tr><td class="l"><b>pretend / assume</b></td><td class="l">假設（先假裝配置）</td><td class="l">pretend the request is granted</td></tr><tr><td class="l"><b>deny / make it wait</b></td><td class="l">拒絕／讓它等</td><td class="l">deny the request</td></tr><tr><td class="l"><b>not safe</b></td><td class="l">不安全</td><td class="l">the resulting state is not safe</td></tr><tr><td class="l"><b>holds</b></td><td class="l">成立（每一步都成立）</td><td class="l">every step holds</td></tr></tbody>
+    </table></div></details></div>
+      </details><details class="hLayer" id="x-banker-l7">
+        <summary>⑧ 對答案<span class="tag">正式版接演練題</span></summary>
+        <div class="hLayB">
+  <p class="hP">按下面的按鈕跳到演練模式同一題：數字會換一組，Need 自己填、安全序列自己排、請求自己判定，批改會逐格指出錯在哪。</p>
+  <p class="hP">想換一組數字親手算：用本頁 <a href="#s7">逐步模擬器</a>，或回 <a href="00_study_hub.html#practice">複習站演練模式</a> 做同一題（數字每次不同、逐格批改）。</p>
+  <div class="hNote">演練模式答錯三次，會自動打開這張卡對應的層。</div>
+  <details class="hVocab"><summary>本層英文詞彙 · 4 個（點開對照）</summary>
+    <div class="hTw wrap"><table>
+      <thead><tr><th class="l">English</th><th class="l">中文</th><th class="l">考卷上怎麼出現</th></tr></thead>
+      <tbody><tr><td class="l"><b>practice mode</b></td><td class="l">演練模式</td><td class="l">跳到 practice mode 同一題</td></tr><tr><td class="l"><b>try again</b></td><td class="l">再試一次</td><td class="l">reset and try again</td></tr><tr><td class="l"><b>hint</b></td><td class="l">提示</td><td class="l">點提示看下一步</td></tr><tr><td class="l"><b>check your answer</b></td><td class="l">對答案</td><td class="l">check against the worked solution</td></tr></tbody>
+    </table></div></details></div>
+      </details><details class="hLayer" id="x-banker-l8">
+        <summary>⑨ 錯誤庫<span class="tag">扣分點</span></summary>
+        <div class="hLayB">
+  <div class="hErr"><ol>
+    <li><b>Error 1 · Need left equal to Max</b><span class="shape">忘記減 Allocation。錯長相：Need 整欄和 Max 一模一樣。</span></li>
+    <li><b>Error 2 · Work increased by Need</b><span class="shape">要加 Allocation。錯長相：第二步之後 Work 突然變很大，後面全員過關。</span></li>
+    <li><b>Error 3 · Sequence without the Work chain</b><span class="shape">只寫序列。錯長相：一行答案，沒有過程分。</span></li>
+    <li><b>Error 4 · Calling an unsafe state deadlocked</b><span class="shape">不安全≠死結。錯長相：「此狀態已死結」——還沒發生。</span></li>
+    <li><b>Error 5 · Request checked only against Need</b><span class="shape">漏看 Available。錯長相：兩行就下結論，沒有第二關。</span></li>
+    <li><b>Error 6 · No third gate</b><span class="shape">漏了「配置後仍安全」。錯長相：結論寫核准，但沒有再跑一次安全檢查。</span></li>
+    <li><b>Error 7 · Comparing totals instead of components</b><span class="shape">資源向量用總和比較。錯長相：T0 需 (7,4,3) 共 14 ≤ Work 共 15 就說可以。</span></li>
+    <li><b>Error 8 · Trusting an inconsistent table</b><span class="shape">總資源對不上卻照算。錯長相：ΣAlloc + Available ≠ 題目給的總量。</span></li>
+    <li><b>Error 9 · No rollback after a denial</b><span class="shape">拒絕後忘了寫狀態回復。錯長相：Available 沒有還原。</span></li>
+  </ol></div></div>
+      </details>
+    <p class="zh" style="margin-top:20px;border-top:1px dashed var(--line);padding-top:14px">
+      <a class="back" href="00_study_hub.html#teach-x-banker">← 回段考題（複習站第 1 題）</a>
+      <a class="back" href="00_study_hub.html#practice" style="margin-left:8px">去演練模式換數字重算</a></p>
+  </div>
+</details>
+
+
 <footer>
   <span>來源：作業系統 ch8 簡報 s16–34、課本 10 版 8.6、HW5 8.3／8.9／8.27／8.28</span>
   <span>單檔離線 · 無外部資源</span>
@@ -1082,6 +1503,7 @@ function openHash(){
   if(!el) return;
   var host=el.closest?el.closest("details.sec"):null;
   if(host) host.open=true;
+  if(el.tagName==="DETAILS") el.open=true;
   el.querySelectorAll("details").forEach(function(d){d.open=true});
   setTimeout(function(){
     var y=el.getBoundingClientRect().top+window.scrollY-76;
@@ -1092,6 +1514,23 @@ openHash();
 window.addEventListener("hashchange",openHash);
 document.querySelectorAll(".toc a").forEach(function(a){
   a.addEventListener("click",function(){ setTimeout(openHash,0); });
+});
+/* 考場九層的層內目錄：點了要展開目標層 */
+document.querySelectorAll("#s10 [data-hjump]").forEach(function(a){
+  a.addEventListener("click",function(e){
+    var id=a.getAttribute("data-hjump");
+    var el=document.getElementById(id);
+    if(!el) return;
+    e.preventDefault();
+    var host=el.closest?el.closest("details.sec"):null;
+    if(host) host.open=true;
+    if(el.tagName==="DETAILS") el.open=true;
+    setTimeout(function(){
+      var y=el.getBoundingClientRect().top+window.scrollY-76;
+      window.scrollTo({top:y,behavior:"smooth"});
+      history.replaceState(null,"","#"+id);
+    },60);
+  });
 });
 updProg();
 

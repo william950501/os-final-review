@@ -641,6 +641,8 @@ table.edit input{width:46px;text-align:center;border:1px solid #e2ddd2;border-ra
 .tDeep b{font-size:13.5px;color:#163d75}
 .tDeep span{font-size:12.5px;line-height:1.75;color:#4a4a52}
 .tDeep .btn{white-space:nowrap;border-color:#b7cbe8;color:#163d75;text-decoration:none}
+.tJump .tSmall{font-size:13px;color:var(--mute);line-height:1.8;margin:0 0 4px}
+.tJump .tSmall a{color:#163d75}
 a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .tBadges{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .bg.hw{background:#eef6ef;color:#3c7a52;border-color:#cfe4d4}
@@ -8009,6 +8011,24 @@ function tCard(c){
   const it=xItem(c.id);
   if(!it) return "";
   const read=!!state.teachRead[c.id];
+  if(c.jump){
+    const d=c.deep||{};
+    return `<details class="handCard tCard tJump" id="t-${c.id}" data-teach="${c.id}"${c.no===1?" open":""}>
+    <summary class="hCardH"><span class="hCardHin">
+      <span class="hTop"><span class="kBd">第 ${c.no} 題</span>${tBadges(c)}
+        <span class="hOpen">已搬到地圖頁 · 點標題展開</span></span>
+      <span class="h2">${esc(it.t)}<span class="en">${esc(it.t_en)}</span></span>
+      <span class="hLead"><span class="en">${esc(it.q_en||"")}</span>${esc(it.q||"")}</span>
+    </span><span class="caret" aria-hidden="true"></span></summary>
+    <div class="hCardB">
+      <div class="tAns"><span class="lab">30 秒答案 · 先看這個</span>
+        <div class="en">${esc(c.ansEn)}</div><div class="zh">${tx(c.ansZh)}</div>
+        <button class="tRead${read?" on":""}" data-tread="${c.id}" aria-pressed="${read}">${read?"✓ 已讀":"○ 標記已讀"}</button></div>
+      <div class="tDeep"><div><b>${esc(d.t||"")}</b><span>${esc(d.note||"")}</span></div>
+        <a class="btn" href="${esc(d.href||"#")}">打開完整地圖 →</a></div>
+      <p class="tSmall">來回切換：地圖頁右上角有「← 回段考題」，按了就回到這張卡。只想看考場寫法，直接跳 <a href="${esc(d.href||"#")}#s10">考場九層</a>。</p>
+    </div></details>`;
+  }
   const pre=(c.pre||[]).map(p=>`<div><span class="pe">${esc(p.en)}</span><span class="pz">${esc(p.zh)}</span>
     <p>${tx(p.plain)}</p><p class="role">本題角色：${tx(p.role)}</p></div>`).join("");
   const deep=c.deep?`<div class="tDeep"><div><b>${esc(c.deep.t)}</b><span>${esc(c.deep.note)}</span></div>
@@ -8112,8 +8132,8 @@ function tCover(){
 }
 
 TEACH.push(
-{id:"x-banker",no:1,ch:"8",mins:8,star:"P0",srcNote:"ch8 s25–31",hwKind:"hw",hwNote:"HW5 8.3・8.9・8.27・8.28",sprint:true,
- deep:{href:"banker_zero.html",t:"銀行家零基礎完整地圖（獨立一頁）",note:"死結四條件 → 安全／不安全 → 銀行家，十段圖文 ＋ 逐步模擬器 ＋ 17 個名詞總表。這張卡只講考場怎麼寫，觀念從零開始請走這一頁。"},
+{id:"x-banker",no:1,ch:"8",mins:8,star:"P0",srcNote:"ch8 s25–31",hwKind:"hw",hwNote:"HW5 8.3・8.9・8.27・8.28",sprint:true,jump:true,
+ deep:{href:"banker_zero.html",t:"銀行家零基礎完整地圖（獨立一頁）",note:"死結四條件 → 安全／不安全 → 銀行家 → 考場九層拆解（評分表、逐句文法、常考指令句、名詞表），十一段圖文 ＋ 逐步模擬器 ＋ 17 個名詞總表。觀念從零到考場全在這一頁。"},
  ansEn:"Need = Max − Allocation. Set Work = Available, then repeatedly run any unfinished thread whose Need ≤ Work and add its Allocation to Work. The order found is a safe sequence; if some thread never finishes, the state is unsafe. A request must pass three gates: Request ≤ Need, Request ≤ Available, and the state after a tentative allocation is still safe.",
  ansZh:"Need 就是「最大需求 − 已配置」。Work 從 Available 出發，每次挑一個 Need 不大於 Work 的執行緒跑完，把它的 Allocation 加回 Work；能依序跑完全部就是安全序列，有執行緒永遠卡住就是不安全。請求要過三關：不超過 Need、不超過 Available、試分配之後仍然安全。",
  pre:[
@@ -8920,7 +8940,7 @@ const T_FIG={
 </svg>`}
 };
 TEACH.forEach(function(c){var g=T_FIG[c.id]; if(g){c.fig=g.f;c.cap=g.c;}});
-const HAND_ITEMS=["x-banker","x-pcalc","x-rsa","x-eat","x-hpt"];
+const HAND_ITEMS=["x-pcalc","x-rsa","x-eat","x-hpt"];
 function tOldCard(id){
   if(id==="x-banker") return handBankerCard();
   if(id==="x-pcalc") return handPageCard();
@@ -8951,7 +8971,7 @@ function renderHand(){
   const host=document.getElementById("exHand");
   if(!host) return;
   host.innerHTML=tCover()+tRoute()+tSpeed()+tPrimer()+TEACH.map(tCard).join("")+
-    `<details class="tAppendix" id="tAppendix"><summary>附錄：舊版深入卡（5 張・9 層・內容不刪）</summary>
+    `<details class="tAppendix" id="tAppendix"><summary>附錄：舊版深入卡（4 張・9 層・內容不刪）</summary>
       ${HAND_ITEMS.map(tOldCard).join("")}</details>`;
   linkHandTerms(host);
   tApplyFilter();
